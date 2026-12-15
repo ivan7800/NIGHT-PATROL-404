@@ -271,10 +271,26 @@ try:
         assert "Testigo de la noche" in page.locator("#card h1").inner_text()
         assert "14/14" in page.locator("#card p").inner_text()
         assert "HILOS ABIERTOS" in page.locator("#card p").inner_text()
+        assert page.evaluate("load().story.transitionPending===true&&load().story.classicScore===14")
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert "Testigo de la noche" in page.locator("#card h1").inner_text()
+        assert page.evaluate("state.story.transitionPending===true&&state.story.finalReport.verified===true")
+        print("PASS: closing night 14 persists final result across reload before act II")
+
         assert page.evaluate("consequenceEpilogue({linkLog:[0,1,2,3],confidentialLog:[{id:0},{id:1},{id:2}],outpostLog:[]},12).includes('ARCHIVO COMPARTIDO') && consequenceEpilogue(fresh(),0).includes('ARCHIVO DISPERSO')")
         assert page.evaluate("[[14,7],[14,1],[8,0],[5,0],[0,0]].map(([s,d])=>campaignEnding(s,d)[0])") == ["Archivo preservado","Testigo de la noche","El condado guarda silencio","La patrulla sin nombre","La señal te ha encontrado"]
+        previous=page.evaluate("localStorage.getItem(SAVE)")
         page.get_by_role("button", name="Nueva campaña").click()
+        page.get_by_role("button", name="Cancelar", exact=True).click()
+        assert page.evaluate("localStorage.getItem(SAVE)")==previous
+        page.get_by_role("button", name="Nueva campaña").click()
+        page.get_by_role("button", name="Confirmar nueva campaña").click()
         assert page.evaluate("state.anomalyLog") == []
+        assert page.evaluate("""()=>{let orig=Storage.prototype.setItem;try{Storage.prototype.setItem=function(){throw new Error('test quota')};return save()===false&&!document.getElementById('saveWarning').hidden}finally{Storage.prototype.setItem=orig}}""")
+        assert page.evaluate("save()===true&&document.getElementById('saveWarning').hidden")
+        print("PASS: destructive new campaign confirmation and visible storage failure recovery")
+
         assert page.evaluate("exposure(state)") == 0
         # Controlled road encounter fixture, actual rendering and time progression.
         page.evaluate("() => {state.x=0;state.z=-70;state.yaw=0;state.cx=0;state.cz=-70;state.worldTime=12;speed=4;tickEncounter()}")
@@ -366,6 +382,7 @@ try:
         print("PASS: RC8 key migration, original preservation, no legacy resurrection, completed-story recovery and malformed story rejection")
         page.get_by_role("button", name="Menú principal").click()
         page.get_by_role("button", name="Nueva campaña").click()
+        page.get_by_role("button", name="Confirmar nueva campaña").click()
         page.locator("#act").click()
         assert "A PIE" in page.locator("#status").inner_text()
         page.locator("#act").click()
