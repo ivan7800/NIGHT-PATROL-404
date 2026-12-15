@@ -30,8 +30,8 @@ try:
         assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         assert page.evaluate("canvas.height===240 && canvas.width===pixelSize()[0]")
-        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===512 && Object.keys(ART.cells).length===64")
-        assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='witness')")
+        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===1024 && Object.keys(ART.cells).length===70")
+        assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='person0')")
         assert page.evaluate("ARCH_ART.length===24 && ARCH_ART.every(o=>ART.cells[o.name] && o.fixed)")
         assert page.evaluate("['figure','door','orbit','mirror','bell','signal'].every(k=>[0,1,2].every(i=>ART.cells[k+'Motion'+i]))")
         assert page.evaluate("anomalyFrame('figure',0,false)!==anomalyFrame('figure',.5,false) && anomalyFrame('figure',0,true)===anomalyFrame('figure',12,true)")
@@ -140,6 +140,16 @@ try:
         page.evaluate("() => {state.x=6;state.z=-22}")
         page.keyboard.press("g")
         assert page.locator("#card h1").inner_text() == "June Harper"
+        assert "Propietaria del diner" in page.locator("#card p").inner_text()
+        assert page.evaluate("PEOPLE.length===6 && FOLLOWUPS.length===14 && PEOPLE.every((p,i)=>ART.cells['person'+i])")
+        page.get_by_role("button", name="¿Qué vio antes de que regresara la unidad?").click()
+        assert "café del asiento" in page.locator("#card p").inner_text()
+        page.get_by_role("button", name="Anotar respuesta").click()
+        assert page.evaluate("state.interviewLog.length===1 && state.interviewLog[0].q===0")
+        page.get_by_role("button", name="¿Qué vio antes de que regresara la unidad? · Anotada").click()
+        page.get_by_role("button", name="Respuesta ya anotada · Volver").click()
+        assert page.evaluate("state.interviewLog.length===1")
+        page.screenshot(path="visual-rc4-witness-interview.png")
         page.get_by_role("button", name="Anotar declaración").click()
         page.keyboard.press("j")
         assert "June Harper" in page.locator("#card p").inner_text()
@@ -148,6 +158,7 @@ try:
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
         assert page.evaluate("state.witnessLog") == [0]
+        assert page.evaluate("state.interviewLog.length===1")
         # All six doors are passable on foot but not by car; opposite walls block feet.
         assert page.evaluate("""() => buildings.slice(0,6).every((b,i)=>{
             let [x,z,w,d]=b,[dx,dz]=roomInfo[i].door,ex=x+dx*w/2,ez=z+dz*d/2;
@@ -183,6 +194,8 @@ try:
         assert page.evaluate("state.anomalyLog") == [0]
         assert page.evaluate("exposure(state)") == 10
         assert page.evaluate("state.dispatchLog.length===1 && state.dispatchLog[0].n===0 && !state.dispatchActive")
+        assert page.evaluate("state.interviewLog.length===1")
+        assert page.evaluate("(()=>{let s=fresh(6,1,Array.from({length:6},(_,i)=>({case:missions[i][0],choice:missions[i][5],verified:i===0})),[0]);return witnessMemory(s,6).includes('conservaste las pruebas') && (s.log[0].verified=false,witnessMemory(s,6).includes('bajo reserva'))})()")
         # Fixture positions for remaining investigations: not a traversal test.
         assert page.evaluate('missions.length === 14 && witnesses.length === 14 && anomalies.length === 14')
         assert page.evaluate('missions.every(m=>!blocked(m[2],m[3],.32)) && witnesses.every(w=>!blocked(w[1],w[2],.32))')

@@ -25,3 +25,5 @@ Pixel Luxe vertical slice: original atlas, fixed 240p world rendering, material 
 RC2 Patrol Depth candidate: compass and 14 optional dispatch observations, available via K or Aviso near the green marker. Main campaign unchanged. Optional records appear in the journal and are saved across nights.
 
 RC3 candidate adds fleeting visual road apparitions, six encounter types and automatic field observations in the journal. Trigger conditions require active driving on a suitable road; no collision or score effect.
+
+RC4 candidate: six differentiated witnesses, 28 optional follow-up questions and memory of earlier case decisions. Additional statements are preserved separately in the journal.
