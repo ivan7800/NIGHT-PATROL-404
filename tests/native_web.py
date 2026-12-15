@@ -52,10 +52,25 @@ try:
             page.keyboard.down(key)
             page.wait_for_function("Math.abs(state.z+18)<1.4", timeout=15000)
             page.keyboard.up(key)
+        # Witness interaction: separate position fixture, then restore traversal position.
+        original = page.evaluate("({x:state.x,z:state.z})")
+        page.evaluate("() => {state.x=6;state.z=-22}")
+        page.keyboard.press("g")
+        assert page.locator("#card h1").inner_text() == "June Harper"
+        page.get_by_role("button", name="Anotar declaración").click()
+        page.keyboard.press("j")
+        assert "June Harper" in page.locator("#card p").inner_text()
+        page.get_by_role("button", name="Volver a la patrulla").click()
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert page.evaluate("state.witnessLog") == [0]
+        page.evaluate("p => {state.x=p.x;state.z=p.z}", original)
         page.locator("#inspect").click()
         assert "La unidad que nunca regresó" in page.locator("#card h1").inner_text()
         page.locator("#card button").first.click()
         page.get_by_role("button", name="Iniciar turno 2").click()
+        assert page.evaluate("state.witnessLog") == [0]
         # Fixture positions for remaining investigations: not a traversal test.
         for i in range(1,6):
             page.evaluate("() => {let m=missions[state.n];state.x=m[2]-1;state.z=m[3];state.driving=false;save()}")
@@ -80,7 +95,7 @@ try:
         assert "TURNO 1/6" in page.locator("#status").inner_text()
         page.screenshot(path="native-web-qa.png")
         assert not errors, errors
-        print("PASS: native web campaign, first traversal, vehicle, persistence, offline")
+        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal")
         browser.close()
 finally:
     server.terminate()
