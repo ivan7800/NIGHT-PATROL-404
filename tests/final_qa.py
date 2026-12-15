@@ -362,7 +362,7 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===216&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===216")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===226&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===226")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
@@ -643,6 +643,21 @@ try:
             page.wait_for_timeout(250)
             page.screenshot(path=f"visual-dev8-region-{i}.png")
         mark("fourteen distinct pixel atlas assets, deterministic bounded regional scenery, four region screenshots")
+        # Cinematic polish: distinct, nonempty art, safe placements and actual dialogue portrait.
+        assert page.evaluate("""()=>{let names=[...Object.keys(SCENIC_SIZE),...Array.from({length:6},(_,i)=>'portrait'+i)],ctx=ART.atlas.getContext('2d');let keys=names.map(n=>{let [x,y]=ART.cells[n],a=ctx.getImageData(x*64,y*64,64,64).data;return a.some((v,i)=>i%4===3&&v>0)?Array.from(a).join(','):''});return keys.every(Boolean)&&new Set(keys).size===10}""")
+        assert page.evaluate("""()=>{let a=scenicPlacements();return a.length===48&&DISTRICTS.slice(1).every((d,i)=>a.filter(o=>o.district===i+1).length===6)&&a.every(o=>!blocked(o.x,o.z,.32)&&!wetRoadAt(o.x,o.z)&&ART.cells[o.name])}""")
+        for i in range(1,9):
+            page.evaluate("i=>{let d=DISTRICTS[i];state.x=state.cx=d.x;state.z=state.cz=d.z+35;state.yaw=state.cyaw=0;state.driving=true;speed=0}",i)
+            assert page.evaluate("scenicSprites(state).length>=3&&scenicSprites(state).length<=12")
+            page.wait_for_timeout(250)
+            page.screenshot(path=f"visual-dev9-approach-{i}.png")
+        page.evaluate("()=>{sessionKind='campaign';beginCampaign(fresh());let p=RESIDENT_STORIES[0].people[0];state.x=p.x;state.z=p.z;state.driving=false}")
+        page.keyboard.press("h")
+        assert page.get_by_role("img",name="Retrato de Lillian Cross").is_visible()
+        page.screenshot(path="visual-dev9-resident-portrait.png")
+        page.get_by_role("button",name="Volver sin decidir",exact=True).click()
+        assert page.evaluate("state.residents.arcs[0].step===0")
+        mark("ten new atlas assets, eight authored approaches and actual optional resident portrait dialogue")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
