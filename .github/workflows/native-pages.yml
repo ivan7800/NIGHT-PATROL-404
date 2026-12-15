@@ -19,7 +19,7 @@ permissions:
   contents: read
 concurrency:
   group: night-patrol-native-pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -64,7 +64,7 @@ jobs:
           printf 'Commit: %s\nRun: %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > preview/BUILD.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: blackwood-4.0-rc1-preview
+          name: blackwood-4.0-rc2-preview
           path: preview/
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
