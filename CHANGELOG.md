@@ -98,3 +98,8 @@
 - Trust derives from unique statements, follow-up interviews, careful dispatch records and prior case decisions. Six explicitly contrasted connections require two compatible recorded sources; six confidential testimonies unlock through trust and corresponding connection.
 - Case dialogues reflect recorded links, optional observations persist, five existing ending categories preserved with five contextual epilogue outcomes based on exploration, links, witness records and score. No claim that a link proves supernatural causation.
 - Browser tests cover first connection, trust, confidential statement, deduplication, journal, reload and next-night persistence plus ending variants. Remaining connections are authored logic, not full manual playthrough.
+
+## RC7 Blackwood After Dark (candidate)
+- Four nearby warm/cool light pools in both renderers, rain-dependent road highlights, procedural dithered ground glints, small lamp halos and reduced-motion-aware moth sprites. Added decorative fixtures without collision changes.
+- Original synthesized three-voice ambient score with seven location palettes, filtered environmental noise and nonverbal whisper-like interference. Independent persistent music switch; master mute and pause still apply.
+- Regression checks bounded lights, wet-road predicates, atlas, audio graph and actual gain fade. No raytraced reflections, recorded voices or full soundtrack recordings. Visual and listening acceptance pending.
