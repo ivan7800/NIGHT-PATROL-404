@@ -25,3 +25,9 @@
 - Optional R documentation and journal; encounters never block existing campaign progression or move the player.
 - Peripheral visual distortion without flashing/camera shake; reduced-motion support.
 - Browser tests for first road trigger, documentation, repeated interactions, persistence, reset and accessible placement. No advanced creature AI, audio overhaul or fourteen-night campaign yet.
+
+## 0.6 Alpha — The Fourteen Nights (candidate)
+- Eight newly authored web shifts extend the original six to fourteen; seven connected cases, fourteen witnesses and fourteen anomalies.
+- Five outcome conditions based on preserved evidence and anomaly records; prior case context in late investigations.
+- Preserves legacy active saves; existing six-room geometry reused intentionally.
+- Regression covers fourteen case decisions (fixtures for later travel), five ending rules, save migration and prior systems. No claim of full manual campaign traversal or original Godot content parity.
