@@ -118,7 +118,14 @@ try:
             p.wait_for_function("!document.getElementById('touch').hidden")
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             # All control centres within the viewport and hit-testable.
-            assert p.evaluate("""()=>[...document.querySelectorAll('#touch button,#tools button')].every(b=>{let r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return x>=0&&x<innerWidth&&y>=0&&y<innerHeight&&b.contains(document.elementFromPoint(x,y))})"""),label
+            assert p.evaluate("""()=>[...document.querySelectorAll('#touch button,#tools button')].filter(b=>b.getClientRects().length).every(b=>{let r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return x>=0&&x<innerWidth&&y>=0&&y<innerHeight&&b.contains(document.elementFromPoint(x,y))})"""),label
+            assert p.locator("#volumeControl").is_hidden()
+            p.locator("#toolsToggle").tap()
+            assert p.locator("#toolsToggle").get_attribute("aria-expanded")=="true"
+            assert p.locator("#volumeControl").is_visible()
+            assert p.evaluate("""()=>[...document.querySelectorAll('#touch button,#tools button')].filter(b=>b.getClientRects().length).every(b=>{let r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return x>=0&&x<innerWidth&&y>=0&&y<innerHeight&&b.contains(document.elementFromPoint(x,y))})"""),label
+            p.locator("#toolsToggle").tap()
+            assert p.locator("#volumeControl").is_hidden()
             button=p.locator('#touch [data-key="w"]')
             box=button.bounding_box()
             cdp=ctx.new_cdp_session(p)
