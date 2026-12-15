@@ -1157,6 +1157,30 @@ function residentInterview(i){
 }
 function residentSprites(s){if(!residentsAllowed(s))return [];let out=[];for(let i=0;i<RESIDENT_STORIES.length;i++){let p=residentGoal(s,i);if(!p||dist(s.x,s.z,p.x,p.z)>65)continue;let r=s.residents.arcs[i],absent=r.step===2&&residentOutcome(r)===2;if(!absent)out.push({x:p.x,z:p.z,h:1.88,w:.94,name:p.sprite});else out.push({x:p.x,z:p.z,h:1.25,w:.6,name:'roadMarker'});out.push({x:p.x,z:p.z,h:2.1,w:.65,name:'fieldBeacon'})}return out}
 function residentUI(){let el=$('residentHint'),i=state.residents?.target??-1,p=residentGoal(state,i);el.hidden=!p;if(p)el.textContent='HISTORIA · '+RESIDENT_STORIES[i].title+' · '+navigationLabel(state,p.x,p.z)+' '+Math.round(dist(state.x,state.z,p.x,p.z))+' m · G/H'}
+/* Hand-composed district approaches, decorative silhouettes only; gameplay unchanged. */
+const SCENIC_PROFILES=[
+ ['pineThicket','abandonedShed','pineThicket','deadBrush','pineThicket','rustFence'],
+ ['marshReedbed','roadsideChapel','marshReedbed','abandonedShed','deadBrush','stoneCairn'],
+ ['rustFence','watchtower','abandonedShed','warningSign','utilityPole','rustFence'],
+ ['roadsideChapel','stoneCairn','deadBrush','roadsideChapel','rustFence','stoneCairn'],
+ ['abandonedShed','deadBrush','ruinedBillboard','rustFence','utilityPole','abandonedShed'],
+ ['watchtower','rustFence','ruinedBillboard','watchtower','warningSign','utilityPole'],
+ ['stoneCairn','pineThicket','watchtower','pineThicket','stoneCairn','deadBrush'],
+ ['ruinedBillboard','abandonedShed','utilityPole','ruinedBillboard','rustFence','warningSign']
+];
+const SCENIC_SIZE={abandonedShed:[5.5,8],watchtower:[11,5.5],roadsideChapel:[8,7.5],ruinedBillboard:[5,9]};
+let scenicCache=null;
+function scenicPlacements(){
+ if(scenicCache)return scenicCache;let out=[];
+ for(let i=1;i<DISTRICTS.length;i++){
+  const d=DISTRICTS[i],names=SCENIC_PROFILES[i-1];let n=0;
+  for(let [dx,dz] of [[-15,51],[15,51],[-22,62],[22,62],[-13,78],[13,78],[-25,89],[25,89],[-17,101],[17,101],[-28,110],[28,110]]){
+   let x=d.x+dx,z=d.z+dz;if(!sceneryClear(x,z)||wetRoadAt(x,z)||OPERATIONS.some(p=>dist(x,z,p.start.x,p.start.z)<14)||COSMIC_CASES.some(p=>dist(x,z,p.x,p.z)<14)||SEARCH_CLUES.some(p=>dist(x,z,p.x,p.z)<10))continue;
+   let name=names[n],size=SCENIC_SIZE[name]||PREMIUM_SIZE[name];out.push({x,z,h:size[0],w:size[1],name,district:i});if(++n===names.length)break;
+  }
+ }scenicCache=out;return out
+}
+function scenicSprites(s){if(otherActive(s)||roomAt(s.x,s.z)>=0||countyRoomAt(s.x,s.z)>=0)return [];let si=Math.sin(s.yaw),co=Math.cos(s.yaw);return scenicPlacements().map(o=>{let dx=o.x-s.x,dz=o.z-s.z;return {o,d:Math.hypot(dx,dz),dep:dx*si+dz*co,side:dx*co-dz*si}}).filter(v=>v.d<125&&v.dep>1&&Math.abs(v.side)<v.dep*1.6+v.o.w).sort((a,b)=>a.d-b.d).slice(0,quality==='low'?8:12).map(v=>v.o)}
 function nearbyLandmark(s,range=4){let best=-1,d=range;COUNTY_LANDMARKS.forEach((p,i)=>{let v=dist(s.x,s.z,p.x,p.z);if(v<=d){d=v;best=i}});return best}
 function landmarkAllowed(){return sessionKind==='campaign'||sessionKind==='free'}
 function tickLandmarks(){if(!landmarkAllowed()||otherActive(state))return;let i=nearbyLandmark(state,22);if(i>=0&&!state.landmarkSeen.includes(i)){state.landmarkSeen.push(i);save();radio='Lugar oculto descubierto: '+COUNTY_LANDMARKS[i].name+'. Acércate a pie y usa H.'}}
@@ -1284,7 +1308,7 @@ function pixelArt(){
  for(let y=0;y<32;y++)for(let x=0;x<8;x++)if(!used.has(x+','+y))free.push([x,y]);
  for(const k of ['figure','door','orbit','mirror','bell','signal'])for(let f=0;f<3;f++)cells[k+'Motion'+f]=free.shift();
  cells.contactShadow=free.shift();cells.dispatchBeacon=free.shift();cells.ghostCar=free.shift();for(let i=0;i<6;i++)cells['person'+i]=free.shift();for(let i=0;i<8;i++)cells['outpost'+i]=free.shift();cells.fieldBeacon=free.shift();cells.wetGlint=free.shift();cells.lampHalo=free.shift();cells.moth=free.shift();for(let i=0;i<COUNTY_SITES.length;i++)cells['countySign'+i]=free.shift();for(let i=0;i<COUNTY_INTERIORS.length;i++)cells['interiorSign'+i]=free.shift();cells.mindShadow=free.shift();cells.mindStars=free.shift();for(let i=0;i<BESTIARY.length;i++)for(let f=0;f<2;f++)cells['beast'+i+'Frame'+f]=free.shift();for(let k of ['otherPortal','otherMonolith','otherCrown','otherEye'])cells[k]=free.shift();for(let k of ['treeBare','treeFir','countyWindowCool','countyWindowWarm'])cells[k]=free.shift();for(let k of ['siding','institution','runeStone','waterDark','stationPanel','cabinPanel','chapelPanel','wardPanel','housePanel','labPanel','observatoryPanel','ruinGlyph','ruinArch','ruinRelief'])cells[k]=free.shift();for(let i=0;i<BESTIARY.length;i++)for(let f=2;f<8;f++)cells['beast'+i+'Frame'+f]=free.shift();for(let k of ['forestFloor','marshFloor','dryGround','stoneGround','roadGrass','roadFern','roadReeds','roadStone','roadMarker','roadCrack','mountainRidge','mountainPeak','forestRidge'])cells[k]=free.shift();
- for(const k of ['pineThicket','deadBrush','marshReedbed','stoneCairn','rustFence','utilityPole','warningSign','abandonedBarrel'])cells[k]=free.shift();for(let i=0;i<6;i++)cells['resident'+i]=free.shift();for(let i=0;i<6;i++)cells['portrait'+i]=free.shift();
+ for(const k of ['pineThicket','deadBrush','marshReedbed','stoneCairn','rustFence','utilityPole','warningSign','abandonedBarrel'])cells[k]=free.shift();for(let i=0;i<6;i++)cells['resident'+i]=free.shift();for(let i=0;i<6;i++)cells['portrait'+i]=free.shift();for(const k of ['abandonedShed','watchtower','roadsideChapel','ruinedBillboard'])cells[k]=free.shift();
  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
  const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()};
  function tile(name,fn){let [x,y]=cells[name];ctx.save();ctx.translate(x*64,y*64);ctx.beginPath();ctx.rect(0,0,64,64);ctx.clip();fn(seeded(404+x+17*y));ctx.restore()}
@@ -1517,6 +1541,10 @@ for(let i=0;i<BESTIARY.length;i++)for(let f=0;f<8;f++)tile('beast'+i+'Frame'+f,(
  if(i===3){for(let x of [19,35]){rect(x,21,11,2,'#354146');rect(x,29,11,2,'#354146');rect(x,22,2,7,'#354146');rect(x+9,22,2,7,'#354146')}rect(30,24,5,2,'#354146')}
  if(i===5){rect(15,4,33,5,'#32444b');rect(47,13,5,18,'#87928c');rect(41,32,11,2,'#87928c')}if(i===2){rect(48,49,8,10,'#c7c9b8');rect(51,51,2,6,'#945e59')}
  });
+ tile('abandonedShed',r=>{poly([[3,27],[29,7],[59,27],[59,63],[4,63]],'#253439');poly([[1,27],[29,5],[63,27],[57,31],[29,12],[5,31]],'#56625c');rect(7,31,49,32,'#4e5048');for(let x=8;x<56;x+=6){rect(x,32,1,30,'#242f31');rect(x+1,32,1,30,'#6d6d5f')}rect(23,39,17,24,'#1a292e');rect(24,40,2,23,'#756b55');rect(11,35,9,10,'#18262b');rect(44,35,9,10,'#18262b');for(let i=0;i<20;i++)rect(8+r()*47,32+r()*27,2,1,'#645a4a')});
+ tile('watchtower',()=>{for(let x of [15,45]){rect(x,26,4,38,'#465153');rect(x+1,27,1,36,'#707a72')}poly([[15,33],[19,30],[49,59],[46,62]],'#40494b');poly([[45,33],[49,36],[19,62],[15,59]],'#40494b');rect(8,19,48,9,'#354346');rect(11,6,42,16,'#3f5054');rect(14,9,36,9,'#a69b6b');rect(15,10,34,7,'#324146');rect(1,2,62,4,'#59615d');rect(2,27,60,2,'#777a68');for(let x=4;x<61;x+=7)rect(x,25,2,8,'#56605d')});
+ tile('roadsideChapel',()=>{poly([[8,31],[32,13],[56,31],[56,63],[8,63]],'#414746');poly([[4,31],[32,10],[60,31],[56,34],[32,15],[8,34]],'#5b625b');rect(26,3,12,24,'#303c3e');poly([[23,4],[32,0],[41,4]],'#69726b');rect(31,0,2,12,'#8e9079');rect(26,6,12,2,'#8e9079');rect(25,41,14,22,'#202e34');poly([[25,41],[32,33],[39,41]],'#202e34');for(let x of [12,45]){rect(x,39,7,14,'#27353e');rect(x+2,41,3,10,'#8b6a54')}});
+ tile('ruinedBillboard',r=>{rect(8,25,5,39,'#534d42');rect(51,25,5,39,'#534d42');poly([[1,5],[63,5],[62,29],[46,25],[33,31],[1,29]],'#565c51');rect(3,8,57,3,'#9b8e63');rect(4,13,35,2,'#858374');rect(4,18,23,2,'#858374');rect(42,13,14,7,'#262f32');for(let i=0;i<30;i++)rect(4+r()*54,9+r()*16,2,1,'#424d4b')});
  tile('roadCrack',()=>{for(let j=0;j<5;j++){let y=j*12,x=18+(j%2)*8;rect(x,y,2,13,'#17292e');rect(x+2,y+5,9,2,'#17292e');rect(x+11,y+3,1,10,'#26363a')}});
  for(let [name,peaks,col] of [
  ['mountainRidge',[[0,62],[0,38],[8,27],[17,33],[25,15],[33,22],[41,7],[49,22],[57,17],[64,34],[64,64]],[ '#303e4d','#46515f','#606977']],
@@ -1598,7 +1626,7 @@ const REDUCE_MOTION=matchMedia('(prefers-reduced-motion: reduce)');
 function anomalyFrame(kind,time,reduce=REDUCE_MOTION.matches){return kind+'Motion'+(reduce?1:[0,1,2,1][Math.floor(Math.max(0,time)*2.4)%4])}
 function landmarkSprites(s){if(!landmarkAllowed()||roomAt(s.x,s.z)>=0||countyRoomAt(s.x,s.z)>=0)return [];return COUNTY_LANDMARKS.flatMap((p,i)=>{let d=dist(s.x,s.z,p.x,p.z);if(d>50)return [];let out=[{x:p.x,z:p.z-1.6,w:.55,h:1.55,name:'roadMarker'}];if(d<20&&!s.landmarkLog?.includes(i))out.push({x:p.x,z:p.z,w:.65,h:1.35,name:'fieldBeacon'});if(d<24&&s.landmarkSeen?.includes(i)&&!s.landmarkLog?.includes(i))out.push({x:p.x+2.5,z:p.z-2.8,w:1.5,h:2.2,name:anomalyFrame(p.entity,s.worldTime||0)});return out})}
 function worldSprites(s){if(otherActive(s))return otherSprites(s);
- const out=visibleForest(s,FOREST).concat(countyTrees(s),roadsideSprites(s),skylineSprites(s),landmarkSprites(s),operationSprites(s),cosmicSprites(s),residentSprites(s),districtFacadeSprites(s),districtInteriorArt(s),mindSprites(s),activeCreatures(s),ARCH_ART.filter(a=>dist(a.x,a.z,s.x,s.z)<85&&(s.x-a.x)*a.nx+(s.z-a.z)*a.nz>0)),w=witnessPosition(s.n,s),a=anomalies[s.n],m=missions[s.n];
+ const out=visibleForest(s,FOREST).concat(countyTrees(s),roadsideSprites(s),scenicSprites(s),skylineSprites(s),landmarkSprites(s),operationSprites(s),cosmicSprites(s),residentSprites(s),districtFacadeSprites(s),districtInteriorArt(s),mindSprites(s),activeCreatures(s),ARCH_ART.filter(a=>dist(a.x,a.z,s.x,s.z)<85&&(s.x-a.x)*a.nx+(s.z-a.z)*a.nz>0)),w=witnessPosition(s.n,s),a=anomalies[s.n],m=missions[s.n];
  if(!endlessMode()){out.push({x:w[1],z:w[2],w:.75,h:.75,ground:true,y:.10,yaw:0,name:'contactShadow'});out.push({x:w[1],z:w[2],h:1.88,w:.94,name:'person'+personIndex(s.n)})}
  const goal=storyActive(s)?storyPoint(CONSPIRACY[s.story.index]):{x:m[2],z:m[3]};if(endlessMode())out.push(...endlessSprites(s));else out.push({x:goal.x,z:goal.z,h:2.05,w:1.04,name:'beacon'});if(!endlessMode()&&!storyActive(s)&&dispatchAvailable(s)){const d=dispatches[s.n];out.push({x:d[1],z:d[2],h:1.5,w:.8,name:'dispatchBeacon'})}
  if(!endlessMode()&&a&&!s.anomalyLog.includes(s.n)&&dist(a.x,a.z,s.x,s.z)<38)out.push({x:a.x,z:a.z,h:4.7,w:3.2,name:anomalyFrame(a.kind,s.worldTime||0)});for(let i=0;i<COUNTY_INTERIORS.length;i++){const p=COUNTY_INTERIORS[i],d=interiorDoor(p),ep=interiorEvidence(p);if(dist(s.x,s.z,p.x,p.z)<55){out.push({x:d.x,z:d.z+.10,h:.55,w:Math.min(3,p.w*.5),y:2.79,fixed:true,nx:0,nz:1,name:'interiorSign'+i});if(!s.interiorLog.includes(i))out.push({x:ep.x,z:ep.z,h:1.55,w:.84,name:'fieldBeacon'})}}const apparition=encounterVisual(s);if(apparition)out.push(apparition);for(let i=0;i<COUNTY_SITES.length;i++){let p=COUNTY_SITES[i];if(dist(s.x,s.z,p.x,p.z)<80){out.push({x:p.x,z:p.z,h:2.5,w:2,name:'countySign'+i});for(let k=0;k<2;k++)if(!s.countyEvidence.includes(i*2+k)){let c=countyClue(p,k);out.push({x:c.x,z:c.z,h:1.55,w:.84,name:'fieldBeacon'})}if(dist(s.x,s.z,p.x,p.z)<45&&(!s.photoLog.includes(i)||!s.audioLog.includes(i))){const g=gearTarget(p);out.push({x:g.x,z:g.z,h:4.7,w:3.2,name:anomalyFrame(p.entity,s.worldTime||0)})}}}for(let i=0;i<OUTPOSTS.length;i++){const p=OUTPOSTS[i];if(dist(s.x,s.z,p.x,p.z)<75){out.push({x:p.x,z:p.z+1.5,h:2.6,w:2.1,name:'outpost'+i});if(!s.outpostLog.includes(i))out.push({x:p.x,z:p.z,h:1.55,w:.84,name:'fieldBeacon'})}}
