@@ -470,6 +470,18 @@ try:
         assert page.evaluate("state.endless.total===18&&state.endless.verified===18&&new Set(state.endless.history.map(r=>r.event)).size===18&&endlessValid(state.endless)")
         page.screenshot(path="visual-v40-full-deck.png")
         mark("all eighteen Endless Night templates through both report UI stages (position fixtures)")
+        # Definitive architectural details are distinct, finite, and do not alter collision.
+        assert page.evaluate("""()=>{let signatures=COUNTY_INTERIORS.map(p=>{let out=[];definitiveSetDressing(p,(...a)=>out.push(a));if(out.length<5||out.some(a=>a[7]!==false||a.slice(0,6).some(v=>!Number.isFinite(v))||a.slice(3,6).some(v=>v<=0)))return '';return JSON.stringify(out)});return signatures.every(Boolean)&&new Set(signatures).size===COUNTY_INTERIORS.length&&COUNTY_INTERIORS.every(p=>!blocked(interiorDoor(p).x,interiorDoor(p).z,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))}""")
+        mark("definitive architecture distinct set dressing, finite geometry, passable existing doors and evidence")
+        # Director unit fixtures: three distinct actions, consecutive progress, bounded log, and decline.
+        assert page.evaluate("""()=>{let s=fresh();restoreDirector(s);let d=s.director;for(let i=0;i<3;i++){d.cooldown=0;if(!advanceDirector(s,1,1,1)||d.active.kind!==i)return false;let a=d.active;a.accepted=true;s.driving=i!==1;s.yaw=a.heading;let v=i===2?7:0,m=i===2?7:0;advanceDirector(s,1,m,v);advanceDirector(s,1,1,40);if(a.progress!==0)return false;for(let j=0;j<DIRECTOR_CASES[i].seconds;j++)advanceDirector(s,1,m,v);if(d.active||!d.history.at(-1).verified)return false}d.cooldown=0;advanceDirector(s,1,1,1);completeDirector(s,false);let copy=JSON.parse(JSON.stringify(s));restoreDirector(copy);return copy.director.history.length===4&&!copy.director.history.at(-1).verified&&copy.director.serial===4}""")
+        page.evaluate("()=>{sessionKind='campaign';start(fresh());state.director.cooldown=0;advanceDirector(state,1,1,1);directorUI()}")
+        page.get_by_role("button",name="Radio 404",exact=True).click()
+        page.get_by_role("button",name="Aceptar aviso").click()
+        page.wait_for_function("state.director.history.some(e=>e.kind===0&&e.verified)",timeout=20000)
+        assert page.evaluate("load().director.history.some(e=>e.kind===0&&e.verified)")
+        page.screenshot(path="visual-definitive-radio.png")
+        mark("director three action-specific paths in fixtures and real stationary radio observation with persistent report")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
