@@ -30,7 +30,7 @@ try:
         assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         assert page.evaluate("canvas.height===240 && canvas.width===pixelSize()[0]")
-        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===1024 && Object.keys(ART.cells).length===82")
+        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===1024 && Object.keys(ART.cells).length===94")
         assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='person0')")
         assert page.evaluate("ARCH_ART.length===24 && ARCH_ART.every(o=>ART.cells[o.name] && o.fixed)")
         assert page.evaluate("['figure','door','orbit','mirror','bell','signal'].every(k=>[0,1,2].every(i=>ART.cells[k+'Motion'+i]))")

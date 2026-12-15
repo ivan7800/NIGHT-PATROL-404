@@ -9,3 +9,6 @@ Stable baseline: RC8 on main, exact merge a74c22ad406ccd6445631af138eeb5079ffdd9
 Goals, not implemented: 30 nights, 27+ main cases, 60+ side missions, 100+ evidence, 40+ interiors, 25+ entities, 80+ events, 10–15 h target. The Other Side is a separate future dimension, not a surface anchor.
 ## Acceptance
 Current automated tests plus actual drive across sectors, regeneration and cache limits. Full exploration, visual/manual device testing, completed districts and expanded content pending. Do not merge this foundational alpha to main.
+
+## 2.1 Forgotten County candidate
+12 authored exterior sites across eight peripheral districts; 24 distinct field observations, 12 optional reports, atlas guidance, site geometry and collision, forest clearings and anomaly sprites. Sites are streamed with sector data. Expansion uses separate localStorage key from RC8; import an exported compatible classic backup manually. CI 49535234775 failed at dependency installation (Microsoft feed 403); remove only unused Microsoft feed from CI setup and rerun. No claim of passing 2.0/2.1 yet. Interiors, new main campaign and bespoke entity art pending.

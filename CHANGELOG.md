@@ -110,3 +110,6 @@
 
 ## The Blackwood Files 2.0 world alpha
 - 2048-unit county, 128-unit streaming sectors, bounded active window/cache, deterministic roadside forests and nine district anchors. Central map and campaign preserved. County overview and persistent visits. This is a foundation, not completed expansion.
+
+## 2.1 Forgotten County (expansion alpha)
+- Twelve physical exterior sites, twenty-four optional evidence records, twelve independent case reports, atlas navigation and persistent discovery. Separate local save from classic. CI dependency feed adjustment after 403 failure.

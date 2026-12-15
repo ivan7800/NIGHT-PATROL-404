@@ -56,6 +56,10 @@ try:
         assert page.evaluate("!blocked(0,900,1)&&blocked(0,1021,1)&&DISTRICTS.length===9")
         page.screenshot(path="visual-v20-sector-road.png")
         mark("actual crossing multiple streamed sectors; deterministic regeneration and bounded cache")
+        # District content fixture: all evidence points physically accessible.
+        assert page.evaluate("COUNTY_SITES.length===12 && COUNTY_SITES.every(p=>[0,1].every(k=>{let c=countyClue(p,k);return !blocked(c.x,c.z,.32)}))")
+        assert page.evaluate("COUNTY_SITES.every(p=>sectorData(sectorIndex(p.x),sectorIndex(p.z)).boxes.length>0)")
+        mark("twelve authored sites and twenty-four passable evidence points")
         page.locator("#pause").click()
         page.get_by_role("button",name="Menú principal").click()
         saved=page.evaluate("JSON.parse(localStorage.getItem(SAVE))")
@@ -104,6 +108,22 @@ try:
         assert "HALLAZGOS DE CAMPO (8/8)" in page.locator("#card p").inner_text()
         page.screenshot(path="visual-rc8-full-field-journal.png")
         mark("all eight field evidence UI paths (position fixtures)")
+        page.get_by_role("button",name="Atlas de Blackwood").click()
+        page.get_by_role("button",name="Guiar: Cabaña de los niños").click()
+        assert page.evaluate("state.countyTarget===0")
+        # UI fixture, not a traversal to the district.
+        for k in range(2):
+            page.evaluate("k=>{let c=countyClue(COUNTY_SITES[0],k);state.x=c.x;state.z=c.z;state.driving=false}",k)
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Registrar evidencia de distrito").click()
+        page.get_by_role("button",name="Cerrar expediente de distrito").click()
+        assert page.evaluate("state.countyEvidence.length===2 && state.countyReports.includes(0) && state.countyTarget===-1")
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.countyEvidence.length===2 && state.countyReports.includes(0)")
+        page.screenshot(path="visual-v21-ashwood-cabin.png")
+        mark("district navigation, evidence pair, report closure and reload")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
