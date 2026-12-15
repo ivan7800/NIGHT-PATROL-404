@@ -1,0 +1,87 @@
+name: NIGHT PATROL 404 Web candidate
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publicar solo tras revisar QA web, licencias y derechos de recursos'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: night-patrol-web-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Godot 4.5.1 and templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base=https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable
+          editor=Godot_v4.5.1-stable_linux.x86_64.zip
+          templates=Godot_v4.5.1-stable_export_templates.tpz
+          curl --fail --location --retry 3 -o "$editor" "$base/$editor"
+          curl --fail --location --retry 3 -o "$templates" "$base/$templates"
+          printf '%s  %s\n' 02ec53d1cc7dbb9cc6355393c61b9ab43d1244751a124f10248a4802830788cd "$editor" 1998af37f1387684e2c211cdb483daf492fc64dc6b12096bddcdca25b6910c86 "$templates" | sha256sum -c -
+          unzip -q "$editor"
+          chmod +x Godot_v4.5.1-stable_linux.x86_64
+          unzip -q "$templates" -d godot-template-unpack
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          mv godot-template-unpack/templates "$HOME/.local/share/godot/export_templates/4.5.1.stable"
+          mkdir -p godot-notices
+          for file in LICENSE.txt COPYRIGHT.txt; do
+            curl --fail --location --retry 3 -o "godot-notices/$file" "https://raw.githubusercontent.com/godotengine/godot/4.5.1-stable/$file"
+          done
+          echo "GODOT_BIN=$RUNNER_TEMP/Godot_v4.5.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+          echo "GODOT_NOTICE_DIR=$RUNNER_TEMP/godot-notices" >> "$GITHUB_ENV"
+      - name: Test native logic and export Web candidate
+        run: bash EXPORTAR-WEB.sh
+      - name: Install browser QA dependencies
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify shell and real WASM gameplay
+        run: |
+          python3 tests/test_web_shell.py
+          python3 tests/test_web_boot_rc3.py
+          python3 tests/test_web_runtime.py build/web
+      - name: Upload web candidate for browser tests
+        uses: actions/upload-artifact@v4
+        with:
+          name: NIGHT-PATROL-404-web-candidate
+          path: build/web/
+          if-no-files-found: error
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build-logs
+          path: |
+            build/web-*.png
+            build/web-export.log
+            build/qa-linux/*.log
+          if-no-files-found: ignore
+      - name: Upload Pages artifact
+        if: inputs.publish && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+  deploy:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed candidate
+        id: deployment
+        uses: actions/deploy-pages@v4
