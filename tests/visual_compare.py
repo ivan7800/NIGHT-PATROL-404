@@ -29,5 +29,9 @@ with tempfile.TemporaryDirectory() as d:
                 p.evaluate("""i=>{let [x,z]=buildings[i],[nx,nz]=roomInfo[i].door;state.x=x+nx*1.1;state.z=z+nz*1.1;state.yaw=Math.atan2(-nx,-nz)}""",i)
                 p.wait_for_timeout(200)
                 p.screenshot(path=str(root/f"visual-{label}-location-{i+1}-interior.png"))
+            for i in range(6):
+                p.evaluate("""i=>{state.n=i;let a=anomalies[i];state.driving=false;state.x=a.x;state.z=a.z-7;state.yaw=0;state.worldTime=0}""",i)
+                p.wait_for_timeout(200)
+                p.screenshot(path=str(root/f"visual-{label}-anomaly-{i+1}.png"))
             p.close()
         browser.close()

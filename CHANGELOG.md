@@ -58,3 +58,8 @@
 - Eighteen original 64px illustrated atlas cells: unique signs, windows and interior panels for six sites, 24 fixed wall placements; atlas 512x512.
 - Diner/motel/hospital canopies, differentiated cornices, church roof structure and field station antenna. Posts no longer use masonry texture. Existing room collision and evidence rules unchanged.
 - Matched exterior/interior captures of all six sites, clear quarter-angle vehicle fixture, atlas/placement regression. Visual and performance acceptance still pending.
+
+## 0.9D — Cosmic Nightmares (candidate)
+- Eighteen authored organic 64px anomaly frames across six families: asymmetrical limbs, vertebrae, tendrils, split faces and geometric fragments. Three-frame looping at slow speed, stable middle pose with reduced motion.
+- Rasterized rain and subtle animated ground-level mist, static contact-shadow atlas tile with world-space projection, improved vehicle ground alignment. No flash, shake or gameplay changes.
+- Adds anomaly frame coverage, weather resolution and shadow checks plus six controlled anomaly camera captures. Manual visual quality and performance pending.
