@@ -25,9 +25,19 @@ try:
         page.get_by_role("button", name="Nueva campaña").click()
         assert "TURNO 1/6" in page.locator("#status").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
+        page.locator("#lights").click()
+        assert page.locator("body").get_attribute("data-lights") == "on"
+        page.keyboard.press("l")
+        assert page.locator("#lights").get_attribute("aria-pressed") == "false"
+        page.locator("#weather").click()
+        assert page.locator("body").get_attribute("data-rain") == "off"
+        page.locator("#weather").click()
+        assert page.locator("#weather").get_attribute("aria-pressed") == "true"
+        assert page.locator("#speedValue").inner_text() == "00"
         page.keyboard.down("w")
         page.wait_for_function("state.z > -22", timeout=25000)
         page.keyboard.up("w")
+        assert int(page.locator("#speedValue").inner_text()) > 0
         page.keyboard.down(" ")
         page.wait_for_function("Math.abs(speed)<.3", timeout=15000)
         page.keyboard.up(" ")

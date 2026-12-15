@@ -9,11 +9,13 @@ on:
       - sw.js
       - tests/native_web.py
       - .github/workflows/native-pages.yml
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: night-patrol-native-pages
+  group: night-patrol-native-pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   test:
@@ -39,11 +41,12 @@ jobs:
           cp index.html icon.svg manifest.webmanifest sw.js dist/
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: dist
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       pages: write
