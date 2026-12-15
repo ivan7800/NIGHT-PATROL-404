@@ -362,7 +362,7 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===232&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===232")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===236&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===236")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
@@ -694,6 +694,28 @@ try:
         page.get_by_role("button",name=re.compile("^Iniciar turno ")).click()
         assert page.evaluate("state.wingLog.length===6")
         mark("six traversable interior rooms via real keyboard travel, evidence, old save recovery and night transition")
+        # Nightmare variants: four actual timed encounters at controlled observation fixtures.
+        assert page.evaluate("""()=>{let ctx=ART.atlas.getContext('2d');let keys=NIGHTMARE_FORMS.map(f=>{let [x,y]=ART.cells['nightmare'+f.i],a=ctx.getImageData(x*64,y*64,64,64).data;return a.some((v,i)=>i%4===3&&v>0)?Array.from(a).join(','):''});return keys.every(Boolean)&&new Set(keys).size===4}""")
+        page.evaluate("()=>{sessionKind='campaign';beginCampaign(fresh());state.beastLog=[0,3,4,6];state.beastSeen=[0,3,4,6]}")
+        for i in [0,3,4,6]:
+            page.evaluate("""i=>{let a=creatureAnchor(BESTIARY[i]),d=i===6?55:18;state.driving=false;state.other=null;state.loopActive=false;state.operations.active=null;state.cosmic.active=null;state.director.active=null;state.nightmare.active=null;state.nightmare.cooldown=0;for(let j=0;j<16;j++){let ang=j*Math.PI/8,x=a.x+Math.sin(ang)*d,z=a.z+Math.cos(ang)*d,s={...state,x,z};if(!blocked(x,z,.32)&&nightmareAllowed(s)&&creatureClear(s,a)){state.x=x;state.z=z;state.yaw=ang;return}}throw Error('No safe nightmare fixture')}""",i)
+            page.wait_for_function("i=>state.nightmare.active?.i===i",arg=i)
+            page.wait_for_timeout(1200)
+            assert page.evaluate("state.nightmare.active.seen===0")
+            assert page.evaluate("!blocked(state.nightmare.active.x,state.nightmare.active.z,.32)")
+            page.evaluate("()=>{let a=state.nightmare.active;state.yaw=Math.atan2(a.x-state.x,a.z-state.z)}")
+            page.wait_for_timeout(200)
+            page.screenshot(path=f"visual-dev11-nightmare-{i}.png")
+            page.wait_for_function("i=>state.nightmare.log.includes(i)",arg=i,timeout=20000)
+            assert page.evaluate("i=>load().nightmare.log.includes(i)&&!state.nightmare.active",i)
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.nightmare.log.length===4")
+        page.locator("#pause").click()
+        page.get_by_role("button",name="Ecos del bestiario",exact=True).click()
+        assert page.locator("#card").inner_text().count("[ARCHIVADO]")==4
+        page.screenshot(path="visual-dev11-nightmare-archive.png")
+        mark("four nightmare forms with actual elapsed observation, separate archive and reload")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
