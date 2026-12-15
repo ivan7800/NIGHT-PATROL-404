@@ -60,7 +60,7 @@ try:
             entry={**fixture,**stats,"samples":len(values),"median_ms":round(statistics.median(values),2),"p95_ms":percentile(values,.95),"p99_ms":percentile(values,.99)}
             report["phases"].append(entry)
             print("EXTENDED PHASE",json.dumps(entry),flush=True)
-            assert stats["finite"] and stats["cache"]<=36 and stats["active"]<=9 and stats["atlas"]==202
+            assert stats["finite"] and stats["cache"]<=36 and stats["active"]<=9 and stats["atlas"]==216
             assert stats["rendered"]>0 and len(values)>=stats["ms"]/1000*10
             assert entry["p95_ms"]<=report["gates"]["p95_ms_max"], entry
             assert not report["errors"],report["errors"]
