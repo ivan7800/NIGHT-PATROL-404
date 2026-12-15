@@ -36,3 +36,9 @@
 - One bounded synthesized audio graph: engine linked to speed, rain and wind, siren linked to police lights, radio static and stereo anomaly tones.
 - Persistent volume and mute, safe autoplay activation on player action, fade to silence in pause/menu, no external samples.
 - Browser tests for audio context, engine frequency, master gain, mute, pause and saved settings. Subjective audio quality remains unverified.
+
+## 0.8 Alpha — Living Blackwood (candidate)
+- Two moving civil vehicles with lane routes, braking for player/parked patrol and collision exclusion.
+- Procedural car bodies, wheels, headlamps, tail lamps and police livery; roadside and building accents.
+- Small witness position routines, simulated patrol clock and two timed dispatch notices per shift in journal.
+- Persistent current-shift traffic and time with legacy default migration. Tests cover movement, braking, timed event and paused clock. Full traffic AI, art overhaul and visual human acceptance pending.
