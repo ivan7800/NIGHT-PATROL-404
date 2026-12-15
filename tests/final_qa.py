@@ -486,6 +486,16 @@ try:
         assert page.evaluate("""()=>COUNTY_BYWAYS.length===3&&COUNTY_LANDMARKS.length===6&&BYWAY_SAMPLES.every(q=>wetRoadAt(q.x,q.z)&&!blocked(q.x,q.z,1))&&COUNTY_LANDMARKS.every(p=>!blocked(p.x,p.z,.32)&&Math.min(...BYWAY_SAMPLES.filter(q=>q.id===p.route).map(q=>dist(p.x,p.z,q.x,q.z)))<=24)""")
         assert page.evaluate("""()=>COUNTY_BYWAYS.every((r,i)=>{let q=BYWAY_SAMPLES.filter(p=>p.id===i);return q.every((v,j)=>!j||dist(v.x,v.z,q[j-1].x,q[j-1].z)<=6.0001)})""")
         mark("three connected byway paths, all route samples and six landmark positions passable")
+        # Real keyboard drive along the first leg of each byway, starting from a position fixture.
+        for i in range(3):
+            page.evaluate("i=>{let [a,b]=COUNTY_BYWAYS[i].points;state.x=state.cx=a[0];state.z=state.cz=a[1];state.yaw=state.cyaw=Math.atan2(b[0]-a[0],b[1]-a[1]);state.driving=true;speed=0}",i)
+            page.keyboard.down("w")
+            try:
+                page.wait_for_function("i=>dist(state.x,state.z,...COUNTY_BYWAYS[i].points[0])>20&&bywayAt(state.x,state.z)",arg=i,timeout=20000)
+            finally:
+                page.keyboard.up("w")
+            page.screenshot(path=f"visual-dev2-byway-{i}.png")
+        mark("actual keyboard driving along three secondary road segments from fixtures")
         # Use a position fixture for each discovery but require actual UI and persisted archive.
         for i in range(6):
             page.evaluate("i=>{let p=COUNTY_LANDMARKS[i];state.x=p.x;state.z=p.z;state.driving=false;tickLandmarks()}",i)
@@ -494,7 +504,7 @@ try:
             assert page.evaluate("i=>state.landmarkLog.includes(i)&&load().landmarkLog.includes(i)",i)
         page.locator("#pause").click()
         page.get_by_role("button",name="Lugares ocultos",exact=True).click()
-        assert "6" == str(page.evaluate("state.landmarkLog.length"))
+        assert page.evaluate("state.landmarkLog.length===6")
         page.get_by_role("button",name="Volver a la patrulla").click()
         page.reload()
         page.get_by_role("button",name="Continuar patrulla").click()
