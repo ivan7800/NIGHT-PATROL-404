@@ -30,7 +30,7 @@ try:
         assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         assert page.evaluate("canvas.height===240 && canvas.width===pixelSize()[0]")
-        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===512 && Object.keys(ART.cells).length===63")
+        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===512 && Object.keys(ART.cells).length===64")
         assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='witness')")
         assert page.evaluate("ARCH_ART.length===24 && ARCH_ART.every(o=>ART.cells[o.name] && o.fixed)")
         assert page.evaluate("['figure','door','orbit','mirror','bell','signal'].every(k=>[0,1,2].every(i=>ART.cells[k+'Motion'+i]))")
@@ -198,6 +198,26 @@ try:
         page.get_by_role("button", name="Nueva campaña").click()
         assert page.evaluate("state.anomalyLog") == []
         assert page.evaluate("exposure(state)") == 0
+        # Controlled road encounter fixture, actual rendering and time progression.
+        page.evaluate("() => {state.x=0;state.z=-70;state.yaw=0;state.cx=0;state.cz=-70;state.worldTime=12;speed=4;tickEncounter()}")
+        assert page.evaluate("state.encounterIssued && state.encounter!==null")
+        assert page.evaluate("worldSprites(state).some(s=>s.apparition)")
+        page.wait_for_function("state.encounterLog.includes(0)",timeout=10000)
+        page.screenshot(path="visual-rc3-road-apparition.png")
+        page.keyboard.press("j")
+        assert "El peatón de la cuneta" in page.locator("#card p").inner_text()
+        paused = page.evaluate("state.worldTime")
+        page.wait_for_timeout(250)
+        assert page.evaluate("state.worldTime")==paused
+        page.get_by_role("button", name="Volver a la patrulla").click()
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert page.evaluate("state.encounterIssued && state.encounterLog.includes(0)")
+        page.evaluate("() => {state.worldTime=state.encounter.born+5.3;tickEncounter()}")
+        assert page.evaluate("!state.encounter && state.encounterIssued && state.encounterLog.length===1")
+        # Reset the independent clock for the following pre-existing incident fixture.
+        page.evaluate("state.worldTime=0;state.incidents=[]")
         # Isolated traffic fixture: place the player ahead of one car and check braking.
         page.evaluate("() => {state.x=5;state.z=2.05;state.cx=5;state.cz=2.05;state.traffic[0]={x:0,v:7.5}}")
         page.wait_for_function("state.traffic[0].v<.3", timeout=10000)

@@ -78,3 +78,8 @@
 - Directional guidance and optional dispatch navigation, fourteen authored dispatches with two archival choices each, green atlas marker and separate persistent journal. Does not alter the primary campaign score or required decisions.
 - Optional event triggers after 18 active seconds or proximity, deduplicated and preserved across nights; legacy saves migrate. Free patrol resets optional records when selecting a destination; training excludes dispatches.
 - Regression covers first dispatch via explicit position fixture, save/reload and next-night persistence. Not a full 14-dispatch traversal test.
+
+## RC3 Road Apparitions (candidate)
+- Six transient road encounters, one per eligible night, triggered only while driving along a clear road after a variable time threshold. Crossing silhouettes, ghost sedan, mirror/door/signal sprites and subtle existing audio layer. Non-solid, no camera or input manipulation.
+- Sightings within approximate unobstructed forward view are recorded in a persistent separate journal. No campaign score change; active encounter expires after 5.2 active seconds. Tutorial excluded.
+- Browser fixture checks actual render list, visibility registration, screenshot, pause, persistence and expiry. Full manual encounter experience and device testing pending.
