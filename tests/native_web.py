@@ -26,7 +26,7 @@ try:
         page.evaluate("""async()=>{for(const k of ['np404-native-rc8-final-quality','np404-blackwood-files-v40-rc1','unrelated-app-cache'])await caches.open(k)}""")
         page.goto(url)
         page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
-        assert page.evaluate("""async()=>{const ks=await caches.keys();return ks.includes('np404-blackwood-files-v40-rc2')&&ks.includes('unrelated-app-cache')&&!ks.includes('np404-native-rc8-final-quality')&&!ks.includes('np404-blackwood-files-v40-rc1')}""")
+        assert page.evaluate("""async()=>{const ks=await caches.keys();return ks.includes('np404-blackwood-files-definitive-dev7')&&ks.includes('unrelated-app-cache')&&!ks.includes('np404-native-rc8-final-quality')&&!ks.includes('np404-blackwood-files-v40-rc1')}""")
         print("PASS: real PWA activation cleans obsolete Night Patrol caches without deleting unrelated caches")
         page.get_by_role("button", name="Nueva campaña").click()
         assert "TURNO 1/14" in page.locator("#status").inner_text()
@@ -72,6 +72,26 @@ try:
         page.evaluate("p=>{state.other=null;Object.assign(state,p)}",audio_return)
         page.wait_for_function("mix.beastLow.gain.gain.value<.005&&mix.reverbSend.gain.value<.02",timeout=10000)
         print("PASS: regional audio profiles, creature spatial gain and pan, bounded stereo impulse and realm reverb")
+        # Adaptive audio uses persistent Web Audio nodes and can be disabled independently.
+        page.evaluate("()=>{state.cosmic.active={id:0,step:1,progress:0};state.cosmic.seen=[0]}")
+        page.wait_for_function("mix.dreadBed.gain.gain.value>.012 && mix.rain.gain.gain.value<.025")
+        page.wait_for_function("!document.getElementById('soundCaption').hidden")
+        assert "ambiente se apaga" in page.locator("#soundCaption").inner_text()
+        page.evaluate("setAdaptiveAudio(false)")
+        page.wait_for_function("mix.dreadBed.gain.gain.value<.003 && mix.rain.gain.gain.value>.06")
+        assert page.evaluate("JSON.parse(localStorage.getItem(AUDIO_KEY)).adaptiveAudio===false")
+        page.evaluate("()=>{setAdaptiveAudio(true);state.cosmic.active=null;state.cosmic.seen=[];state.operations.active={kind:2,stage:1,remaining:300,progress:0,targetZ:-300}}")
+        page.wait_for_function("mix.mechanical.gain.gain.value>.006 && mix.engine.gain.gain.value<.03")
+        page.wait_for_function("document.getElementById('soundCaption').textContent.includes('Motor irregular')")
+        page.evaluate("setSoundCaptions(false)")
+        assert page.locator("#soundCaption").is_hidden()
+        assert page.evaluate("JSON.parse(localStorage.getItem(AUDIO_KEY)).soundCaptions===false")
+        page.evaluate("()=>{setSoundCaptions(true);state.operations.active=null;state.director.active={kind:2,accepted:true,heading:0,progress:0,remaining:120}}")
+        page.wait_for_function("mix.radioInterference.gain.gain.value>.005")
+        page.evaluate("()=>{state.director.active=null;save()}")
+        page.wait_for_function("mix.radioInterference.gain.gain.value<.003 && mix.mechanical.gain.gain.value<.003")
+        print("PASS: adaptive cosmic audio gain, mechanical fault, radio interference, captions and settings persistence")
+
         assert page.evaluate("masterTarget()>0")
         page.locator("#volume").fill("25")
         assert page.locator("#volumeValue").inner_text() == "25%"
@@ -271,10 +291,26 @@ try:
         assert "Testigo de la noche" in page.locator("#card h1").inner_text()
         assert "14/14" in page.locator("#card p").inner_text()
         assert "HILOS ABIERTOS" in page.locator("#card p").inner_text()
+        assert page.evaluate("load().story.transitionPending===true&&load().story.classicScore===14")
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert "Testigo de la noche" in page.locator("#card h1").inner_text()
+        assert page.evaluate("state.story.transitionPending===true&&state.story.finalReport.verified===true")
+        print("PASS: closing night 14 persists final result across reload before act II")
+
         assert page.evaluate("consequenceEpilogue({linkLog:[0,1,2,3],confidentialLog:[{id:0},{id:1},{id:2}],outpostLog:[]},12).includes('ARCHIVO COMPARTIDO') && consequenceEpilogue(fresh(),0).includes('ARCHIVO DISPERSO')")
         assert page.evaluate("[[14,7],[14,1],[8,0],[5,0],[0,0]].map(([s,d])=>campaignEnding(s,d)[0])") == ["Archivo preservado","Testigo de la noche","El condado guarda silencio","La patrulla sin nombre","La señal te ha encontrado"]
+        previous=page.evaluate("localStorage.getItem(SAVE)")
         page.get_by_role("button", name="Nueva campaña").click()
+        page.get_by_role("button", name="Cancelar", exact=True).click()
+        assert page.evaluate("localStorage.getItem(SAVE)")==previous
+        page.get_by_role("button", name="Nueva campaña").click()
+        page.get_by_role("button", name="Confirmar nueva campaña").click()
         assert page.evaluate("state.anomalyLog") == []
+        assert page.evaluate("""()=>{let orig=Storage.prototype.setItem;try{Storage.prototype.setItem=function(){throw new Error('test quota')};return save()===false&&!document.getElementById('saveWarning').hidden}finally{Storage.prototype.setItem=orig}}""")
+        assert page.evaluate("save()===true&&document.getElementById('saveWarning').hidden")
+        print("PASS: destructive new campaign confirmation and visible storage failure recovery")
+
         assert page.evaluate("exposure(state)") == 0
         # Controlled road encounter fixture, actual rendering and time progression.
         page.evaluate("() => {state.x=0;state.z=-70;state.yaw=0;state.cx=0;state.cz=-70;state.worldTime=12;speed=4;tickEncounter()}")
@@ -366,6 +402,7 @@ try:
         print("PASS: RC8 key migration, original preservation, no legacy resurrection, completed-story recovery and malformed story rejection")
         page.get_by_role("button", name="Menú principal").click()
         page.get_by_role("button", name="Nueva campaña").click()
+        page.get_by_role("button", name="Confirmar nueva campaña").click()
         page.locator("#act").click()
         assert "A PIE" in page.locator("#status").inner_text()
         page.locator("#act").click()
