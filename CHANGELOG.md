@@ -113,3 +113,6 @@
 
 ## 2.1 Forgotten County (expansion alpha)
 - Twelve physical exterior sites, twenty-four optional evidence records, twelve independent case reports, atlas navigation and persistent discovery. Separate local save from classic. CI dependency feed adjustment after 403 failure.
+
+## 2.2 Behind Closed Doors
+- Seven walk-in rooms, collision-aware doors, original signs, furnishings, optional interior notes and police station access to atlas and evidence links. Existing district clues preserved. Interior rain/audio handling. Regression adds actual station entry and all seven evidence paths.

@@ -39,3 +39,5 @@ RC8: Copias de seguridad in the title menu exports local JSON and imports compat
 The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADMAP.md. Keep RC8 as stable classic; expansion coordinates beyond the classic boundary are incompatible with RC8.
 
 2.1 adds twelve district sites and case reports. Open Atlas de Blackwood in the journal to select a destination; H inspects two violet evidence markers on foot. Expansion storage is isolated; manually import a classic JSON backup if needed.
+
+2.2 candidate: the station at (52,-30) and six district buildings now have accessible single-floor interiors. H examines the interior evidence. Station offers the atlas and connection board. Seven extra notes persist in the expansion save.

@@ -124,6 +124,38 @@ try:
         assert page.evaluate("state.countyEvidence.length===2 && state.countyReports.includes(0)")
         page.screenshot(path="visual-v21-ashwood-cabin.png")
         mark("district navigation, evidence pair, report closure and reload")
+        # All walk-in doors and evidence paths are geometrically valid.
+        assert page.evaluate("""()=>COUNTY_INTERIORS.every(p=>{let d=interiorDoor(p),e=interiorEvidence(p);return !blocked(d.x,d.z,.32)&&blocked(d.x,d.z,1)&&!blocked(e.x,e.z,.32)&&blocked(p.x+p.w/2,p.z,.32)})""")
+        # Actual keyboard traversal into the police station from a door approach fixture.
+        page.evaluate("()=>{let p=COUNTY_INTERIORS[0],d=interiorDoor(p);state.x=d.x;state.z=d.z+1.6;state.yaw=Math.PI;state.driving=false}")
+        page.keyboard.down("w")
+        try:
+            page.wait_for_function("countyRoomAt(state.x,state.z)===0 && Math.abs(state.z-interiorEvidence(COUNTY_INTERIORS[0]).z)<1.9",timeout=20000)
+        finally:
+            page.keyboard.up("w")
+        page.keyboard.press("h")
+        assert "Comisaría de Blackwood" in page.locator("#card h1").inner_text()
+        page.get_by_role("button",name="Archivar nota interior").click()
+        assert page.evaluate("state.interiorLog.includes(0)")
+        page.keyboard.press("h")
+        page.get_by_role("button",name="Consultar expedientes de distrito").click()
+        assert "Atlas de Blackwood" in page.locator("#card h1").inner_text()
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        page.screenshot(path="visual-v22-station-interior.png")
+        # Remaining rooms: controlled evidence-position fixtures, not full traversal.
+        for i in range(1,7):
+            page.evaluate("i=>{let e=interiorEvidence(COUNTY_INTERIORS[i]);state.x=e.x;state.z=e.z;state.driving=false}",i)
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Archivar nota interior").click()
+        assert page.evaluate("state.interiorLog.length===7")
+        page.keyboard.press("j")
+        assert "INTERIORES DE DISTRITO (7/7)" in page.locator("#card p").inner_text()
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.interiorLog.length===7 && countyRoomAt(state.x,state.z)===6")
+        mark("seven room collision/evidence checks, actual station entrance, station atlas and reload")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
