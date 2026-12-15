@@ -1,3 +1,4 @@
+import re
 """RC8 release checks: file backup round-trip, input-driven travel and optional content invariants.
 The controlled data fixtures are not a complete manual playthrough."""
 from pathlib import Path
@@ -605,6 +606,35 @@ try:
         assert "Registro A:" in page.locator("#card").inner_text() and "Registro B:" in page.locator("#card").inner_text()
         page.screenshot(path="visual-dev4-dual-archive.png")
         mark("three Cosmic Dread investigations with actual inputs, position fixtures, reload and dual archive")
+        # Blackwood Stories: three outcomes using real interaction controls and actual night transitions.
+        # Travel/starting-night fixtures are explicit; this is not a full campaign playthrough.
+        for i,choices in enumerate([(0,0),(0,1),(1,1)]):
+            page.evaluate("i=>{let n=RESIDENT_STORIES[i].unlock-1;sessionKind='campaign';beginCampaign(fresh(n,0,Array.from({length:n},()=>({case:'Fixture',choice:'Fixture',verified:false}))))}",i)
+            page.locator("#pause").click()
+            page.get_by_role("button",name="Historias de Blackwood",exact=True).click()
+            title=page.evaluate("i=>RESIDENT_STORIES[i].title",i)
+            page.get_by_role("button",name=re.compile("^Guiar: "+re.escape(title))).click()
+            page.evaluate("i=>{let p=RESIDENT_STORIES[i].people[0];state.x=p.x;state.z=p.z;state.driving=false}",i)
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Reservar su identidad" if choices[0]==0 else "Transmitir su nombre a Central",exact=True).click()
+            assert page.evaluate("i=>state.residents.arcs[i].step===1&&!residentGoal(state,i)&&load().residents.arcs[i].step===1",i)
+            page.evaluate("resolve(mission()[7])")
+            page.get_by_role("button",name=re.compile("^Iniciar turno ")).click()
+            page.evaluate("i=>{let p=RESIDENT_STORIES[i].people[1];state.x=p.x;state.z=p.z;state.driving=false}",i)
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Conservar una copia independiente" if choices[1]==0 else "Entregar la única copia a Central",exact=True).click()
+            assert page.evaluate("i=>state.residents.arcs[i].step===2&&!residentGoal(state,i)",i)
+            page.evaluate("resolve(mission()[7])")
+            page.get_by_role("button",name=re.compile("^Iniciar turno ")).click()
+            page.evaluate("i=>{let p=RESIDENT_STORIES[i].people[0];state.x=p.x;state.z=p.z;state.driving=false}",i)
+            assert page.evaluate("i=>{let p=RESIDENT_STORIES[i].people[0],r=state.residents.arcs[i];return residentOutcome(r)===i&&residentSprites(state).some(v=>v.x===p.x&&v.z===p.z&&v.name===(i===2?'roadMarker':p.sprite))}",i)
+            page.keyboard.press("h")
+            page.screenshot(path=f"visual-dev5-resident-outcome-{i}.png")
+            page.get_by_role("button",name="Archivar desenlace del habitante",exact=True).click()
+            page.reload()
+            page.get_by_role("button",name="Continuar patrulla").click()
+            assert page.evaluate("i=>state.residents.arcs[i].step===3&&residentEpilogue(state).includes(RESIDENT_STORIES[i].epilogues[i])",i)
+        mark("three resident outcomes using real dialogue controls, night transitions, absence sprite and reload")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
