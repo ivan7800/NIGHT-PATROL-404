@@ -119,3 +119,6 @@
 
 ## 2.3 Field Equipment
 - Five tools with gameplay effects, persistent photo/signal records, PNG capture, evidence inventory, and station access. Moved grove evidence away from the stone ring after collision failure. Added equipment regression.
+
+## 2.4 The Fractured Mind
+- Exposure-based sanity and persistent perception anomalies, station recovery, bounded Route 404 loop and subtle visual/audio distortion. Fixed PNG signature assertion using explicit eight-byte signature. Added perception and loop regression.

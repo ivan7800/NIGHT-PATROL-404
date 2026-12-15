@@ -175,7 +175,7 @@ try:
         assert page.evaluate("state.photoLog.includes(0) && gearImage.startsWith('data:image/png')")
         with page.expect_download() as shot:
             page.get_by_role("button",name="Descargar fotografía").click()
-        assert Path(shot.value.path()).read_bytes().startswith(b"\\x89PNG")
+        assert Path(shot.value.path()).read_bytes()[:8] == bytes([137,80,78,71,13,10,26,10])
         page.get_by_role("button",name="Volver a la patrulla").click()
         page.keyboard.press("i")
         page.get_by_role("button",name="Grabadora",exact=True).click()
@@ -191,6 +191,39 @@ try:
         page.get_by_role("button",name="Continuar patrulla").click()
         assert page.evaluate("state.photoLog.includes(0)&&state.audioLog.includes(0)&&state.gear==='emf'")
         mark("equipment light and zoom, framed PNG download, timed recording, detector and save")
+        # Controlled perception fixture: exposure, thresholds, recovery, save.
+        page.evaluate("()=>{let p=gearTarget(COUNTY_SITES[1]);state.x=p.x;state.z=p.z;state.driving=false;state.sanity=80.2;state.fractureLog=[]}")
+        page.wait_for_function("state.sanity<80 && state.fractureLog.includes(0)",timeout=10000)
+        assert page.evaluate("mindBand(state)==='strained' && worldSprites(state).some(v=>v.name==='mindShadow')")
+        page.evaluate("()=>{state.sanity=40.2;state.fractureLog=[0,1]}")
+        page.wait_for_function("state.sanity<=40 && state.fractureLog.includes(2)",timeout=10000)
+        assert page.evaluate("worldSprites(state).some(v=>v.name==='mindStars')")
+        page.screenshot(path="visual-v24-fractured-mind.png")
+        page.locator("#pause").click()
+        frozen=page.evaluate("state.sanity")
+        page.wait_for_timeout(650)
+        assert page.evaluate("state.sanity")==frozen
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        page.evaluate("()=>{let p=interiorEvidence(COUNTY_INTERIORS[0]);state.x=p.x;state.z=p.z;state.driving=false}")
+        page.keyboard.press("h")
+        page.get_by_role("button",name="Descansar en la comisaría").click()
+        assert page.evaluate("state.sanity===100 && state.fractureLog.length===3")
+        # Actual driving across the loop threshold twice from a local position fixture.
+        page.evaluate("()=>{state.x=LOOP.x;state.z=LOOP.gate;state.cx=state.x;state.cz=state.z;state.yaw=0;state.cyaw=0;state.driving=true;speed=0}")
+        page.keyboard.press("h")
+        page.get_by_role("button",name="Iniciar prueba de la milla").click()
+        page.keyboard.down("w")
+        try:
+            page.wait_for_function("state.loopPasses===1",timeout=30000)
+            page.wait_for_function("state.loopDone&&!state.loopActive",timeout=30000)
+        finally:
+            page.keyboard.up("w")
+        assert page.evaluate("state.z>=LOOP.to && state.sanity<100 && state.score===0")
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.loopDone&&state.fractureLog.length===3")
+        mark("perception threshold, paused clock, station recovery and two real loop passes")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"

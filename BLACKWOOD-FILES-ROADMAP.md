@@ -18,3 +18,6 @@ Seven single-floor walk-in rooms: police station plus cabin, chapel, hospital, h
 
 ## 2.3 Field Equipment candidate
 Five selectable tools: render-integrated flashlight and binocular zoom; framed line-of-sight camera with immediate PNG download and persistent metadata; three-second stationary fictional signal recording; EMF direction/intensity; evidence inventory. No microphone/camera hardware access, no persisted image or recorded audio media. Keyboard I/U, pause menu access on touch. Corrected grove evidence placement after 2.1 collision assertion failed; preserve regression. Full equipment acceptance pending.
+
+## 2.4 The Fractured Mind candidate
+Exposure-based 0–100 sanity, three persistent perception events, two original sprites, gentle optional visual interference and audio changes; no forced controls or death. Station recovery and passive recovery; 15-point recovery between nights. Optional Route 404 loop repeats a marked road segment once, with cancellation and automatic exit on leaving. Regression covers threshold/pause/recovery and actual two-pass loop from controlled approach. Fixed incorrect escaped PNG byte literal in test after 2.3 run 49541609193 reached the actual download; all earlier district/interior checks passed. Full acceptance pending. More complex geometry/time changes and bespoke entities deferred.
