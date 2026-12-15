@@ -65,12 +65,38 @@ try:
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
         assert page.evaluate("state.witnessLog") == [0]
+        # All six doors are passable on foot but not by car; opposite walls block feet.
+        assert page.evaluate("""() => buildings.slice(0,6).every((b,i)=>{
+            let [x,z,w,d]=b,[dx,dz]=roomInfo[i].door,ex=x+dx*w/2,ez=z+dz*d/2;
+            return !blocked(ex,ez,.32)&&blocked(ex,ez,1)&&blocked(x-dx*w/2,z-dz*d/2,.32)
+        })""")
+        # First interior: start near the doorway, walk through it using real input.
+        page.evaluate("() => {state.x=6;state.z=-18;state.yaw=0}")
+        page.keyboard.down("d")
+        page.wait_for_function("roomAt(state.x,state.z)===0 && state.x>10.9", timeout=15000)
+        page.keyboard.up("d")
+        page.wait_for_function("document.body.dataset.indoors==='yes'")
+        page.keyboard.press("h")
+        assert "Diner de June" in page.locator("#card h1").inner_text()
+        page.get_by_role("button", name="Anotar detalle del interior").click()
+        page.keyboard.press("j")
+        assert "recibo fechado mañana" in page.locator("#card p").inner_text()
+        page.get_by_role("button", name="Volver a la patrulla").click()
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert page.evaluate("state.roomLog") == [0]
+        page.keyboard.down("a")
+        page.wait_for_function("state.x<6.5", timeout=15000)
+        page.keyboard.up("a")
+        page.wait_for_function("document.body.dataset.indoors==='no'")
         page.evaluate("p => {state.x=p.x;state.z=p.z}", original)
         page.locator("#inspect").click()
         assert "La unidad que nunca regresó" in page.locator("#card h1").inner_text()
         page.locator("#card button").first.click()
         page.get_by_role("button", name="Iniciar turno 2").click()
         assert page.evaluate("state.witnessLog") == [0]
+        assert page.evaluate("state.roomLog") == [0]
         # Fixture positions for remaining investigations: not a traversal test.
         for i in range(1,6):
             page.evaluate("() => {let m=missions[state.n];state.x=m[2]-1;state.z=m[3];state.driving=false;save()}")
@@ -95,7 +121,7 @@ try:
         assert "TURNO 1/6" in page.locator("#status").inner_text()
         page.screenshot(path="native-web-qa.png")
         assert not errors, errors
-        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal")
+        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes")
         browser.close()
 finally:
     server.terminate()
