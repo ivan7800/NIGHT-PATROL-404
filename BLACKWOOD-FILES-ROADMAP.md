@@ -48,3 +48,6 @@ RC1 automated regression passed (49550600268). New candidate: 141 atlas cells, d
 
 ## 3.3 The Living Darkness
 3.2 regression passed. Nine regional visual profiles, ground materials, varied forests and verge detail, Coldwater water, distant mountains, density-based fog. 202 atlas cells. Scenery uses bounded streaming, no collision changes. No traversable terrain elevation added. Validation pending.
+
+## 3.4 The Sound of Madness
+3.3 CI passed. 9 regional sound profiles, 8 differentiated creature signatures, 7 footstep surfaces, speed-dependent engine and tire noise, stereo attenuation and bounded reverb. Existing audio toggles preserved. Validation pending, no external audio or new game mechanics.

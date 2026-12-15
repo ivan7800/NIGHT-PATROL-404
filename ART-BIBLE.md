@@ -42,3 +42,6 @@ Eight original redesigned silhouettes, eight baked anatomical animation phases e
 
 ## 3.3 The Living Darkness
 Nine region profiles, five ground looks including classic grass, regional forest density and fog, 13 new landscape atlas cells, deterministic bounded verge plants/markers and road cracks, water material on existing Coldwater lake, and distant original skyline silhouettes. Background mountains are billboards, not traversable elevation. All decorative items are non-solid and excluded from evidence sites. Visual review and performance acceptance pending.
+
+## 3.4 The Sound of Madness
+Nine regional beds plus existing indoor and other-realm profiles. Eight original creature signatures with distance attenuation and stereo pan, seven movement-based footstep surfaces, speed-dependent tire/engine harmonic, bounded stereo synthetic impulse and interior/realm reverb. Fixed shared audio graph; no microphone, recorded voices, external tracks or third-party assets. Sound update rate capped at approximately 33 Hz. Human listening and hardware acceptance pending.

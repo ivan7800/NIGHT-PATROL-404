@@ -149,3 +149,6 @@
 
 ## 3.3 The Living Darkness
 - Nine regional landscapes, five ground looks, new verge foliage, road markers and cracks, lake texture, distant mountain silhouettes and region fog. 13 new atlas cells. 3.2 CI passed; 3.3 pending.
+
+## 3.4 The Sound of Madness
+- Adaptive regional sound beds, spatial creature synthesis, movement-based surface footsteps, richer engine/tire sound and interior/realm reverb; added Web Audio regression. 3.3 CI passed; 3.4 pending.

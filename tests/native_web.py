@@ -50,6 +50,22 @@ try:
         page.wait_for_timeout(100)
         page.wait_for_function("mix && audio.state==='running'", timeout=10000)
         assert page.evaluate("mix.engine.osc.frequency.value>0")
+        # Audio graph and profiles: actual initialized Web Audio nodes, deterministic impulse.
+        assert page.evaluate("REGION_SOUND.length===9&&BEAST_SOUND.length===8&&Object.keys(FOOT_SURFACES).length===7&&mix.reverb.buffer.numberOfChannels===2&&mix.reverb.buffer.duration>=.64")
+        assert page.evaluate("mix.foot.src.loop&&mix.tire.src.loop&&mix.beastTexture.src.loop&&mix.reverbSend.gain.value>=0")
+        assert page.evaluate("stereoPan({x:0,z:0,yaw:0},10,0)===1&&stereoPan({x:0,z:0,yaw:0},-10,0)===-1")
+        assert page.evaluate("footSurface({x:0,z:-45})==='wet'&&footSurface({other:{room:0}})==='realm'&&reverbAmount({other:{room:0}})>.1")
+        assert page.evaluate("JSON.stringify(acousticProfile({x:-384,z:384}))!==JSON.stringify(acousticProfile({x:768,z:384}))")
+        audio_return=page.evaluate("({x:state.x,z:state.z,yaw:state.yaw,driving:state.driving,gear:state.gear,flashlight:state.flashlight})")
+        page.evaluate("()=>{let p=creatureAnchor(BESTIARY[0]);state.x=p.x+12;state.z=p.z;state.yaw=0;state.driving=false}")
+        page.wait_for_function("lastCreatureVoice===0&&mix.beastLow.gain.gain.value>.008",timeout=10000)
+        if page.evaluate("!!mix.beastLow.pan"):
+            page.wait_for_function("mix.beastLow.pan.pan.value<-.5")
+        page.evaluate("()=>{state.x=0;state.z=-45;state.other={room:0,returnAt:{x:0,z:-45,yaw:0}}}")
+        page.wait_for_function("mix.reverbSend.gain.value>.10")
+        page.evaluate("p=>{state.other=null;Object.assign(state,p)}",audio_return)
+        page.wait_for_function("mix.beastLow.gain.gain.value<.005&&mix.reverbSend.gain.value<.02",timeout=10000)
+        print("PASS: regional audio profiles, creature spatial gain and pan, bounded stereo impulse and realm reverb")
         assert page.evaluate("masterTarget()>0")
         page.locator("#volume").fill("25")
         assert page.locator("#volumeValue").inner_text() == "25%"
@@ -85,9 +101,13 @@ try:
         page.keyboard.up(" ")
         page.locator("#act").click()
         assert "A PIE" in page.locator("#status").inner_text()
+        footsteps=page.evaluate("footCount")
         page.keyboard.down("d")
         page.wait_for_function("state.x>=4.5", timeout=15000)
         page.keyboard.up("d")
+        assert page.evaluate("footCount")>footsteps
+        assert page.evaluate("Object.hasOwn(FOOT_SURFACES,lastFootSurface)")
+        print("PASS: footsteps triggered by actual on-foot displacement")
         z = page.evaluate("state.z")
         if abs(z+18)>1.5:
             key = "w" if z < -18 else "s"

@@ -63,3 +63,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 3.2 Creatures of the Void: new original creature art, eight-frame animation cycles and bestiary portraits of observed creatures. Existing investigation rules retained. Visual and performance verification pending.
 
 3.3 The Living Darkness: regional scenery, distant mountain silhouettes, road details, varied forests and local fog. Decorative landscape only, existing routes and saved games unchanged. Regression and visual acceptance pending.
+
+3.4 The Sound of Madness: regional ambient sound, distinct spatial creature signatures, seven footstep profiles, engine/tire layers and bounded stereo reverb. All original synthesized audio, no external tracks or recorded speech. Master volume/mute and music toggle retained. Listening and physical-device validation pending.

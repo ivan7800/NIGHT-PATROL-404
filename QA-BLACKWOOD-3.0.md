@@ -31,3 +31,6 @@ RC1 exact head 24a8bdd6fc57d424dcdc121eb5edc59fe11e053b passed CI 49550600268 in
 
 ## 3.2 / 3.3
 3.2 exact head 1ec95c1d92979de1ad61d9efc493ab7ea26f2610 passed CI 49554811338, including all 64 sprite frame checks and portrait UI. Short software-GPU measurements: low {'samples': 85, 'median_ms': 16.7, 'p95_ms': 33.4}; balanced {'samples': 72, 'median_ms': 33.3, 'p95_ms': 33.4}; high {'samples': 62, 'median_ms': 33.3, 'p95_ms': 50}. 3.3 adds deterministic regional scenery checks and captures; exact-head regression and actual screenshot review pending. No new physical or human acceptance.
+
+## 3.3 / 3.4
+3.3 exact head e549db8654daff2ee2d84a0e31161c10ec56d648 passed CI 49561421126. Short software GPU medians/p95: low 16.7/33.4, balanced 33.2/33.4, high 33.3/33.4 ms. 3.4 adds initialized audio graph, spatial gain/pan, reverb and real foot movement regression; pending exact-head CI and listening review. Synthesized sounds are not independently evaluated recordings or professional soundtrack tracks.
