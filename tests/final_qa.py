@@ -482,6 +482,28 @@ try:
         assert page.evaluate("load().director.history.some(e=>e.kind===0&&e.verified)")
         page.screenshot(path="visual-definitive-radio.png")
         mark("director three action-specific paths in fixtures and real stationary radio observation with persistent report")
+        # Living County: real renderer geometry plus route and observation coordinates.
+        assert page.evaluate("""()=>COUNTY_BYWAYS.length===3&&COUNTY_LANDMARKS.length===6&&BYWAY_SAMPLES.every(q=>wetRoadAt(q.x,q.z)&&!blocked(q.x,q.z,1))&&COUNTY_LANDMARKS.every(p=>!blocked(p.x,p.z,.32)&&Math.min(...BYWAY_SAMPLES.filter(q=>q.id===p.route).map(q=>dist(p.x,p.z,q.x,q.z)))<=24)""")
+        assert page.evaluate("""()=>COUNTY_BYWAYS.every((r,i)=>{let q=BYWAY_SAMPLES.filter(p=>p.id===i);return q.every((v,j)=>!j||dist(v.x,v.z,q[j-1].x,q[j-1].z)<=6.0001)})""")
+        mark("three connected byway paths, all route samples and six landmark positions passable")
+        # Use a position fixture for each discovery but require actual UI and persisted archive.
+        for i in range(6):
+            page.evaluate("i=>{let p=COUNTY_LANDMARKS[i];state.x=p.x;state.z=p.z;state.driving=false;tickLandmarks()}",i)
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Archivar hallazgo").click()
+            assert page.evaluate("i=>state.landmarkLog.includes(i)&&load().landmarkLog.includes(i)",i)
+        page.locator("#pause").click()
+        page.get_by_role("button",name="Lugares ocultos",exact=True).click()
+        assert "6" == str(page.evaluate("state.landmarkLog.length"))
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.landmarkSeen.length===6&&state.landmarkLog.length===6")
+        page.locator("#pause").click()
+        page.get_by_role("button",name="Atlas operativo",exact=True).click()
+        page.screenshot(path="visual-dev2-living-atlas.png")
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        mark("six hidden observations via actual UI at position fixtures, persistence and atlas rendering")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
