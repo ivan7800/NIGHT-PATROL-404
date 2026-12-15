@@ -19,3 +19,9 @@
 - Illuminated entrances, basic furniture, contextual H inspection and six optional narrative notes.
 - Rain overlay hidden indoors; notes persist in existing journal across shifts and reloads.
 - Browser tests for six doorway collision rules, actual first-room entry/exit, inspection and persistence. No advanced NPC routines yet.
+
+## 0.5 Alpha — Signals Beyond (candidate)
+- Six distinct procedural cosmic anomalies along patrol routes, proximity triggers and persistent exposure (0–96).
+- Optional R documentation and journal; encounters never block existing campaign progression or move the player.
+- Peripheral visual distortion without flashing/camera shake; reduced-motion support.
+- Browser tests for first road trigger, documentation, repeated interactions, persistence, reset and accessible placement. No advanced creature AI, audio overhaul or fourteen-night campaign yet.

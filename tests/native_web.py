@@ -38,6 +38,12 @@ try:
         page.wait_for_function("state.z > -22", timeout=25000)
         page.keyboard.up("w")
         assert int(page.locator("#speedValue").inner_text()) > 0
+        # The real first road traversal passes the first proximity trigger.
+        assert page.evaluate("state.anomalySeen") == [0]
+        assert page.evaluate("exposure(state)") == 10
+        # Documenting while moving is disallowed.
+        page.keyboard.press("r")
+        assert page.locator("#modal").is_hidden()
         page.keyboard.down(" ")
         page.wait_for_function("Math.abs(speed)<.3", timeout=15000)
         page.keyboard.up(" ")
@@ -52,6 +58,27 @@ try:
             page.keyboard.down(key)
             page.wait_for_function("Math.abs(state.z+18)<1.4", timeout=15000)
             page.keyboard.up(key)
+        # Optional anomaly interaction from an explicit nearby fixture.
+        anomaly_return = page.evaluate("({x:state.x,z:state.z,yaw:state.yaw})")
+        page.evaluate("() => {state.x=-5;state.z=-31}")
+        page.wait_for_function("document.body.dataset.anomaly==='near'")
+        page.keyboard.press("r")
+        assert page.locator("#card h1").inner_text() == "La silueta del arcén"
+        page.get_by_role("button", name="Registrar observación sin atribuir una causa").click()
+        assert page.evaluate("state.anomalyLog") == [0]
+        page.keyboard.press("r")
+        assert page.locator("#modal").is_hidden()
+        assert page.evaluate("exposure(state)") == 10
+        page.keyboard.press("j")
+        assert "La silueta del arcén" in page.locator("#card p").inner_text()
+        page.get_by_role("button", name="Volver a la patrulla").click()
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert page.evaluate("state.anomalyLog") == [0]
+        assert page.evaluate("state.anomalySeen") == [0]
+        page.evaluate("p => {Object.assign(state,p)}", anomaly_return)
+        assert page.evaluate("anomalies.every(a=>!blocked(a.x,a.z,.32))")
         # Witness interaction: separate position fixture, then restore traversal position.
         original = page.evaluate("({x:state.x,z:state.z})")
         page.evaluate("() => {state.x=6;state.z=-22}")
@@ -97,6 +124,8 @@ try:
         page.get_by_role("button", name="Iniciar turno 2").click()
         assert page.evaluate("state.witnessLog") == [0]
         assert page.evaluate("state.roomLog") == [0]
+        assert page.evaluate("state.anomalyLog") == [0]
+        assert page.evaluate("exposure(state)") == 10
         # Fixture positions for remaining investigations: not a traversal test.
         for i in range(1,6):
             page.evaluate("() => {let m=missions[state.n];state.x=m[2]-1;state.z=m[3];state.driving=false;save()}")
@@ -106,6 +135,8 @@ try:
                 page.get_by_role("button", name=f"Iniciar turno {i+2}").click()
         assert "Archivo preservado" in page.locator("#card h1").inner_text()
         page.get_by_role("button", name="Nueva campaña").click()
+        assert page.evaluate("state.anomalyLog") == []
+        assert page.evaluate("exposure(state)") == 0
         page.locator("#act").click()
         assert "A PIE" in page.locator("#status").inner_text()
         page.locator("#act").click()
@@ -121,7 +152,7 @@ try:
         assert "TURNO 1/6" in page.locator("#status").inner_text()
         page.screenshot(path="native-web-qa.png")
         assert not errors, errors
-        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes")
+        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset")
         browser.close()
 finally:
     server.terminate()
