@@ -28,3 +28,6 @@ RC1 exact head 24a8bdd6fc57d424dcdc121eb5edc59fe11e053b passed CI 49550600268 in
 
 ## 3.1 / 3.2
 3.1 exact head 9994f26c2a2971ad12f70807026d6e53f5630204 passed CI job 152574193933, run 49553617969. Brief software GPU timing: low {'samples': 68, 'median_ms': 33.3, 'p95_ms': 50}; balanced {'samples': 61, 'median_ms': 33.3, 'p95_ms': 50}; high {'samples': 51, 'median_ms': 33.4, 'p95_ms': 50.1}. 3.2 adds pixel-data checks, eight creature screenshots and bestiary portrait check. Pending exact-head CI and actual visual review, physical tests and human acceptance.
+
+## 3.2 / 3.3
+3.2 exact head 1ec95c1d92979de1ad61d9efc493ab7ea26f2610 passed CI 49554811338, including all 64 sprite frame checks and portrait UI. Short software-GPU measurements: low {'samples': 85, 'median_ms': 16.7, 'p95_ms': 33.4}; balanced {'samples': 72, 'median_ms': 33.3, 'p95_ms': 33.4}; high {'samples': 62, 'median_ms': 33.3, 'p95_ms': 50}. 3.3 adds deterministic regional scenery checks and captures; exact-head regression and actual screenshot review pending. No new physical or human acceptance.

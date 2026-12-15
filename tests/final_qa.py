@@ -361,7 +361,7 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===189&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===189")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===202&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===202")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
@@ -389,6 +389,18 @@ try:
         page.screenshot(path="visual-v32-bestiary.png")
         page.get_by_role("button",name="Volver a la patrulla").click()
         mark("64 populated creature frames, anatomical animation, reduced motion and observed-creature portraits")
+        # Regional artwork: deterministic sectors, bounded scenery, accessible clues.
+        assert page.evaluate("BIOMES.length===9&&new Set(BIOMES.map(p=>p.ground)).size>=5&&BIOMES.every(p=>ART.cells[p.ground]&&ART.cells[p.tree]&&ART.cells[p.accent])")
+        assert page.evaluate("fogDensity({x:768,z:384})>fogDensity({x:384,z:-768})")
+        assert page.evaluate("""()=>{let sectors=[];for(let x=0;x<16;x++)for(let z=0;z<16;z++)sectors.push(sectorData(x,z));return sectors.every(v=>v.decor.length<=48&&v.decor.every(o=>ART.cells[o.name]&&(!o.ground?(!wetRoadAt(o.x,o.z)&&sceneryClear(o.x,o.z)):wetRoadAt(o.x,o.z))))}""")
+        assert page.evaluate("COUNTY_SITES.every(p=>[0,1].every(k=>{let a=countyClue(p,k);return !blocked(a.x,a.z,.32)}))")
+        assert page.evaluate("skylineSprites({x:400,z:-760,yaw:Math.PI}).some(o=>o.name==='mountainPeak')")
+        assert page.evaluate("COUNTY_SITE_GEOMETRY.some(o=>o.solid&&o.a[7]==='waterDark')")
+        for i in [1,2,5,7,8]:
+            page.evaluate("i=>{let p=DISTRICTS[i];state.x=p.x;state.z=p.z+35;state.yaw=i===7?Math.PI:0;state.driving=true;state.cx=state.x;state.cz=state.z;state.other=null}",i)
+            page.wait_for_timeout(160)
+            page.screenshot(path=f"visual-v33-landscape-{i}.png")
+        mark("nine regional profiles, deterministic bounded scenery, skyline and water materials, clue accessibility")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"

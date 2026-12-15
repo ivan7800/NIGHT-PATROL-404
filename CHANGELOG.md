@@ -146,3 +146,6 @@
 
 ## 3.2 Creatures of the Void
 - Reworked eight creatures with eight animation frames each, observed-creature portraits and distant Titan fog adjustment. 3.1 CI passed; 3.2 pending.
+
+## 3.3 The Living Darkness
+- Nine regional landscapes, five ground looks, new verge foliage, road markers and cracks, lake texture, distant mountain silhouettes and region fog. 13 new atlas cells. 3.2 CI passed; 3.3 pending.

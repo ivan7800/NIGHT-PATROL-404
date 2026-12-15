@@ -39,3 +39,6 @@ Expanded atlas to 512×2048 retaining all old cell coordinates; 14 original new 
 
 ## 3.2 Creatures of the Void
 Eight original redesigned silhouettes, eight baked anatomical animation phases each (64 total); no new runtime skeletal rig or AI. Distinct limbs, gills, stitched uniform, mouths and organic aperture. Fixed reduced-motion frame and modest Titan fog adjustment. Bestiary portrait gallery restricted to observed creatures. Existing observation conditions unchanged. Visual acceptance pending.
+
+## 3.3 The Living Darkness
+Nine region profiles, five ground looks including classic grass, regional forest density and fog, 13 new landscape atlas cells, deterministic bounded verge plants/markers and road cracks, water material on existing Coldwater lake, and distant original skyline silhouettes. Background mountains are billboards, not traversable elevation. All decorative items are non-solid and excluded from evidence sites. Visual review and performance acceptance pending.

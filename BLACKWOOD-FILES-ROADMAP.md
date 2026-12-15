@@ -45,3 +45,6 @@ RC1 automated regression passed (49550600268). New candidate: 141 atlas cells, d
 
 ## 3.2 Creatures of the Void
 3.1 automated regression passed. Redesigned all eight bestiary sprites, 64 baked animation phases, 189 total atlas cells. Distinct speeds, reduced-motion frame selection, Titan fog and observed-creature gallery. No new mechanics or save format changes. Acceptance pending.
+
+## 3.3 The Living Darkness
+3.2 regression passed. Nine regional visual profiles, ground materials, varied forests and verge detail, Coldwater water, distant mountains, density-based fog. 202 atlas cells. Scenery uses bounded streaming, no collision changes. No traversable terrain elevation added. Validation pending.
