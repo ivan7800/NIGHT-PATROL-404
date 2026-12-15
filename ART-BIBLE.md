@@ -24,3 +24,6 @@ Atlas expands to 256x512, 25 occupied cells. Side/front/rear/quarter vehicle art
 
 ## 0.9E interface
 Cinematic title over the actual renderer, warm dispatch typography and paper journal. Quality presets alter world resolution, not HUD text. No external imagery or fake loading progress.
+
+## RC5 peripheral county
+Eight original sign tiles plus field beacon; geometry shared between WebGL and Canvas, physically blocking solid props. Forest paths, cemetery stones, gas canopy, farm silos, quarry rocks, covered passage, bunker exterior and antennas. Outdoor sites, not full interior levels. Map scale expanded and discoveries revealed locally.

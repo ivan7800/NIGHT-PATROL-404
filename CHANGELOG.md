@@ -88,3 +88,8 @@
 - Six named character profiles and individual original pixel sprites, 28 authored optional questions and responses across fourteen nights. Returning witnesses remember previous case handling and recorded interviews; additional replies branch according to prior verified decisions.
 - Persistent deduplicated supplementary statements in the journal, migrated from earlier saves; original witness records and campaign score preserved.
 - Browser checks for first interview, response persistence/deduplication and cross-night memory logic; screenshot of interview. No voice acting or full conversation traversal claimed.
+
+## RC5 Beyond Blackwood (candidate)
+- World dimensions grow from 200 to 320 units square; main roads extended, four peripheral road segments, new forest belt and eight physical outdoor landmarks with original signs and evidence markers. Covered tunnel has collision walls and a drivable passage; bunker exterior only.
+- Optional discovery and evidence records persist across nights, legacy saves and expanded coordinates supported; no primary score effect. Map scale updated; H inspects nearby field evidence on foot.
+- Tests cover actual travel beyond former boundary, tunnel/limit collision, all evidence coordinates, first discovery/record/reload/deduplication. No claim of full exploration or interior bunker.
