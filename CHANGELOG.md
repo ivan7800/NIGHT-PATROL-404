@@ -68,3 +68,8 @@
 - Cinematic title menu, aged-paper journal, accessible service manual.
 - Session-only free patrol with six selectable reference destinations and isolated five-step interactive training. Campaign save key unchanged.
 - Persistent 180/240/320p quality profiles; tests cover save isolation, tutorial sequence with final approach fixture, settings persistence, and menu screenshots. No dedicated loading film or illustrated dossier portraits yet.
+
+## 0.9F — Quality Assurance (candidate)
+- Explicit Canvas diagnostic route, stricter malformed-save checks, touch layout with safe area, free-destination record reset.
+- Added device regression for emulated mobile, simulated gamepad, Canvas fallback and malformed saves; diagnostic frame timings and machine-readable report.
+- Release gate documented; physical devices, human art acceptance and performance targets remain pending.

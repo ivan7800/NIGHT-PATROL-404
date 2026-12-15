@@ -19,3 +19,5 @@ Pixel Luxe vertical slice: original atlas, fixed 240p world rendering, material 
 0.9D adds original three-pose anomaly animation, pixel-resolution weather and contact shadows. Effects respect reduced motion; no gameplay or save changes.
 
 0.9E: cinematic menu, paper journal, free patrol and interactive tutorial, 180/240/320p quality settings. Free/training sessions do not write campaign saves.
+
+0.9F: see QA-PIXEL-LUXE.md for release gates. Diagnostic fallback ?renderer=canvas. CI device emulation and frame timing report are not physical hardware certification.
