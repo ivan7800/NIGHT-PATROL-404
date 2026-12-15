@@ -54,3 +54,6 @@ RC1 automated regression passed (49550600268). New candidate: 141 atlas cells, d
 
 ## 3.5 Premium Experience
 Operational atlas, six category inventory, immediate captured image preview, service settings, touch shortcuts and D-pad menu focus/confirmation. No campaign or save schema change. Regression and visual acceptance pending.
+
+## 3.6 Performance & Stability
+3.4 and 3.5 CI passed. 3.6 optimizes collision broad phase, active sector aggregation, Canvas geometry conversion, WebGL upload buffer, fragment alpha test, HUD/weather update rate and paused rendering. Adds reference equivalence and 30-second multi-region soak. No gameplay or save format change. Validation pending. 4.0 acceptance remains gated.

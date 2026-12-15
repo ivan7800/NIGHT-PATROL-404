@@ -37,3 +37,6 @@ RC1 exact head 24a8bdd6fc57d424dcdc121eb5edc59fe11e053b passed CI 49550600268 in
 
 ## 3.4 / 3.5
 3.4 run 49562828743 status at patch: in_progress. 3.5 adds menu gamepad navigation, expanded atlas, inventory and settings UI regression. Pending exact-head CI and physical acceptance. No claim of professional UI or full controller support.
+
+## 3.5 / 3.6
+3.4 exact CI 49562828743 and 3.5 exact head 30c26b92f66d922e6d9a31203601da682cddb909 CI 49563553905 successful. 3.5 short software GPU median/p95 ms: low 16.7/33.4, balanced 33.3/33.4, high 33.3/50. 3.6 broad-phase collision grid with unchanged strict narrow phase, aggregate and Canvas box cache, reusable sprite uploads, early alpha discard, paused rendering suppression, rate-limited HUD/weather. Added independent reference collision checks, paused render counter check and 30-second multi-region fixture soak. Exact-head tests pending; no claim of improved FPS, memory leak absence or physical-device performance. Ten-minute physical p95 goal remains pending.

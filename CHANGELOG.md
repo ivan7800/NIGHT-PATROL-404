@@ -155,3 +155,6 @@
 
 ## 3.5 Premium Experience
 - Refined period UI, operational county atlas, inventory cards, current image preview, service settings, touch shortcuts and simulated gamepad menu checks. Candidate validation pending.
+
+## 3.6 Performance & Stability
+- Spatial collision broad phase, cache reuse, bounded sprite uploads, early alpha discard, HUD/weather rate control, paused render suppression and 30-second soak. 3.4/3.5 CI passed; 3.6 pending.
