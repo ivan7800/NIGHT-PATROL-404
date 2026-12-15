@@ -24,6 +24,10 @@ try:
         page.goto(url)
         page.get_by_role("button", name="Nueva campaña").click()
         assert "TURNO 1/14" in page.locator("#status").inner_text()
+        assert page.evaluate("trafficAt().length===2")
+        x0 = page.evaluate("trafficAt()[0].x")
+        page.wait_for_function("(x)=>trafficAt()[0].x>x+0.4", arg=x0)
+        assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         page.wait_for_function("mix && audio.state==='running'", timeout=10000)
         assert page.evaluate("mix.engine.osc.frequency.value>0")
@@ -154,16 +158,31 @@ try:
         page.get_by_role("button", name="Nueva campaña").click()
         assert page.evaluate("state.anomalyLog") == []
         assert page.evaluate("exposure(state)") == 0
+        # Isolated traffic fixture: place the player ahead of one car and check braking.
+        page.evaluate("() => {state.x=5;state.z=2.05;state.cx=5;state.cz=2.05;state.traffic[0]={x:0,v:7.5}}")
+        page.wait_for_function("state.traffic[0].v<.3", timeout=10000)
+        assert page.evaluate("state.traffic[0].x<2")
+        # Timed event threshold and paused clock are checked without waiting 32 seconds.
+        page.evaluate("state.worldTime=31.98")
+        page.wait_for_function("state.incidents.includes(0)")
+        page.keyboard.press("j")
+        assert "AVISOS DEL TURNO" in page.locator("#card p").inner_text()
+        assert "Central:" in page.locator("#card p").inner_text()
+        paused = page.evaluate("state.worldTime")
+        page.wait_for_timeout(300)
+        assert page.evaluate("state.worldTime") == paused
+        page.get_by_role("button", name="Volver a la patrulla").click()
         # Legacy six-night save format resumes without losing progress.
         # Stop the live session first: otherwise a visibilitychange pause or periodic autosave can overwrite the fixture.
         page.locator("#pause").click()
         page.get_by_role("button", name="Menú principal").click()
-        page.evaluate("""() => {let old=fresh(5,3,Array.from({length:5},()=>({case:"Caso anterior",choice:"Registro conservado"})));delete old.witnessLog;delete old.roomLog;delete old.anomalySeen;delete old.anomalyLog;localStorage.setItem(SAVE,JSON.stringify(old))}""")
+        page.evaluate("""() => {let old=fresh(5,3,Array.from({length:5},()=>({case:"Caso anterior",choice:"Registro conservado"})));delete old.witnessLog;delete old.roomLog;delete old.anomalySeen;delete old.anomalyLog;delete old.worldTime;delete old.incidents;delete old.traffic;localStorage.setItem(SAVE,JSON.stringify(old))}""")
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
         status = page.locator("#status").inner_text()
         assert "TURNO 6/14" in status, status
         assert page.evaluate("state.score===3 && state.log.length===5 && Array.isArray(state.anomalyLog)")
+        assert page.evaluate("trafficAt().length===2 && state.worldTime>=0 && Array.isArray(state.incidents)")
         page.locator("#pause").click()
         page.get_by_role("button", name="Menú principal").click()
         page.get_by_role("button", name="Nueva campaña").click()
@@ -188,7 +207,7 @@ try:
         assert "TURNO 1/14" in page.locator("#status").inner_text()
         page.screenshot(path="native-web-qa.png")
         assert not errors, errors
-        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset, fourteen-night progression, five ending rules and legacy saves, Web Audio graph, volume, mute, pause and settings persistence")
+        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset, fourteen-night progression, five ending rules and legacy saves, Web Audio graph, volume, mute, pause and settings persistence, moving traffic, braking, timed incidents and pause clock")
         browser.close()
 finally:
     server.terminate()
