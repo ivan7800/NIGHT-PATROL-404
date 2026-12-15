@@ -31,3 +31,8 @@
 - Five outcome conditions based on preserved evidence and anomaly records; prior case context in late investigations.
 - Preserves legacy active saves; existing six-room geometry reused intentionally.
 - Regression covers fourteen case decisions (fixtures for later travel), five ending rules, save migration and prior systems. No claim of full manual campaign traversal or original Godot content parity.
+
+## 0.7 Alpha — Ghost Frequencies (candidate)
+- One bounded synthesized audio graph: engine linked to speed, rain and wind, siren linked to police lights, radio static and stereo anomaly tones.
+- Persistent volume and mute, safe autoplay activation on player action, fade to silence in pause/menu, no external samples.
+- Browser tests for audio context, engine frequency, master gain, mute, pause and saved settings. Subjective audio quality remains unverified.

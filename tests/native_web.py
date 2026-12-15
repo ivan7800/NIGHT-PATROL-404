@@ -25,6 +25,18 @@ try:
         page.get_by_role("button", name="Nueva campaña").click()
         assert "TURNO 1/14" in page.locator("#status").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
+        page.wait_for_function("mix && audio.state==='running'", timeout=10000)
+        assert page.evaluate("mix.engine.osc.frequency.value>0")
+        assert page.evaluate("masterTarget()>0")
+        page.locator("#volume").fill("25")
+        assert page.locator("#volumeValue").inner_text() == "25%"
+        assert page.evaluate("Math.abs(masterTarget()-.1625)<.001")
+        page.locator("#sound").click()
+        assert page.evaluate("muted && masterTarget()===0")
+        page.wait_for_function("mix.master.gain.value < .005")
+        page.locator("#sound").click()
+        page.wait_for_function("mix.master.gain.value > .10")
+        assert page.evaluate("JSON.parse(localStorage.getItem(AUDIO_KEY)).volume===.25")
         page.locator("#lights").click()
         assert page.locator("body").get_attribute("data-lights") == "on"
         page.keyboard.press("l")
@@ -38,6 +50,7 @@ try:
         page.wait_for_function("state.z > -22", timeout=25000)
         page.keyboard.up("w")
         assert int(page.locator("#speedValue").inner_text()) > 0
+        assert page.evaluate("mix.engine.osc.frequency.value > 45")
         # The real first road traversal passes the first proximity trigger.
         assert page.evaluate("state.anomalySeen") == [0]
         assert page.evaluate("exposure(state)") == 10
@@ -163,13 +176,19 @@ try:
         page.get_by_role("button", name="Continuar patrulla").click()
         assert "TURNO 1/14" in page.locator("#status").inner_text()
         page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
+        assert page.locator("#volumeValue").inner_text() == "25%"
+        assert page.evaluate("!muted")
+        page.locator("#pause").click()
+        assert page.evaluate("masterTarget()===0")
+        page.wait_for_function("mix.master.gain.value < .005")
+        page.get_by_role("button", name="Volver a la patrulla").click()
         context.set_offline(True)
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
         assert "TURNO 1/14" in page.locator("#status").inner_text()
         page.screenshot(path="native-web-qa.png")
         assert not errors, errors
-        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset, fourteen-night progression, five ending rules and legacy saves")
+        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset, fourteen-night progression, five ending rules and legacy saves, Web Audio graph, volume, mute, pause and settings persistence")
         browser.close()
 finally:
     server.terminate()
