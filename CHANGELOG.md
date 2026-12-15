@@ -103,3 +103,7 @@
 - Four nearby warm/cool light pools in both renderers, rain-dependent road highlights, procedural dithered ground glints, small lamp halos and reduced-motion-aware moth sprites. Added decorative fixtures without collision changes.
 - Original synthesized three-voice ambient score with seven location palettes, filtered environmental noise and nonverbal whisper-like interference. Independent persistent music switch; master mute and pause still apply.
 - Regression checks bounded lights, wet-road predicates, atlas, audio graph and actual gain fade. No raytraced reflections, recorded voices or full soundtrack recordings. Visual and listening acceptance pending.
+
+## RC8 Final Quality (candidate)
+- Local campaign JSON export/import, version/size/position validation, explicit replacement confirmation and rejection without modifying current save.
+- Added real continuous driving test, actual file backup round trip and controlled all-link/all-field-evidence regression with JSON report. GOLD manual/device gates remain open.

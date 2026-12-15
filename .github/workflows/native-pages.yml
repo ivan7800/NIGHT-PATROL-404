@@ -10,6 +10,7 @@ on:
       - tests/native_web.py
       - tests/visual_compare.py
       - tests/device_qa.py
+      - tests/final_qa.py
       - .github/workflows/native-pages.yml
   pull_request:
     branches: [main]
@@ -34,6 +35,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/native_web.py
       - run: python tests/device_qa.py
+      - run: python tests/final_qa.py
       - run: python tests/visual_compare.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -43,6 +45,7 @@ jobs:
             native-web-qa.png
             visual-*.png
             qa-device-report.json
+            qa-final-report.json
           if-no-files-found: ignore
       - name: Prepare static site
         run: |
