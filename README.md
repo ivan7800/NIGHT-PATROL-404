@@ -27,3 +27,5 @@ RC2 Patrol Depth candidate: compass and 14 optional dispatch observations, avail
 RC3 candidate adds fleeting visual road apparitions, six encounter types and automatic field observations in the journal. Trigger conditions require active driving on a suitable road; no collision or score effect.
 
 RC4 candidate: six differentiated witnesses, 28 optional follow-up questions and memory of earlier case decisions. Additional statements are preserved separately in the journal.
+
+RC5 candidate expands Blackwood to 320x320 world units, with eight peripheral outdoor sites, exploration journal and optional field evidence. Use H on foot near violet markers. Main case coordinates unchanged.
