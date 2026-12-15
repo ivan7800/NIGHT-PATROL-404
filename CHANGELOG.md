@@ -107,3 +107,6 @@
 ## RC8 Final Quality (candidate)
 - Local campaign JSON export/import, version/size/position validation, explicit replacement confirmation and rejection without modifying current save.
 - Added real continuous driving test, actual file backup round trip and controlled all-link/all-field-evidence regression with JSON report. GOLD manual/device gates remain open.
+
+## The Blackwood Files 2.0 world alpha
+- 2048-unit county, 128-unit streaming sectors, bounded active window/cache, deterministic roadside forests and nine district anchors. Central map and campaign preserved. County overview and persistent visits. This is a foundation, not completed expansion.

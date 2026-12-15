@@ -40,6 +40,22 @@ try:
             page.keyboard.up(" ")
         assert page.evaluate("state.z>120 && state.z<=WORLD_LIMIT && state.driving")
         mark("real continuous driving from spawn to expanded north road")
+        # 2.0: drive farther using actual input, not a teleport.
+        page.keyboard.down("w")
+        try:
+            page.wait_for_function("state.z>400",timeout=90000)
+        finally:
+            page.keyboard.up("w")
+        page.keyboard.down(" ")
+        try:
+            page.wait_for_function("Math.abs(speed)<.3",timeout=15000)
+        finally:
+            page.keyboard.up(" ")
+        assert page.evaluate("state.z>400 && activeSectors.length<=9 && sectorCache.size<=36 && sectorIndex(state.z)>=11")
+        assert page.evaluate("(()=>{let a=JSON.stringify(sectorData(0,0));for(let i=0;i<16;i++)for(let j=0;j<16;j++)sectorData(i,j);return a===JSON.stringify(sectorData(0,0))&&sectorCache.size<=36})()")
+        assert page.evaluate("!blocked(0,900,1)&&blocked(0,1021,1)&&DISTRICTS.length===9")
+        page.screenshot(path="visual-v20-sector-road.png")
+        mark("actual crossing multiple streamed sectors; deterministic regeneration and bounded cache")
         page.locator("#pause").click()
         page.get_by_role("button",name="Menú principal").click()
         saved=page.evaluate("JSON.parse(localStorage.getItem(SAVE))")

@@ -35,3 +35,5 @@ RC6 candidate: open the Mesa de conexiones in the journal to compare recorded ev
 RC7 candidate adds localized warm/cool lighting, wet-road highlights, ambient sprites and original synthesized zone score. Música toggles the score independently of environmental audio.
 
 RC8: Copias de seguridad in the title menu exports local JSON and imports compatible campaigns with explicit replacement confirmation. See QA-FINAL-QUALITY.md for the release gate and limitations.
+
+The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADMAP.md. Keep RC8 as stable classic; expansion coordinates beyond the classic boundary are incompatible with RC8.

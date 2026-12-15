@@ -271,8 +271,8 @@ try:
         # Reset the independent clock for the following pre-existing incident fixture.
         page.evaluate("state.worldTime=0;state.incidents=[]")
         # Expanded world: traverse the former map boundary using real input.
-        assert page.evaluate("WORLD_LIMIT===156 && OUTPOSTS.length===8 && OUTPOSTS.every(p=>!blocked(p.x,p.z,.32))")
-        assert page.evaluate("!blocked(0,138,1) && blocked(4.6,138,.32) && blocked(0,157,.32)")
+        assert page.evaluate("WORLD_LIMIT===1020 && OUTPOSTS.length===8 && OUTPOSTS.every(p=>!blocked(p.x,p.z,.32))")
+        assert page.evaluate("!blocked(0,138,1) && blocked(4.6,138,.32) && !blocked(0,157,.32) && blocked(0,1021,.32)")
         page.evaluate("() => {state.x=0;state.z=90;state.yaw=0;state.cx=0;state.cz=90;state.cyaw=0;state.driving=true;speed=0}")
         page.keyboard.down("w")
         page.wait_for_function("state.z>104",timeout=25000)
