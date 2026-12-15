@@ -51,3 +51,6 @@ RC1 automated regression passed (49550600268). New candidate: 141 atlas cells, d
 
 ## 3.4 The Sound of Madness
 3.3 CI passed. 9 regional sound profiles, 8 differentiated creature signatures, 7 footstep surfaces, speed-dependent engine and tire noise, stereo attenuation and bounded reverb. Existing audio toggles preserved. Validation pending, no external audio or new game mechanics.
+
+## 3.5 Premium Experience
+Operational atlas, six category inventory, immediate captured image preview, service settings, touch shortcuts and D-pad menu focus/confirmation. No campaign or save schema change. Regression and visual acceptance pending.

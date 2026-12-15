@@ -65,3 +65,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 3.3 The Living Darkness: regional scenery, distant mountain silhouettes, road details, varied forests and local fog. Decorative landscape only, existing routes and saved games unchanged. Regression and visual acceptance pending.
 
 3.4 The Sound of Madness: regional ambient sound, distinct spatial creature signatures, seven footstep profiles, engine/tire layers and bounded stereo reverb. All original synthesized audio, no external tracks or recorded speech. Master volume/mute and music toggle retained. Listening and physical-device validation pending.
+
+3.5 candidate: Atlas operativo available in journal and pause, choose one of 12 destinations; inventory shows six evidence categories; captured photo previews immediately before PNG download. Settings accessible in title/pause, D-pad up/down and A navigate buttons. Touch shortcuts available in HUD details. Existing controls preserved. Physical-device validation pending.

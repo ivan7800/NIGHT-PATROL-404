@@ -34,3 +34,6 @@ RC1 exact head 24a8bdd6fc57d424dcdc121eb5edc59fe11e053b passed CI 49550600268 in
 
 ## 3.3 / 3.4
 3.3 exact head e549db8654daff2ee2d84a0e31161c10ec56d648 passed CI 49561421126. Short software GPU medians/p95: low 16.7/33.4, balanced 33.2/33.4, high 33.3/33.4 ms. 3.4 adds initialized audio graph, spatial gain/pan, reverb and real foot movement regression; pending exact-head CI and listening review. Synthesized sounds are not independently evaluated recordings or professional soundtrack tracks.
+
+## 3.4 / 3.5
+3.4 run 49562828743 status at patch: in_progress. 3.5 adds menu gamepad navigation, expanded atlas, inventory and settings UI regression. Pending exact-head CI and physical acceptance. No claim of professional UI or full controller support.

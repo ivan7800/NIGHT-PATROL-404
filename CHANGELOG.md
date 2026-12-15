@@ -152,3 +152,6 @@
 
 ## 3.4 The Sound of Madness
 - Adaptive regional sound beds, spatial creature synthesis, movement-based surface footsteps, richer engine/tire sound and interior/realm reverb; added Web Audio regression. 3.3 CI passed; 3.4 pending.
+
+## 3.5 Premium Experience
+- Refined period UI, operational county atlas, inventory cards, current image preview, service settings, touch shortcuts and simulated gamepad menu checks. Candidate validation pending.

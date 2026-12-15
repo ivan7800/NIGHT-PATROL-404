@@ -45,3 +45,6 @@ Nine region profiles, five ground looks including classic grass, regional forest
 
 ## 3.4 The Sound of Madness
 Nine regional beds plus existing indoor and other-realm profiles. Eight original creature signatures with distance attenuation and stereo pan, seven movement-based footstep surfaces, speed-dependent tire/engine harmonic, bounded stereo synthetic impulse and interior/realm reverb. Fixed shared audio graph; no microphone, recorded voices, external tracks or third-party assets. Sound update rate capped at approximately 33 Hz. Human listening and hardware acceptance pending.
+
+## 3.5 Premium Experience
+Refined service title and dossier styling, operational 512px atlas with real navigation target, six evidence summaries and current photo preview, actual persistent audio settings and D-pad menu navigation. No fabricated photography, previous photographs remain metadata only. Reduced motion disables new button transitions. Physical accessibility and visual acceptance pending.

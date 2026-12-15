@@ -401,6 +401,25 @@ try:
             page.wait_for_timeout(160)
             page.screenshot(path=f"visual-v33-landscape-{i}.png")
         mark("nine regional profiles, deterministic bounded scenery, skyline and water materials, clue accessibility")
+        page.keyboard.press("j")
+        page.get_by_role("button",name="Atlas operativo",exact=True).click()
+        assert page.locator(".fullAtlas").is_visible()
+        assert page.locator("#atlasDestination option").count()==12
+        page.locator("#atlasDestination").select_option("5")
+        page.screenshot(path="visual-v35-atlas.png")
+        page.get_by_role("button",name="Establecer rumbo").click()
+        assert page.evaluate("state.countyTarget===5")
+        page.keyboard.press("i")
+        page.get_by_role("button",name="Inventario de evidencias").click()
+        assert page.locator(".inventoryTile").count()==6
+        page.screenshot(path="visual-v35-inventory.png")
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        page.locator("#pause").click()
+        page.get_by_role("button",name="Configuración de servicio").click()
+        page.locator("#serviceVolume").fill("35")
+        assert page.evaluate("volume===.35&&JSON.parse(localStorage.getItem(AUDIO_KEY)).volume===.35")
+        page.get_by_role("button",name="Volver",exact=True).click()
+        mark("operational atlas target, six inventory categories and actual persistent service settings")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
