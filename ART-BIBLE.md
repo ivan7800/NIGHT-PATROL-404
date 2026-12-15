@@ -27,3 +27,6 @@ Cinematic title over the actual renderer, warm dispatch typography and paper jou
 
 ## RC5 peripheral county
 Eight original sign tiles plus field beacon; geometry shared between WebGL and Canvas, physically blocking solid props. Forest paths, cemetery stones, gas canopy, farm silos, quarry rocks, covered passage, bunker exterior and antennas. Outdoor sites, not full interior levels. Map scale expanded and discoveries revealed locally.
+
+## RC7 night atmosphere
+Bounded four-light approximation shared across renderers, soft warm/cool pools, rain-only dithered ground glints and small lamp halos, restrained motion. Original synthesized ambient soundscape uses seven location-specific pitch/filter palettes and bounded audio graph; no third-party recordings.
