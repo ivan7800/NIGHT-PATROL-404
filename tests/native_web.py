@@ -29,6 +29,18 @@ try:
         page.wait_for_function("(x)=>trafficAt()[0].x>x+0.4", arg=x0)
         assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
+        assert page.evaluate("canvas.height===240 && canvas.width===pixelSize()[0]")
+        assert page.evaluate("ART.atlas.width===256 && Object.keys(ART.cells).length===16")
+        assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='witness')")
+        assert page.evaluate("getComputedStyle(canvas).imageRendering!=='auto'")
+        page.screenshot(path="visual-after-patrol.png")
+        # Save a controlled visual sample, without modifying campaign progression.
+        pos=page.evaluate("({x:state.x,z:state.z,yaw:state.yaw,driving:state.driving})")
+        page.evaluate("() => {state.x=1;state.z=-22;state.yaw=1.57;state.driving=false}")
+        page.wait_for_timeout(250)
+        page.screenshot(path="visual-after-diner.png")
+        page.evaluate("p=>Object.assign(state,p)",pos)
+        page.wait_for_timeout(100)
         page.wait_for_function("mix && audio.state==='running'", timeout=10000)
         assert page.evaluate("mix.engine.osc.frequency.value>0")
         assert page.evaluate("masterTarget()>0")
@@ -207,7 +219,7 @@ try:
         assert "TURNO 1/14" in page.locator("#status").inner_text()
         page.screenshot(path="native-web-qa.png")
         assert not errors, errors
-        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset, fourteen-night progression, five ending rules and legacy saves, Web Audio graph, volume, mute, pause and settings persistence, moving traffic, braking, timed incidents and pause clock")
+        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset, fourteen-night progression, five ending rules and legacy saves, Web Audio graph, volume, mute, pause and settings persistence, moving traffic, braking, timed incidents and pause clock, pixel atlas, internal resolution and sprite placement")
         browser.close()
 finally:
     server.terminate()

@@ -42,3 +42,9 @@
 - Procedural car bodies, wheels, headlamps, tail lamps and police livery; roadside and building accents.
 - Small witness position routines, simulated patrol clock and two timed dispatch notices per shift in journal.
 - Persistent current-shift traffic and time with legacy default migration. Tests cover movement, braking, timed event and paused clock. Full traffic AI, art overhaul and visual human acceptance pending.
+
+## 0.9A — Pixel Luxe vertical slice (candidate)
+- 240p adaptive-width nearest-neighbor world, original 16-cell texture/sprite atlas, textured asphalt, ground, wall, roof, floor and furniture, layered distance fog and subtle ordered dither in WebGL.
+- Replaced cube tree/witness/anomaly visuals with alpha-cutout textured billboards; Canvas fallback uses same sprites.
+- Pixel-drawn dashboard, restrained high-contrast HUD and journal. No changes to campaign, collision geometry or saves except cache version.
+- Added regression checks and reproducible matched before/after screenshots. Detailed vehicle art, distinct facades and human visual approval remain pending.
