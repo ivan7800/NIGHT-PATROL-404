@@ -55,3 +55,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 2.8 candidate: select Endless Night at the title menu. K requests or investigates a radio incident; stop and walk to both markers. Pause > Registro Endless Night shows history and allows discarding an active incident. Its save is separate from the 30-night campaign and classic free patrol. Eighteen authored stories recur in shuffled cycles with variable locations.
 
 2.9 candidate: refined lighting, district facades, vegetation, alternate realm palettes and sound. Low profile reduces weather particles; all profiles cull out-of-view trees and distant classic geometry. Full visual and sustained performance validation remains pending.
+
+3.0 RC1 candidate: compact objective HUD; Detalles expands investigation status and map click/tap toggles overview. See QA-BLACKWOOD-3.0.md for verified 2.9 evidence and pending RC1 physical/human acceptance. RC8 remains stable.

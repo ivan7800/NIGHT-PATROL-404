@@ -91,6 +91,18 @@ try:
             finally:
                 cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
             p.wait_for_function("!keys.has('w')")
+            # Compact HUD must not cover the center; detail and map are real touch controls.
+            assert p.locator("#hudDetails").is_hidden()
+            assert p.evaluate("document.querySelector('#top .panel').getBoundingClientRect().bottom < innerHeight*.50"),label
+            p.locator("#hudDetailToggle").tap()
+            assert p.locator("#hudDetails").is_visible()
+            assert p.locator("#hudDetailToggle").get_attribute("aria-expanded")=="true"
+            p.locator("#hudDetailToggle").tap()
+            assert p.locator("#hudDetails").is_hidden()
+            p.locator("#map").tap()
+            assert p.evaluate("countyMap===true")
+            p.locator("#map").tap()
+            assert p.evaluate("countyMap===false")
             p.screenshot(path=f"visual-qa-mobile-{label}.png")
             mark("emulated mobile "+label+" controls and movement")
             ctx.close()

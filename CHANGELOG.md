@@ -137,3 +137,6 @@
 
 ## 2.9 Cinematic Nightmare
 - Per-fragment local lighting, corrected reflection/halo placement, district window art, tree variants, other-realm palette and audio, foliage culling, low weather budget and title polish. CI 2.8 successful; 2.9 pending.
+
+## 3.0 RC1
+- Compact expandable HUD, actual map touch target, remote campaign goal overview, mobile regression and explicit acceptance gates. 2.9 CI passed; RC1 pending.

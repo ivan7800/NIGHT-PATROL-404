@@ -1,0 +1,24 @@
+# NIGHT PATROL — 404 / The Blackwood Files 3.0 RC1
+## Release decision
+RC8 stays on main. This is a release candidate, NOT GOLD. The release gate is not satisfied by passing CI alone. Developer-led audit, not independent human QA.
+## Evidence from 2.9
+Exact head 678e19ee56fc96c97a967f4974bcc50bd92755f9, run 49548018331, job 152554385720, artifact 16883700843 (SHA-256 51b3a83ec5e59b15f30f8931d85dbd87e505e984a85a597c7645e4486442dc90). native_web, device_qa, final_qa, visual_compare all success.
+- VERIFIED in CI: classic 14-night rules and Act II 16 report paths (mostly fixtures), actual first drive and expanded road crossing, deterministic sector cache, 24 accessible evidence coordinates, 7 interior evidence UI paths (actual station entry), tool actions and actual PNG/JSON downloads, road loop, selected creature encounters, one pocket-space walking route/portal/reload/return, Endless Night two-stage UI and isolated storage, Canvas movement, simulated gamepad and mobile touch, offline.
+- Brief software GPU timing (median/p95 ms): low 16.7/33.4, balanced 25.0/33.4, high 33.3/49.9. Not sustained performance; high profile regressed compared with 2.8 p95 33.4. No physical FPS claim.
+- Reviewed 12 actual screenshot thumbnails from artifact: road, cabin, station, perception, Titan, Other Side, Endless, UMBRAL facade, wet road, title and two mobile orientations. Improved readable atmosphere and sign/window detail, but buildings are still mostly simple boxes, interior surfaces repetitive, Titan mostly dark silhouette, Other Side sparse, and HUD crowded. Mobile controls occupy much of lower screen; not commercial polish. Screenshots are fixtures, not independent play sessions.
+## RC1 changes and gates
+Compact objective HUD with expandable detail and accessible clickable map. Automatically show county map for remote Act II goals. Added touch HUD interaction regression. RC1 verification PENDING until exact head CI completes. No merge or public deployment authorized by this audit.
+## Required before GOLD
+| Gate | State |
+|---|---|
+| Exact RC1 CI + new HUD tests | PENDING |
+| Physical Windows 11 / Linux Mint / Steam Deck | PENDING |
+| Physical iOS / Android touch and controller | PENDING |
+| 10-minute representative low-profile p95 <=33.3 ms | PENDING (2.9 brief p95 33.4 ms, insufficient) |
+| Full human campaign 30 nights and duration | PENDING |
+| All 8 beast records, all 3 artifacts, all 18 event types by human | PENDING |
+| Independent acceptance, visual and listening review | PENDING |
+| Commercial artistic density and HUD mobile playability | PENDING |
+| Known critical/high defects | UNKNOWN beyond automated coverage |
+## Manual acceptance protocol
+Use a clean browser profile and an exported copy of your campaign. Test main campaign from start to finish, never teleport or prefill evidence. Record actual times, blocked paths, input problems, audio, screenshots and save/reload at checkpoints. Explore all three pocket rooms, exercise emergency return and all eight creatures. Play 60 min Endless Night and verify progression does not affect campaign. Capture 10-minute frame intervals in representative towns/forest/realm on physical target devices. For each defect record version, device/browser, steps, expected/actual, severity, evidence, and regression. No result is assumed passed. GOLD requires zero known critical/high defects, all mandatory tests passed, sustained performance targets and accepted visual/audio quality.

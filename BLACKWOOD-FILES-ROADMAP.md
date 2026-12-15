@@ -36,3 +36,6 @@ Independent mode/save, eighteen authored incident templates and seventy candidat
 
 ## 2.9 Cinematic Nightmare candidate
 Fragment-level local lights in WebGL (Canvas approximation remains), halos at fixture height, road-local reflections, authored district lamps/windows, two additional tree sprites, frustum filtering of foliage and distant classic scene exclusion, alternate realm sky/fog and three original synthesized sound profiles, low profile weather density and title styling. 2.8 exact head 6072287522b56d27696fe977b4467b0546842110 CI 49546418272 passed; 16.7/16.7/33.2 ms median short CI samples (low/balanced/high); p95 33.4ms. New visual/performance regression pending; no claim of commercial art, physical FPS or fully detailed environments.
+
+## 3.0 RC1 acceptance
+2.9 exact head CI 49548018331 successful. Visual evidence reviewed; commercial art and mobile layout gaps remain. RC1 compact HUD and map fixes plus acceptance record QA-BLACKWOOD-3.0.md. RC1 CI pending; RC8 remains public. No GOLD declaration.
