@@ -11,6 +11,8 @@ with tempfile.TemporaryDirectory() as d:
         for label,file in [("before",before),("after",root/"index.html")]:
             p=browser.new_page(viewport={"width":1000,"height":650},reduced_motion="reduce")
             p.goto(file.as_uri())
+            p.wait_for_timeout(250)
+            p.screenshot(path=str(root/f"visual-{label}-main-menu.png"))
             p.get_by_role("button",name="Nueva campaña").click()
             p.evaluate("() => {muted=true;state.worldTime=0;state.x=0;state.z=-45;state.yaw=0;state.driving=true}")
             p.wait_for_timeout(350)

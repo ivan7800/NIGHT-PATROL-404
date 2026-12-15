@@ -63,3 +63,8 @@
 - Eighteen authored organic 64px anomaly frames across six families: asymmetrical limbs, vertebrae, tendrils, split faces and geometric fragments. Three-frame looping at slow speed, stable middle pose with reduced motion.
 - Rasterized rain and subtle animated ground-level mist, static contact-shadow atlas tile with world-space projection, improved vehicle ground alignment. No flash, shake or gameplay changes.
 - Adds anomaly frame coverage, weather resolution and shadow checks plus six controlled anomaly camera captures. Manual visual quality and performance pending.
+
+## 0.9E — Cinematic Dispatch (candidate)
+- Cinematic title menu, aged-paper journal, accessible service manual.
+- Session-only free patrol with six selectable reference destinations and isolated five-step interactive training. Campaign save key unchanged.
+- Persistent 180/240/320p quality profiles; tests cover save isolation, tutorial sequence with final approach fixture, settings persistence, and menu screenshots. No dedicated loading film or illustrated dossier portraits yet.

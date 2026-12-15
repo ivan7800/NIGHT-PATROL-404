@@ -17,3 +17,5 @@ Pixel Luxe vertical slice: original atlas, fixed 240p world rendering, material 
 0.9C adds unique exterior signs and windows plus themed interior panels for each of the six locations, cornices/canopies, church roof structure and field-station antenna. Same collision geometry and case logic. CI captures each exterior and interior.
 
 0.9D adds original three-pose anomaly animation, pixel-resolution weather and contact shadows. Effects respect reduced motion; no gameplay or save changes.
+
+0.9E: cinematic menu, paper journal, free patrol and interactive tutorial, 180/240/320p quality settings. Free/training sessions do not write campaign saves.

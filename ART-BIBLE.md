@@ -21,3 +21,6 @@ Atlas expands to 256x512, 25 occupied cells. Side/front/rear/quarter vehicle art
 
 ## 0.9D horror art
 62 occupied cells of 64. Three authored organic poses per anomaly type, restrained 2.4-frame-per-second looping and stable middle pose with reduced motion. Thin broken mist strata and individual raster raindrops at world resolution, contact shadows for vehicles and witnesses. Never obscure the controls or induce camera shake. Screenshots are actual browser views; manual art review remains required.
+
+## 0.9E interface
+Cinematic title over the actual renderer, warm dispatch typography and paper journal. Quality presets alter world resolution, not HUD text. No external imagery or fake loading progress.
