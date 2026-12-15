@@ -12,3 +12,6 @@ Dark silhouettes against cold haze. Warm lights only at points of interest; no r
 Initial road, diner exterior/interior and June, anomaly on initial roadside, dashboard; same visual language applies to other locations. Vehicle meshes retain axis alignment; richer multi-angle sprite cars and fully distinct architecture are future art work. Six anomaly sprite designs reused across 14 nights. No claim of commercial visual approval.
 ## Acceptance
 Compare two identical fixture camera views with 0.8; capture via tests/visual_compare.py. Full browser regression must pass. Human art direction review, actual frame pacing on low-end mobile and detailed per-location inspection still required. No GOLD designation.
+
+## 0.9B revision
+Atlas expands to 256x512, 25 occupied cells. Side/front/rear/quarter vehicle art switches by camera-relative bearing, with horizontal reflection. Retain physical positions and collision dimensions. Sky bands and restrained ground grain improve readability. Objective marker is a sprite rather than a column. Review vehicle captures and HUD at mobile sizes before release.

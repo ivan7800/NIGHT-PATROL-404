@@ -30,8 +30,9 @@ try:
         assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         assert page.evaluate("canvas.height===240 && canvas.width===pixelSize()[0]")
-        assert page.evaluate("ART.atlas.width===256 && Object.keys(ART.cells).length===16")
+        assert page.evaluate("ART.atlas.width===256 && ART.atlas.height===512 && Object.keys(ART.cells).length===25")
         assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='witness')")
+        assert page.evaluate("carSprite({x:0,z:10},0,0,0,true).name==='policeFront' && carSprite({x:0,z:-10},0,0,0,true).name==='policeRear' && carSprite({x:10,z:0},0,0,0,true).name==='police' && carSprite({x:10,z:10},0,0,0,true).name==='policeFrontQ'")
         assert page.evaluate("getComputedStyle(canvas).imageRendering!=='auto'")
         page.screenshot(path="visual-after-patrol.png")
         # Save a controlled visual sample, without modifying campaign progression.

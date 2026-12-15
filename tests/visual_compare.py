@@ -18,5 +18,9 @@ with tempfile.TemporaryDirectory() as d:
             p.evaluate("() => {state.x=1;state.z=-22;state.yaw=1.57;state.driving=false;state.worldTime=0}")
             p.wait_for_timeout(350)
             p.screenshot(path=str(root/f"visual-{label}-comparison-diner.png"))
+            for name,x,z,yaw in [("front",0,-37,3.14159265),("quarter",6,-39,-2.35619449),("side",6,-45,-1.57079633)]:
+                p.evaluate("a=>{state.x=a[0];state.z=a[1];state.yaw=a[2];state.driving=false;state.cx=0;state.cz=-45;state.cyaw=0}",[x,z,yaw])
+                p.wait_for_timeout(250)
+                p.screenshot(path=str(root/f"visual-{label}-comparison-car-{name}.png"))
             p.close()
         browser.close()

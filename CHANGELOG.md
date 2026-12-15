@@ -48,3 +48,8 @@
 - Replaced cube tree/witness/anomaly visuals with alpha-cutout textured billboards; Canvas fallback uses same sprites.
 - Pixel-drawn dashboard, restrained high-contrast HUD and journal. No changes to campaign, collision geometry or saves except cache version.
 - Added regression checks and reproducible matched before/after screenshots. Detailed vehicle art, distinct facades and human visual approval remain pending.
+
+## 0.9B — Vehicle sprites and visual refinement (candidate)
+- Eight original front/rear/quarter-view sedan sprite cells plus objective icon; existing side cells used for police and civilian traffic. Direction selected by relative camera position, collision/simulation unchanged.
+- Reduced asphalt and grass contrast/noise, banded night sky, compact HUD and lighter rain; removed large 3D objective marker.
+- Added three matching vehicle camera captures and angle-selection tests. Subjective quality and full device performance not yet approved.
