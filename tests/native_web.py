@@ -337,14 +337,27 @@ try:
         # Stop the live session first: otherwise a visibilitychange pause or periodic autosave can overwrite the fixture.
         page.locator("#pause").click()
         page.get_by_role("button", name="Menú principal").click()
-        page.evaluate("""() => {let old=fresh(5,3,Array.from({length:5},()=>({case:"Caso anterior",choice:"Registro conservado"})));delete old.witnessLog;delete old.roomLog;delete old.anomalySeen;delete old.anomalyLog;delete old.worldTime;delete old.incidents;delete old.traffic;localStorage.setItem(SAVE,JSON.stringify(old))}""")
+        page.evaluate("""() => {let old=fresh(5,3,Array.from({length:5},()=>({case:"Caso anterior",choice:"Registro conservado"})));delete old.witnessLog;delete old.roomLog;delete old.anomalySeen;delete old.anomalyLog;delete old.worldTime;delete old.incidents;delete old.traffic;localStorage.removeItem(SAVE);localStorage.removeItem(LEGACY_MIGRATED);localStorage.setItem(LEGACY_SAVE,JSON.stringify(old))}""")
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
         status = page.locator("#status").inner_text()
         assert "TURNO 6/14" in status, status
         assert page.evaluate("state.score===3 && state.log.length===5 && Array.isArray(state.anomalyLog)")
         assert page.evaluate("trafficAt().length===2 && state.worldTime>=0 && Array.isArray(state.incidents)")
+        assert page.evaluate("JSON.parse(localStorage.getItem(LEGACY_SAVE)).n===5 && JSON.parse(localStorage.getItem(SAVE)).n===5 && localStorage.getItem(LEGACY_MIGRATED)==='1'")
         page.locator("#pause").click()
+        page.get_by_role("button", name="Menú principal").click()
+        # A newer campaign wins; an old campaign must never resurrect after completion.
+        assert page.evaluate("""()=>{let current=localStorage.getItem(SAVE);localStorage.removeItem(SAVE);let absent=load()===null;localStorage.setItem(SAVE,current);return absent&&load().n===5}""")
+        # A completed sequel with missing optional archive fields must safely resume.
+        page.evaluate("""()=>{let s=fresh(13,10,Array.from({length:13},()=>({case:'Caso',choice:'Informe'})));s.story={index:16,classicScore:10,log:Array.from({length:16},(_,i)=>({i,verified:i<15}))};delete s.countyReports;delete s.beastLog;delete s.countyEvidence;localStorage.setItem(SAVE,JSON.stringify(s))}""")
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert "La conspiración bajo reserva" in page.locator("#card h1").inner_text()
+        assert page.evaluate("Array.isArray(state.countyReports)&&Array.isArray(state.beastLog)&&state.story.index===16")
+        assert page.evaluate("""()=>{let s=JSON.parse(localStorage.getItem(SAVE));s.story.log=[];return !validCampaign(s)}""")
+        assert page.evaluate("JSON.parse(localStorage.getItem(LEGACY_SAVE)).n===5")
+        print("PASS: RC8 key migration, original preservation, no legacy resurrection, completed-story recovery and malformed story rejection")
         page.get_by_role("button", name="Menú principal").click()
         page.get_by_role("button", name="Nueva campaña").click()
         page.locator("#act").click()
