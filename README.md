@@ -23,3 +23,5 @@ Pixel Luxe vertical slice: original atlas, fixed 240p world rendering, material 
 0.9F: see QA-PIXEL-LUXE.md for release gates. Diagnostic fallback ?renderer=canvas. CI device emulation and frame timing report are not physical hardware certification.
 
 RC2 Patrol Depth candidate: compass and 14 optional dispatch observations, available via K or Aviso near the green marker. Main campaign unchanged. Optional records appear in the journal and are saved across nights.
+
+RC3 candidate adds fleeting visual road apparitions, six encounter types and automatic field observations in the journal. Trigger conditions require active driving on a suitable road; no collision or score effect.
