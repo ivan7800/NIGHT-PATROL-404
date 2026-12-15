@@ -1,0 +1,96 @@
+"""RC8 release checks: file backup round-trip, input-driven travel and optional content invariants.
+The controlled data fixtures are not a complete manual playthrough."""
+from pathlib import Path
+import subprocess, sys, time, urllib.request, json
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+server=subprocess.Popen([sys.executable,"-m","http.server","8767","--bind","127.0.0.1"],cwd=root)
+url="http://127.0.0.1:8767/"
+report={"environment":"CI Chromium; real HTTP; controlled fixtures explicitly identified","checks":{}}
+def mark(name):
+    report["checks"][name]="PASS"
+    print("PASS:",name)
+try:
+    for _ in range(60):
+        try:
+            urllib.request.urlopen(url,timeout=1).close()
+            break
+        except Exception:
+            time.sleep(.2)
+    else:
+        raise RuntimeError("HTTP startup failed")
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True,args=["--enable-unsafe-swiftshader","--use-gl=angle","--use-angle=swiftshader"])
+        context=browser.new_context(viewport={"width":1000,"height":650},accept_downloads=True)
+        page=context.new_page()
+        errors=[]
+        page.on("pageerror",lambda e: errors.append(str(e)))
+        page.goto(url)
+        page.get_by_role("button",name="Nueva campaña").click()
+        # Real keyboard drive along the north road, crossing the old boundary.
+        page.keyboard.down("w")
+        try:
+            page.wait_for_function("state.z>120",timeout=60000)
+        finally:
+            page.keyboard.up("w")
+        page.keyboard.down(" ")
+        try:
+            page.wait_for_function("Math.abs(speed)<.3",timeout=15000)
+        finally:
+            page.keyboard.up(" ")
+        assert page.evaluate("state.z>120 && state.z<=WORLD_LIMIT && state.driving")
+        mark("real continuous driving from spawn to expanded north road")
+        page.locator("#pause").click()
+        page.get_by_role("button",name="Menú principal").click()
+        saved=page.evaluate("JSON.parse(localStorage.getItem(SAVE))")
+        page.get_by_role("button",name="Copias de seguridad").click()
+        with page.expect_download() as download:
+            page.get_by_role("button",name="Exportar campaña").click()
+        exported=Path(download.value.path()).read_bytes()
+        assert json.loads(exported)["campaign"]==saved
+        page.get_by_role("button",name="Volver").click()
+        # Reject malformed file without touching the actual campaign.
+        page.locator("#backupInput").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b'{"bad":1}'})
+        page.get_by_text("Copia rechazada",exact=True).wait_for()
+        assert page.evaluate("JSON.parse(localStorage.getItem(SAVE))")==saved
+        page.get_by_role("button",name="Volver").click()
+        page.locator("#backupInput").set_input_files({"name":"valid.json","mimeType":"application/json","buffer":exported})
+        page.get_by_text("Confirmar restauración",exact=True).wait_for()
+        page.get_by_role("button",name="Cancelar").click()
+        assert page.evaluate("JSON.parse(localStorage.getItem(SAVE))")==saved
+        # A different valid local campaign must only change after confirmation.
+        page.evaluate("localStorage.setItem(SAVE,JSON.stringify(fresh()))")
+        page.locator("#backupInput").set_input_files({"name":"valid.json","mimeType":"application/json","buffer":exported})
+        page.get_by_text("Confirmar restauración",exact=True).wait_for()
+        assert page.evaluate("load().z===-45")
+        page.get_by_role("button",name="Restaurar campaña").click()
+        page.get_by_text("Campaña restaurada",exact=True).wait_for()
+        assert page.evaluate("JSON.parse(localStorage.getItem(SAVE))")==saved
+        page.get_by_role("button",name="Menú principal").click()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.z>120")
+        mark("actual JSON download, malformed rejection, cancel, confirmed import and resume")
+        # Pure source-combination fixtures: each connection independently requires both sources.
+        result=page.evaluate("""()=>{let tests=[];for(let i=0;i<6;i++){let s=fresh(13);s.roomLog=[i];if(i===0)s.dispatchLog=[{n:0,choice:0}];if(i===1)s.interviewLog=[{n:1,q:0,reply:'fixture'}];if(i===2)s.dispatchLog=[{n:2,choice:0}];if(i===3)s.dispatchLog=[{n:9,choice:0}];if(i===4)s.dispatchLog=[{n:4,choice:0}];if(i===5)s.outpostLog=[7];let yes=connectionReady(s,i);s.roomLog=[];tests.push(yes&&!connectionReady(s,i))}return tests}""")
+        assert result==[True]*6,result
+        assert page.evaluate("OUTPOSTS.every(p=>!blocked(p.x,p.z,.32)) && dispatches.every(d=>!blocked(d[1],d[2],.32))")
+        assert page.evaluate("""()=>{let s=fresh(13);return ['linkLog','confidentialLog','outpostLog','interviewLog','dispatchLog','encounterLog'].every(k=>Array.isArray(s[k]))}""")
+        mark("all six connection conditions and all optional evidence coordinates")
+        # Visit all field evidence via position fixtures, exercise real UI and duplicate guard.
+        page.evaluate("()=>{state.driving=false;state.outpostSeen=[];state.outpostLog=[];save()}")
+        for i in range(8):
+            page.evaluate("i=>{let p=OUTPOSTS[i];state.x=p.x;state.z=p.z}",i)
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Archivar hallazgo").click()
+            assert page.evaluate("i=>state.outpostLog.includes(i)",i)
+        assert page.evaluate("state.outpostLog.length===8 && state.outpostSeen.length===8 && state.n===0 && state.score===0")
+        page.keyboard.press("j")
+        assert "HALLAZGOS DE CAMPO (8/8)" in page.locator("#card p").inner_text()
+        page.screenshot(path="visual-rc8-full-field-journal.png")
+        mark("all eight field evidence UI paths (position fixtures)")
+        assert not errors,errors
+        browser.close()
+    report["overall"]="PASS"
+finally:
+    (root/"qa-final-report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
+    server.terminate()

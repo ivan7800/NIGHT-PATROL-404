@@ -33,3 +33,5 @@ RC5 candidate expands Blackwood to 320x320 world units, with eight peripheral ou
 RC6 candidate: open the Mesa de conexiones in the journal to compare recorded evidence. Trust and a contrasted link can unlock confidential conversations; exploration and corroboration alter the final epilogue while preserving the original five endings.
 
 RC7 candidate adds localized warm/cool lighting, wet-road highlights, ambient sprites and original synthesized zone score. Música toggles the score independently of environmental audio.
+
+RC8: Copias de seguridad in the title menu exports local JSON and imports compatible campaigns with explicit replacement confirmation. See QA-FINAL-QUALITY.md for the release gate and limitations.
