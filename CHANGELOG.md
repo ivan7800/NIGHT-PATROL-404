@@ -107,3 +107,57 @@
 ## RC8 Final Quality (candidate)
 - Local campaign JSON export/import, version/size/position validation, explicit replacement confirmation and rejection without modifying current save.
 - Added real continuous driving test, actual file backup round trip and controlled all-link/all-field-evidence regression with JSON report. GOLD manual/device gates remain open.
+
+## The Blackwood Files 2.0 world alpha
+- 2048-unit county, 128-unit streaming sectors, bounded active window/cache, deterministic roadside forests and nine district anchors. Central map and campaign preserved. County overview and persistent visits. This is a foundation, not completed expansion.
+
+## 2.1 Forgotten County (expansion alpha)
+- Twelve physical exterior sites, twenty-four optional evidence records, twelve independent case reports, atlas navigation and persistent discovery. Separate local save from classic. CI dependency feed adjustment after 403 failure.
+
+## 2.2 Behind Closed Doors
+- Seven walk-in rooms, collision-aware doors, original signs, furnishings, optional interior notes and police station access to atlas and evidence links. Existing district clues preserved. Interior rain/audio handling. Regression adds actual station entry and all seven evidence paths.
+
+## 2.3 Field Equipment
+- Five tools with gameplay effects, persistent photo/signal records, PNG capture, evidence inventory, and station access. Moved grove evidence away from the stone ring after collision failure. Added equipment regression.
+
+## 2.4 The Fractured Mind
+- Exposure-based sanity and persistent perception anomalies, station recovery, bounded Route 404 loop and subtle visual/audio distortion. Fixed PNG signature assertion using explicit eight-byte signature. Added perception and loop regression.
+
+## 2.5 Beyond Human Understanding
+- Eight cosmic creatures, 16 authored pixel frames, camera/recorder/EMF/binocular/observation conditions, local motion, light response, bestiary and save persistence. CI 2.4 successful; 2.5 pending regression.
+
+## 2.6 Blackwood Conspiracy
+- Optional Act II, 16 authored nights, evidence-gated reports, 3 new endings and persisted progress. 30 nights total; original 14 and five endings retained. EMF feedback fix and regression pending.
+
+## 2.7 The Other Side
+- Three connected pocket spaces with separate geometry, collision, original artifacts and portal sprites. Return via pause or portal. Persistent exploration and safe surface return. Regression pending.
+
+## 2.8 Endless Night
+- Separate persistent patrol mode; 18 incident stories, 70 candidate roadside positions, shuffle, two-stage investigation, decisions, independent journal and guidance. Regression pending.
+
+## 2.9 Cinematic Nightmare
+- Per-fragment local lighting, corrected reflection/halo placement, district window art, tree variants, other-realm palette and audio, foliage culling, low weather budget and title polish. CI 2.8 successful; 2.9 pending.
+
+## 3.0 RC1
+- Compact expandable HUD, actual map touch target, remote campaign goal overview, mobile regression and explicit acceptance gates. 2.9 CI passed; RC1 pending.
+
+## 3.1 Artistic Overhaul A
+- Expanded original pixel atlas, seven room panels, siding/institution/realm stone/water materials, roof and facade detailing, interior props, ruin ornament, squared-distance light approximation and visual regression. RC1 CI passed; 3.1 pending.
+
+## 3.2 Creatures of the Void
+- Reworked eight creatures with eight animation frames each, observed-creature portraits and distant Titan fog adjustment. 3.1 CI passed; 3.2 pending.
+
+## 3.3 The Living Darkness
+- Nine regional landscapes, five ground looks, new verge foliage, road markers and cracks, lake texture, distant mountain silhouettes and region fog. 13 new atlas cells. 3.2 CI passed; 3.3 pending.
+
+## 3.4 The Sound of Madness
+- Adaptive regional sound beds, spatial creature synthesis, movement-based surface footsteps, richer engine/tire sound and interior/realm reverb; added Web Audio regression. 3.3 CI passed; 3.4 pending.
+
+## 3.5 Premium Experience
+- Refined period UI, operational county atlas, inventory cards, current image preview, service settings, touch shortcuts and simulated gamepad menu checks. Candidate validation pending.
+
+## 3.6 Performance & Stability
+- Spatial collision broad phase, cache reuse, bounded sprite uploads, early alpha discard, HUD/weather rate control, paused render suppression and 30-second soak. 3.4/3.5 CI passed; 3.6 pending.
+
+## 4.0 RC1
+- Acceptance candidate, extra creature/artifact/ending/event regression, local preview package and manual acceptance checklist. Not GOLD; exact-head CI pending.

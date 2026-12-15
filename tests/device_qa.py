@@ -47,10 +47,48 @@ try:
         p.evaluate("fakePad.buttons[9].pressed=true")
         p.wait_for_function("mode==='menu'")
         mark("simulated gamepad accelerate/brake/exit/pause")
+        p.evaluate("fakePad.buttons[9].pressed=false")
+        p.wait_for_timeout(120)
+        p.evaluate("fakePad.buttons[13].pressed=true")
+        p.wait_for_function("document.activeElement && document.activeElement.textContent==='Volver a la patrulla'")
+        p.evaluate("fakePad.buttons[13].pressed=false")
+        p.wait_for_timeout(120)
+        p.evaluate("fakePad.buttons[13].pressed=true")
+        p.wait_for_function("document.activeElement && document.activeElement.textContent==='Opciones gráficas'")
+        p.evaluate("fakePad.buttons[13].pressed=false")
+        p.wait_for_timeout(120)
+        p.evaluate("fakePad.buttons[0].pressed=true")
+        p.wait_for_function("document.getElementById('dialogTitle').textContent==='Calidad gráfica'")
+        p.evaluate("fakePad.buttons[0].pressed=false")
+        p.get_by_role("button",name="Volver",exact=True).click()
+        p.locator("#pause").click()
+        mark("simulated gamepad menu navigation and confirmation")
+        # Independent reference for the original exact AABB tests.
+        stats=p.evaluate("""()=>{const r=seeded(615),solids=[...COUNTY_SITE_GEOMETRY,...OUTPOST_GEOMETRY].filter(o=>o.solid).map(o=>o.a);const slow=(x,z,r)=>solids.some(a=>Math.abs(x-a[0])<a[3]/2+r&&Math.abs(z-a[2])<a[5]/2+r);let count=0;function check(x,z,r){count++;if(indexedSolid(x,z,r)!==slow(x,z,r))throw Error('collision mismatch '+[x,z,r])}for(let a of solids)for(let rad of [.05,.32,1,3])for(let sign of [-1,1])for(let epsilon of [-.001,0,.001]){check(a[0]+sign*(a[3]/2+rad+epsilon),a[2],rad);check(a[0],a[2]+sign*(a[5]/2+rad+epsilon),rad)}for(let i=0;i<10000;i++)check(r()*2048-1024,r()*2048-1024,[.05,.32,1,3][i%4]);return {samples:count,buckets:collisionIndex().size}}""")
+        report["collision_index"]=stats
+        assert stats["samples"]>=10000 and stats["buckets"]>0
+        print("COLLISION EQUIVALENCE",stats)
+        # A paused scene must not continually submit world frames.
+        p.wait_for_timeout(250)
+        before=p.evaluate("({...PERF})")
+        p.wait_for_timeout(1100)
+        after=p.evaluate("({...PERF})")
+        assert after["worldRenders"]==before["worldRenders"] and after["menuRenders"]-before["menuRenders"]<=1
+        mark("collision equivalence and paused render suppression")
         p.get_by_role("button",name="Volver a la patrulla").click()
         p.evaluate("fakePad.buttons[9].pressed=false")
         for profile in ["low","balanced","high"]:
             sample(p,profile)
+        # 30-second active soak across representative sector and realm fixtures.
+        # This is not a continuous human drive or ten-minute physical-device benchmark.
+        p.evaluate("setQuality('low')")
+        soak=p.evaluate("""()=>new Promise(resolve=>{let start=performance.now(),prev=start,values=[],base={...PERF},phases=0;function f(t){values.push(t-prev);prev=t;let phase=Math.min(5,Math.floor((t-start)/5000));if(phase!==phases){phases=phase;let d=DISTRICTS[[0,1,2,7,8,0][phase]];state.other=null;state.x=d.x+7;state.z=d.z+35;state.driving=false;state.yaw=phase*Math.PI/3;if(phase===5){state.other={room:1,returnAt:{x:0,z:-45,yaw:0}};state.x=0;state.z=-22}}if(t-start>=30000){let v=values.slice(1).sort((a,b)=>a-b);resolve({duration_ms:Math.round(t-start),samples:v.length,median_ms:v[Math.floor(v.length/2)],p95_ms:v[Math.min(v.length-1,Math.floor(v.length*.95))],counters:Object.fromEntries(Object.keys(PERF).map(k=>[k,PERF[k]-base[k]])),cache:sectorCache.size,active:activeSectors.length,atlasCells:Object.keys(ART.cells).length,finite:Number.isFinite(state.x)&&Number.isFinite(state.z)})}else requestAnimationFrame(f)}requestAnimationFrame(f)})""")
+        report["soak"]=soak
+        print("SOAK TIMING",soak)
+        assert soak["duration_ms"]>=30000 and soak["samples"]>=100 and soak["cache"]<=36 and soak["active"]<=9 and soak["atlasCells"]==202 and soak["finite"]
+        assert soak["counters"]["hudUpdates"]<=soak["counters"]["frames"] and soak["counters"]["worldRenders"]<=soak["counters"]["frames"]
+        p.evaluate("()=>{state.other=null;state.x=0;state.z=-45;state.driving=true;state.cx=0;state.cz=-45}")
+        mark("30-second multi-region render soak and bounded cache")
         assert not errors,errors
         p.locator("#pause").click()
         p.get_by_role("button",name="Menú principal").click()
@@ -91,6 +129,18 @@ try:
             finally:
                 cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
             p.wait_for_function("!keys.has('w')")
+            # Compact HUD must not cover the center; detail and map are real touch controls.
+            assert p.locator("#hudDetails").is_hidden()
+            assert p.evaluate("document.querySelector('#top .panel').getBoundingClientRect().bottom < innerHeight*.50"),label
+            p.locator("#hudDetailToggle").tap()
+            assert p.locator("#hudDetails").is_visible()
+            assert p.locator("#hudDetailToggle").get_attribute("aria-expanded")=="true"
+            p.locator("#hudDetailToggle").tap()
+            assert p.locator("#hudDetails").is_hidden()
+            p.locator("#map").tap()
+            assert p.evaluate("countyMap===true")
+            p.locator("#map").tap()
+            assert p.evaluate("countyMap===false")
             p.screenshot(path=f"visual-qa-mobile-{label}.png")
             mark("emulated mobile "+label+" controls and movement")
             ctx.close()

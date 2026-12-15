@@ -21,7 +21,13 @@ try:
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        # Seed old PWA caches before the real worker installs, preserving unrelated origin caches.
+        page.goto(url+"icon.svg")
+        page.evaluate("""async()=>{for(const k of ['np404-native-rc8-final-quality','np404-blackwood-files-v40-rc1','unrelated-app-cache'])await caches.open(k)}""")
         page.goto(url)
+        page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
+        assert page.evaluate("""async()=>{const ks=await caches.keys();return ks.includes('np404-blackwood-files-v40-rc2')&&ks.includes('unrelated-app-cache')&&!ks.includes('np404-native-rc8-final-quality')&&!ks.includes('np404-blackwood-files-v40-rc1')}""")
+        print("PASS: real PWA activation cleans obsolete Night Patrol caches without deleting unrelated caches")
         page.get_by_role("button", name="Nueva campaña").click()
         assert "TURNO 1/14" in page.locator("#status").inner_text()
         assert page.evaluate("trafficAt().length===2")
@@ -30,7 +36,7 @@ try:
         assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         assert page.evaluate("canvas.height===240 && canvas.width===pixelSize()[0]")
-        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===1024 && Object.keys(ART.cells).length===82")
+        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===2048 && Object.keys(ART.cells).length===202")
         assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='person0')")
         assert page.evaluate("ARCH_ART.length===24 && ARCH_ART.every(o=>ART.cells[o.name] && o.fixed)")
         assert page.evaluate("['figure','door','orbit','mirror','bell','signal'].every(k=>[0,1,2].every(i=>ART.cells[k+'Motion'+i]))")
@@ -50,6 +56,22 @@ try:
         page.wait_for_timeout(100)
         page.wait_for_function("mix && audio.state==='running'", timeout=10000)
         assert page.evaluate("mix.engine.osc.frequency.value>0")
+        # Audio graph and profiles: actual initialized Web Audio nodes, deterministic impulse.
+        assert page.evaluate("REGION_SOUND.length===9&&BEAST_SOUND.length===8&&Object.keys(FOOT_SURFACES).length===7&&mix.reverb.buffer.numberOfChannels===2&&mix.reverb.buffer.duration>=.64")
+        assert page.evaluate("mix.foot.src.loop&&mix.tire.src.loop&&mix.beastTexture.src.loop&&mix.reverbSend.gain.value>=0")
+        assert page.evaluate("stereoPan({x:0,z:0,yaw:0},10,0)===1&&stereoPan({x:0,z:0,yaw:0},-10,0)===-1")
+        assert page.evaluate("footSurface({x:0,z:-45})==='wet'&&footSurface({other:{room:0}})==='realm'&&reverbAmount({other:{room:0}})>.1")
+        assert page.evaluate("JSON.stringify(acousticProfile({x:-384,z:384}))!==JSON.stringify(acousticProfile({x:768,z:384}))")
+        audio_return=page.evaluate("({x:state.x,z:state.z,yaw:state.yaw,driving:state.driving,gear:state.gear,flashlight:state.flashlight})")
+        page.evaluate("()=>{let p=creatureAnchor(BESTIARY[0]);state.x=p.x+12;state.z=p.z;state.yaw=0;state.driving=false}")
+        page.wait_for_function("lastCreatureVoice===0&&mix.beastLow.gain.gain.value>.008",timeout=10000)
+        if page.evaluate("!!mix.beastLow.pan"):
+            page.wait_for_function("mix.beastLow.pan.pan.value<-.5")
+        page.evaluate("()=>{state.x=0;state.z=-45;state.other={room:0,returnAt:{x:0,z:-45,yaw:0}}}")
+        page.wait_for_function("mix.reverbSend.gain.value>.10")
+        page.evaluate("p=>{state.other=null;Object.assign(state,p)}",audio_return)
+        page.wait_for_function("mix.beastLow.gain.gain.value<.005&&mix.reverbSend.gain.value<.02",timeout=10000)
+        print("PASS: regional audio profiles, creature spatial gain and pan, bounded stereo impulse and realm reverb")
         assert page.evaluate("masterTarget()>0")
         page.locator("#volume").fill("25")
         assert page.locator("#volumeValue").inner_text() == "25%"
@@ -85,9 +107,13 @@ try:
         page.keyboard.up(" ")
         page.locator("#act").click()
         assert "A PIE" in page.locator("#status").inner_text()
+        footsteps=page.evaluate("footCount")
         page.keyboard.down("d")
         page.wait_for_function("state.x>=4.5", timeout=15000)
         page.keyboard.up("d")
+        assert page.evaluate("footCount")>footsteps
+        assert page.evaluate("Object.hasOwn(FOOT_SURFACES,lastFootSurface)")
+        print("PASS: footsteps triggered by actual on-foot displacement")
         z = page.evaluate("state.z")
         if abs(z+18)>1.5:
             key = "w" if z < -18 else "s"
@@ -271,8 +297,8 @@ try:
         # Reset the independent clock for the following pre-existing incident fixture.
         page.evaluate("state.worldTime=0;state.incidents=[]")
         # Expanded world: traverse the former map boundary using real input.
-        assert page.evaluate("WORLD_LIMIT===156 && OUTPOSTS.length===8 && OUTPOSTS.every(p=>!blocked(p.x,p.z,.32))")
-        assert page.evaluate("!blocked(0,138,1) && blocked(4.6,138,.32) && blocked(0,157,.32)")
+        assert page.evaluate("WORLD_LIMIT===1020 && OUTPOSTS.length===8 && OUTPOSTS.every(p=>!blocked(p.x,p.z,.32))")
+        assert page.evaluate("!blocked(0,138,1) && blocked(4.6,138,.32) && !blocked(0,157,.32) && blocked(0,1021,.32)")
         page.evaluate("() => {state.x=0;state.z=90;state.yaw=0;state.cx=0;state.cz=90;state.cyaw=0;state.driving=true;speed=0}")
         page.keyboard.down("w")
         page.wait_for_function("state.z>104",timeout=25000)
@@ -317,14 +343,27 @@ try:
         # Stop the live session first: otherwise a visibilitychange pause or periodic autosave can overwrite the fixture.
         page.locator("#pause").click()
         page.get_by_role("button", name="Menú principal").click()
-        page.evaluate("""() => {let old=fresh(5,3,Array.from({length:5},()=>({case:"Caso anterior",choice:"Registro conservado"})));delete old.witnessLog;delete old.roomLog;delete old.anomalySeen;delete old.anomalyLog;delete old.worldTime;delete old.incidents;delete old.traffic;localStorage.setItem(SAVE,JSON.stringify(old))}""")
+        page.evaluate("""() => {let old=fresh(5,3,Array.from({length:5},()=>({case:"Caso anterior",choice:"Registro conservado"})));delete old.witnessLog;delete old.roomLog;delete old.anomalySeen;delete old.anomalyLog;delete old.worldTime;delete old.incidents;delete old.traffic;localStorage.removeItem(SAVE);localStorage.removeItem(LEGACY_MIGRATED);localStorage.setItem(LEGACY_SAVE,JSON.stringify(old))}""")
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
         status = page.locator("#status").inner_text()
         assert "TURNO 6/14" in status, status
         assert page.evaluate("state.score===3 && state.log.length===5 && Array.isArray(state.anomalyLog)")
         assert page.evaluate("trafficAt().length===2 && state.worldTime>=0 && Array.isArray(state.incidents)")
+        assert page.evaluate("JSON.parse(localStorage.getItem(LEGACY_SAVE)).n===5 && JSON.parse(localStorage.getItem(SAVE)).n===5 && localStorage.getItem(LEGACY_MIGRATED)==='1'")
         page.locator("#pause").click()
+        page.get_by_role("button", name="Menú principal").click()
+        # A newer campaign wins; an old campaign must never resurrect after completion.
+        assert page.evaluate("""()=>{let current=localStorage.getItem(SAVE);localStorage.removeItem(SAVE);let absent=load()===null;localStorage.setItem(SAVE,current);return absent&&load().n===5}""")
+        # A completed sequel with missing optional archive fields must safely resume.
+        page.evaluate("""()=>{let s=fresh(13,10,Array.from({length:13},()=>({case:'Caso',choice:'Informe'})));s.story={index:16,classicScore:10,log:Array.from({length:16},(_,i)=>({i,verified:i<15}))};delete s.countyReports;delete s.beastLog;delete s.countyEvidence;localStorage.setItem(SAVE,JSON.stringify(s))}""")
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert "La conspiración bajo reserva" in page.locator("#card h1").inner_text()
+        assert page.evaluate("Array.isArray(state.countyReports)&&Array.isArray(state.beastLog)&&state.story.index===16")
+        assert page.evaluate("""()=>{let s=JSON.parse(localStorage.getItem(SAVE));s.story.log=[];return !validCampaign(s)}""")
+        assert page.evaluate("JSON.parse(localStorage.getItem(LEGACY_SAVE)).n===5")
+        print("PASS: RC8 key migration, original preservation, no legacy resurrection, completed-story recovery and malformed story rejection")
         page.get_by_role("button", name="Menú principal").click()
         page.get_by_role("button", name="Nueva campaña").click()
         page.locator("#act").click()

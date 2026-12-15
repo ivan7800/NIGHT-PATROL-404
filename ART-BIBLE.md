@@ -30,3 +30,21 @@ Eight original sign tiles plus field beacon; geometry shared between WebGL and C
 
 ## RC7 night atmosphere
 Bounded four-light approximation shared across renderers, soft warm/cool pools, rain-only dithered ground glints and small lamp halos, restrained motion. Original synthesized ambient soundscape uses seven location-specific pitch/filter palettes and bounded audio graph; no third-party recordings.
+
+## Cinematic Nightmare
+Warm doorway and street lighting anchored to fixtures; cool windows for institutional buildings. Fog and sky violet in the Other Side, with distinct synthetic sound beds. Two tree variants and four added atlas cells. Maintain readable clues and no flashing. Canvas lighting is approximate; inspect actual screenshots and physical devices before release.
+
+## 3.1 Artistic Overhaul A
+Expanded atlas to 512×2048 retaining all old cell coordinates; 14 original new cells: siding, institution tile, rune stone, water, seven room identity panels, three ruin ornaments. Stepped roof profiles, trim, jambs, workstation details and ward headboards; separate visual-only elevated realm arches and stone ornament. No change to movement or evidence collision. Fragment radial light uses squared-distance approximation; performance and new visual review pending.
+
+## 3.2 Creatures of the Void
+Eight original redesigned silhouettes, eight baked anatomical animation phases each (64 total); no new runtime skeletal rig or AI. Distinct limbs, gills, stitched uniform, mouths and organic aperture. Fixed reduced-motion frame and modest Titan fog adjustment. Bestiary portrait gallery restricted to observed creatures. Existing observation conditions unchanged. Visual acceptance pending.
+
+## 3.3 The Living Darkness
+Nine region profiles, five ground looks including classic grass, regional forest density and fog, 13 new landscape atlas cells, deterministic bounded verge plants/markers and road cracks, water material on existing Coldwater lake, and distant original skyline silhouettes. Background mountains are billboards, not traversable elevation. All decorative items are non-solid and excluded from evidence sites. Visual review and performance acceptance pending.
+
+## 3.4 The Sound of Madness
+Nine regional beds plus existing indoor and other-realm profiles. Eight original creature signatures with distance attenuation and stereo pan, seven movement-based footstep surfaces, speed-dependent tire/engine harmonic, bounded stereo synthetic impulse and interior/realm reverb. Fixed shared audio graph; no microphone, recorded voices, external tracks or third-party assets. Sound update rate capped at approximately 33 Hz. Human listening and hardware acceptance pending.
+
+## 3.5 Premium Experience
+Refined service title and dossier styling, operational 512px atlas with real navigation target, six evidence summaries and current photo preview, actual persistent audio settings and D-pad menu navigation. No fabricated photography, previous photographs remain metadata only. Reduced motion disables new button transitions. Physical accessibility and visual acceptance pending.

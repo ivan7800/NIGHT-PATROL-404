@@ -1,0 +1,13 @@
+id,device,browser,build,area,procedure,expected,actual,status,evidence,severity
+P01,,,,startup,"New campaign, WebGL and Canvas fallback","Game starts, movement works",,PENDING,,
+P02,,,,campaign,"Play all 30 nights without fixtures","No blocking routes, evidence correctly recorded",,PENDING,,
+P03,,,,endings,"Test all 8 ending conditions","Correct outcome",,PENDING,,
+P04,,,,creatures,"Document all 8 entities with required tool","No impossible sightlines or missing feedback",,PENDING,,
+P05,,,,other-side,"Visit 3 rooms, archive artifacts, pause exit/reload","Progress and surface return retained",,PENDING,,
+P06,,,,endless,"Play 60 minutes and all 18 event types","Separate saves, no repetitive lock",,PENDING,,
+P07,,,,storage,"Export/import, reload, offline, malformed JSON","No data loss; invalid imports rejected",,PENDING,,
+P08,,,,controller,"Physical controller and Steam Deck","Menu and gameplay controls usable",,PENDING,,
+P09,,,,mobile,"Physical iOS/Android portrait and landscape","Controls reachable, view readable",,PENDING,,
+P10,,,,performance,"10-minute low-profile sample across regions","p95 <=33.3ms; no crashes",,PENDING,,
+P11,,,,audio,"Listen with speakers/headphones in all regions","No clipping, excessive peaks or missing audio",,PENDING,,
+P12,,,,visual,"Inspect facade, interior, creature, realm, HUD","Human acceptance of art and legibility",,PENDING,,
