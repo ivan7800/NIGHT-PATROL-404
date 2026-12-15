@@ -140,3 +140,6 @@
 
 ## 3.0 RC1
 - Compact expandable HUD, actual map touch target, remote campaign goal overview, mobile regression and explicit acceptance gates. 2.9 CI passed; RC1 pending.
+
+## 3.1 Artistic Overhaul A
+- Expanded original pixel atlas, seven room panels, siding/institution/realm stone/water materials, roof and facade detailing, interior props, ruin ornament, squared-distance light approximation and visual regression. RC1 CI passed; 3.1 pending.

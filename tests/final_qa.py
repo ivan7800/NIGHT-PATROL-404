@@ -360,6 +360,22 @@ try:
         page.evaluate("()=>{state.x=0;state.z=-45;state.yaw=0;state.driving=true;state.cx=0;state.cz=-45}")
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
+        # Art regression: all original cells retained, new materials and panel sprites used by renderers.
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===141&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===141")
+        assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
+        assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
+        assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
+        for i in [0,2,3,5,6]:
+            page.evaluate("i=>{let p=COUNTY_INTERIORS[i];state.x=p.x;state.z=p.z+p.d/2+12;state.yaw=Math.PI;state.driving=false}",i)
+            page.wait_for_timeout(120)
+            page.screenshot(path=f"visual-v31-facade-{i}.png")
+            page.evaluate("i=>{let p=COUNTY_INTERIORS[i];state.x=p.x;state.z=p.z+p.d*.3;state.yaw=Math.PI;state.driving=false}",i)
+            page.wait_for_timeout(120)
+            page.screenshot(path=f"visual-v31-interior-{i}.png")
+        page.evaluate("()=>{state.other={room:2,returnAt:{x:0,z:-45,yaw:0}};state.x=0;state.z=-22;state.yaw=0;state.driving=false}")
+        page.wait_for_timeout(120)
+        page.screenshot(path="visual-v31-ruins.png")
+        mark("expanded atlas, authored wall panels, material routing, unchanged evidence and portal access")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"

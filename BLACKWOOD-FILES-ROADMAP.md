@@ -39,3 +39,6 @@ Fragment-level local lights in WebGL (Canvas approximation remains), halos at fi
 
 ## 3.0 RC1 acceptance
 2.9 exact head CI 49548018331 successful. Visual evidence reviewed; commercial art and mobile layout gaps remain. RC1 compact HUD and map fixes plus acceptance record QA-BLACKWOOD-3.0.md. RC1 CI pending; RC8 remains public. No GOLD declaration.
+
+## 3.1 Artistic Overhaul A
+RC1 automated regression passed (49550600268). New candidate: 141 atlas cells, distinct interior materials and room-specific panels, roof and trim geometry, Other Side stone arches and glyphs; no new gameplay or collision. Lighting cost reduction is a hypothesis pending measurements. Full physical/human acceptance remains pending.

@@ -57,3 +57,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 2.9 candidate: refined lighting, district facades, vegetation, alternate realm palettes and sound. Low profile reduces weather particles; all profiles cull out-of-view trees and distant classic geometry. Full visual and sustained performance validation remains pending.
 
 3.0 RC1 candidate: compact objective HUD; Detalles expands investigation status and map click/tap toggles overview. See QA-BLACKWOOD-3.0.md for verified 2.9 evidence and pending RC1 physical/human acceptance. RC8 remains stable.
+
+3.1 Artistic Overhaul A: distinct room decoration, materials, roof profiles and enriched Other Side architecture. RC1 CI passed; new candidate awaits visual and performance verification. No gameplay or save format changes.

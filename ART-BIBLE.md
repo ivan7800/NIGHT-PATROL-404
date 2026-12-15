@@ -33,3 +33,6 @@ Bounded four-light approximation shared across renderers, soft warm/cool pools, 
 
 ## Cinematic Nightmare
 Warm doorway and street lighting anchored to fixtures; cool windows for institutional buildings. Fog and sky violet in the Other Side, with distinct synthetic sound beds. Two tree variants and four added atlas cells. Maintain readable clues and no flashing. Canvas lighting is approximate; inspect actual screenshots and physical devices before release.
+
+## 3.1 Artistic Overhaul A
+Expanded atlas to 512×2048 retaining all old cell coordinates; 14 original new cells: siding, institution tile, rune stone, water, seven room identity panels, three ruin ornaments. Stepped roof profiles, trim, jambs, workstation details and ward headboards; separate visual-only elevated realm arches and stone ornament. No change to movement or evidence collision. Fragment radial light uses squared-distance approximation; performance and new visual review pending.
