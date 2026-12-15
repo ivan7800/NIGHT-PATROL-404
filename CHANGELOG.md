@@ -7,3 +7,9 @@
 - New browser assertions for the controls and speedometer.
 - Pull request QA isolated from Pages deployment.
 - No new campaign content or inherited assets. Not GOLD.
+
+## 0.3 Alpha — Witnesses (candidate)
+- Six named witness encounters, one per shift; optional, not part of evidence score.
+- Visible procedural NPC, blue map marker and distance; accessible G and J buttons.
+- Persistent witness log across shifts and reloads, compatible with previous saves.
+- Automated conversation, journal and persistence regression. No indoor exploration or full AI routines yet.
