@@ -362,7 +362,7 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===226&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===226")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===232&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===232")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
@@ -658,6 +658,42 @@ try:
         page.get_by_role("button",name="Volver sin decidir",exact=True).click()
         assert page.evaluate("state.residents.arcs[0].step===0")
         mark("ten new atlas assets, eight authored approaches and actual optional resident portrait dialogue")
+        # Interior overhaul: verify original entrances and all six new passage routes.
+        assert page.evaluate("""()=>WING_ROOMS.every(r=>{let p=COUNTY_INTERIORS[r.building],a=[[p.x,p.z+p.d/2+1],[p.x,r.doorZ],[r.x,r.doorZ],[r.x,r.z]];return blocked(r.doorX,p.z-p.d*.3,.32)&&a.slice(1).every(([u,v],i)=>{let [x,z]=a[i],n=Math.ceil(Math.hypot(u-x,v-z)/.1);return Array.from({length:n+1},(_,j)=>!blocked(x+(u-x)*j/n,z+(v-z)*j/n,.32)).every(Boolean)})})""")
+        page.evaluate("()=>{sessionKind='campaign';beginCampaign(fresh())}")
+        for i in range(6):
+            # Position fixture at building entrance, then actual movement down corridor.
+            page.evaluate("i=>{let r=WING_ROOMS[i],p=COUNTY_INTERIORS[r.building];state.x=p.x;state.z=p.z+p.d/2+1;state.yaw=Math.PI;state.driving=false;speed=0}",i)
+            page.keyboard.down("w")
+            try:
+                page.wait_for_function("i=>state.z<=WING_ROOMS[i].doorZ+.20",arg=i,timeout=20000)
+            finally:
+                page.keyboard.up("w")
+            # Change facing only, never relocate the pedestrian along the route.
+            page.evaluate("i=>{state.yaw=WING_ROOMS[i].side*Math.PI/2}",i)
+            page.keyboard.down("w")
+            try:
+                page.wait_for_function("i=>WING_ROOMS[i].side*(state.x-WING_ROOMS[i].x)>=-.20",arg=i,timeout=20000)
+            finally:
+                page.keyboard.up("w")
+            page.evaluate("state.yaw=Math.PI")
+            page.keyboard.down("w")
+            try:
+                page.wait_for_function("i=>wingRoomNear(state)===i",arg=i,timeout=20000)
+            finally:
+                page.keyboard.up("w")
+            page.screenshot(path=f"visual-dev10-wing-{i}.png")
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Archivar hallazgo de sala",exact=True).click()
+            assert page.evaluate("i=>load().wingLog.includes(i)",i)
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.wingLog.length===6")
+        assert page.evaluate("""()=>WING_ROOMS.every(r=>{let p=COUNTY_INTERIORS[r.building],s={x:r.doorX,z:p.z-p.d*.3,driving:false,wingLog:[r.id,r.id,99,-1]};restoreWings(s);return !blocked(s.x,s.z,.32)&&s.wingLog.length===1&&s.wingLog[0]===r.id})""")
+        page.evaluate("resolve(mission()[7])")
+        page.get_by_role("button",name=re.compile("^Iniciar turno ")).click()
+        assert page.evaluate("state.wingLog.length===6")
+        mark("six traversable interior rooms via real keyboard travel, evidence, old save recovery and night transition")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
