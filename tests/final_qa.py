@@ -362,7 +362,7 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===202&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===202")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===216&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===216")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
@@ -393,7 +393,7 @@ try:
         # Regional artwork: deterministic sectors, bounded scenery, accessible clues.
         assert page.evaluate("BIOMES.length===9&&new Set(BIOMES.map(p=>p.ground)).size>=5&&BIOMES.every(p=>ART.cells[p.ground]&&ART.cells[p.tree]&&ART.cells[p.accent])")
         assert page.evaluate("fogDensity({x:768,z:384})>fogDensity({x:384,z:-768})")
-        assert page.evaluate("""()=>{let sectors=[];for(let x=0;x<16;x++)for(let z=0;z<16;z++)sectors.push(sectorData(x,z));return sectors.every(v=>v.decor.length<=48&&v.decor.every(o=>ART.cells[o.name]&&(!o.ground?(!wetRoadAt(o.x,o.z)&&sceneryClear(o.x,o.z)):wetRoadAt(o.x,o.z))))}""")
+        assert page.evaluate("""()=>{let sectors=[];for(let x=0;x<16;x++)for(let z=0;z<16;z++)sectors.push(sectorData(x,z));return sectors.every(v=>v.decor.length<=66&&v.decor.every(o=>ART.cells[o.name]&&(!o.ground?(!wetRoadAt(o.x,o.z)&&sceneryClear(o.x,o.z)):wetRoadAt(o.x,o.z))))}""")
         assert page.evaluate("COUNTY_SITES.every(p=>[0,1].every(k=>{let a=countyClue(p,k);return !blocked(a.x,a.z,.32)}))")
         assert page.evaluate("skylineSprites({x:400,z:-760,yaw:Math.PI}).some(o=>o.name==='mountainPeak')")
         assert page.evaluate("COUNTY_SITE_GEOMETRY.some(o=>o.solid&&o.a[7]==='waterDark')")
@@ -635,6 +635,14 @@ try:
             page.get_by_role("button",name="Continuar patrulla").click()
             assert page.evaluate("i=>state.residents.arcs[i].step===3&&residentEpilogue(state).includes(RESIDENT_STORIES[i].epilogues[i])",i)
         mark("three resident outcomes using real dialogue controls, night transitions, absence sprite and reload")
+        # Premium art: new atlas cells are distinct, nonempty and assigned to actual residents.
+        assert page.evaluate("""()=>{let names=[...Object.keys(PREMIUM_SIZE),...RESIDENT_STORIES.flatMap(p=>p.people.map(q=>q.sprite))];let ctx=ART.atlas.getContext('2d');let keys=names.map(n=>{let [x,y]=ART.cells[n],a=ctx.getImageData(x*64,y*64,64,64).data;return a.some((v,i)=>i%4===3&&v>0)?Array.from(a).join(','):''});return names.length===14&&keys.every(Boolean)&&new Set(keys).size===14}""")
+        assert page.evaluate("""()=>{let count=0;for(let x=0;x<16;x++)for(let z=0;z<16;z++){let d=premiumScenery(x,z);if(d.length>18||JSON.stringify(d)!==JSON.stringify(premiumScenery(x,z))||d.some(o=>wetRoadAt(o.x,o.z)||!sceneryClear(o.x,o.z)||!ART.cells[o.name]))return false;count+=d.length}return count===1934}""")
+        for i in [1,2,6,7]:
+            page.evaluate("i=>{let d=DISTRICTS[i];state.x=state.cx=d.x;state.z=state.cz=d.z+35;state.yaw=state.cyaw=0;state.driving=true;speed=0}",i)
+            page.wait_for_timeout(250)
+            page.screenshot(path=f"visual-dev8-region-{i}.png")
+        mark("fourteen distinct pixel atlas assets, deterministic bounded regional scenery, four region screenshots")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
