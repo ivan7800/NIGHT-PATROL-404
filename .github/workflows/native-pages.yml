@@ -72,7 +72,7 @@ jobs:
           printf 'Commit: %s\nRun: %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > preview/BUILD.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: blackwood-definitive-dev10-preview
+          name: blackwood-definitive-dev11-preview
           path: preview/
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
