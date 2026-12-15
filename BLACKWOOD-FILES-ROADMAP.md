@@ -15,3 +15,6 @@ Current automated tests plus actual drive across sectors, regeneration and cache
 
 ## 2.2 Behind Closed Doors candidate
 Seven single-floor walk-in rooms: police station plus cabin, chapel, hospital, house, UMBRAL post and observatory. Shared collision and streamed geometry, open doorways, central aisles, original signs, interior clues and journal persistence. Station offers atlas and link board access. Rain is hidden and audio changes in interiors. No underground mine or multi-floor hospital yet. Test actual station entry plus six controlled evidence positions; acceptance pending.
+
+## 2.3 Field Equipment candidate
+Five selectable tools: render-integrated flashlight and binocular zoom; framed line-of-sight camera with immediate PNG download and persistent metadata; three-second stationary fictional signal recording; EMF direction/intensity; evidence inventory. No microphone/camera hardware access, no persisted image or recorded audio media. Keyboard I/U, pause menu access on touch. Corrected grove evidence placement after 2.1 collision assertion failed; preserve regression. Full equipment acceptance pending.

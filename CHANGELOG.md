@@ -116,3 +116,6 @@
 
 ## 2.2 Behind Closed Doors
 - Seven walk-in rooms, collision-aware doors, original signs, furnishings, optional interior notes and police station access to atlas and evidence links. Existing district clues preserved. Interior rain/audio handling. Regression adds actual station entry and all seven evidence paths.
+
+## 2.3 Field Equipment
+- Five tools with gameplay effects, persistent photo/signal records, PNG capture, evidence inventory, and station access. Moved grove evidence away from the stone ring after collision failure. Added equipment regression.
