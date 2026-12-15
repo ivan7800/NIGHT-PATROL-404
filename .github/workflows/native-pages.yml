@@ -1,0 +1,57 @@
+name: NIGHT PATROL Native Web
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - icon.svg
+      - manifest.webmanifest
+      - sw.js
+      - tests/native_web.py
+      - .github/workflows/native-pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: night-patrol-native-pages
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/native_web.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-web-qa
+          path: native-web-qa.png
+          if-no-files-found: ignore
+      - name: Prepare static site
+        run: |
+          mkdir -p dist
+          cp index.html icon.svg manifest.webmanifest sw.js dist/
+          touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,76 @@
+"""Native web end-to-end acceptance, using real HTTP and browser storage."""
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import subprocess, sys, time, urllib.request
+root = Path(__file__).resolve().parents[1]
+server = subprocess.Popen([sys.executable, "-m", "http.server", "8765", "--bind", "127.0.0.1"], cwd=root)
+url = "http://127.0.0.1:8765/"
+try:
+    for attempt in range(50):
+        try:
+            with urllib.request.urlopen(url, timeout=1) as r:
+                assert r.status == 200
+            break
+        except Exception:
+            time.sleep(.2)
+    else:
+        raise RuntimeError("HTTP server did not start")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True, args=["--enable-unsafe-swiftshader", "--use-gl=angle", "--use-angle=swiftshader"])
+        context = browser.new_context(viewport={"width":1000,"height":650})
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(url)
+        page.get_by_role("button", name="Nueva campaña").click()
+        assert "TURNO 1/6" in page.locator("#status").inner_text()
+        print("Renderer:", page.locator("body").get_attribute("data-renderer"))
+        page.keyboard.down("w")
+        page.wait_for_function("state.z > -22", timeout=25000)
+        page.keyboard.up("w")
+        page.keyboard.down(" ")
+        page.wait_for_function("Math.abs(speed)<.3", timeout=15000)
+        page.keyboard.up(" ")
+        page.locator("#act").click()
+        assert "A PIE" in page.locator("#status").inner_text()
+        page.keyboard.down("d")
+        page.wait_for_function("state.x>=4.5", timeout=15000)
+        page.keyboard.up("d")
+        z = page.evaluate("state.z")
+        if abs(z+18)>1.5:
+            key = "w" if z < -18 else "s"
+            page.keyboard.down(key)
+            page.wait_for_function("Math.abs(state.z+18)<1.4", timeout=15000)
+            page.keyboard.up(key)
+        page.locator("#inspect").click()
+        assert "La unidad que nunca regresó" in page.locator("#card h1").inner_text()
+        page.locator("#card button").first.click()
+        page.get_by_role("button", name="Iniciar turno 2").click()
+        # Fixture positions for remaining investigations: not a traversal test.
+        for i in range(1,6):
+            page.evaluate("() => {let m=missions[state.n];state.x=m[2]-1;state.z=m[3];state.driving=false;save()}")
+            page.locator("#inspect").click()
+            page.locator("#card button").nth(i%2).click()
+            if i<5:
+                page.get_by_role("button", name=f"Iniciar turno {i+2}").click()
+        assert "Archivo preservado" in page.locator("#card h1").inner_text()
+        page.get_by_role("button", name="Nueva campaña").click()
+        page.locator("#act").click()
+        assert "A PIE" in page.locator("#status").inner_text()
+        page.locator("#act").click()
+        assert "PATRULLA" in page.locator("#status").inner_text()
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert "TURNO 1/6" in page.locator("#status").inner_text()
+        page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
+        context.set_offline(True)
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert "TURNO 1/6" in page.locator("#status").inner_text()
+        page.screenshot(path="native-web-qa.png")
+        assert not errors, errors
+        print("PASS: native web campaign, first traversal, vehicle, persistence, offline")
+        browser.close()
+finally:
+    server.terminate()
