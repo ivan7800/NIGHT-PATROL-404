@@ -31,6 +31,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate embedded JavaScript syntax before browser setup
+        run: |
+          node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');const scripts=[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];if(!scripts.length)throw Error('Missing game script');for(const m of scripts)new Function(m[1]);console.log('PASS: embedded JavaScript syntax')"
+          node --check sw.js
       - run: python -m pip install playwright==1.51.0
       - name: Install Chromium and Linux dependencies
         run: |
