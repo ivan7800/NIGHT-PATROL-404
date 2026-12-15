@@ -83,3 +83,8 @@
 - Six transient road encounters, one per eligible night, triggered only while driving along a clear road after a variable time threshold. Crossing silhouettes, ghost sedan, mirror/door/signal sprites and subtle existing audio layer. Non-solid, no camera or input manipulation.
 - Sightings within approximate unobstructed forward view are recorded in a persistent separate journal. No campaign score change; active encounter expires after 5.2 active seconds. Tutorial excluded.
 - Browser fixture checks actual render list, visibility registration, screenshot, pause, persistence and expiry. Full manual encounter experience and device testing pending.
+
+## RC4 Voices of Blackwood (candidate)
+- Six named character profiles and individual original pixel sprites, 28 authored optional questions and responses across fourteen nights. Returning witnesses remember previous case handling and recorded interviews; additional replies branch according to prior verified decisions.
+- Persistent deduplicated supplementary statements in the journal, migrated from earlier saves; original witness records and campaign score preserved.
+- Browser checks for first interview, response persistence/deduplication and cross-night memory logic; screenshot of interview. No voice acting or full conversation traversal claimed.
