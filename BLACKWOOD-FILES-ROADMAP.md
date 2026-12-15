@@ -42,3 +42,6 @@ Fragment-level local lights in WebGL (Canvas approximation remains), halos at fi
 
 ## 3.1 Artistic Overhaul A
 RC1 automated regression passed (49550600268). New candidate: 141 atlas cells, distinct interior materials and room-specific panels, roof and trim geometry, Other Side stone arches and glyphs; no new gameplay or collision. Lighting cost reduction is a hypothesis pending measurements. Full physical/human acceptance remains pending.
+
+## 3.2 Creatures of the Void
+3.1 automated regression passed. Redesigned all eight bestiary sprites, 64 baked animation phases, 189 total atlas cells. Distinct speeds, reduced-motion frame selection, Titan fog and observed-creature gallery. No new mechanics or save format changes. Acceptance pending.

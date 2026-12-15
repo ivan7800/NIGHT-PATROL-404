@@ -59,3 +59,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 3.0 RC1 candidate: compact objective HUD; Detalles expands investigation status and map click/tap toggles overview. See QA-BLACKWOOD-3.0.md for verified 2.9 evidence and pending RC1 physical/human acceptance. RC8 remains stable.
 
 3.1 Artistic Overhaul A: distinct room decoration, materials, roof profiles and enriched Other Side architecture. RC1 CI passed; new candidate awaits visual and performance verification. No gameplay or save format changes.
+
+3.2 Creatures of the Void: new original creature art, eight-frame animation cycles and bestiary portraits of observed creatures. Existing investigation rules retained. Visual and performance verification pending.

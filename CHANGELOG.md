@@ -143,3 +143,6 @@
 
 ## 3.1 Artistic Overhaul A
 - Expanded original pixel atlas, seven room panels, siding/institution/realm stone/water materials, roof and facade detailing, interior props, ruin ornament, squared-distance light approximation and visual regression. RC1 CI passed; 3.1 pending.
+
+## 3.2 Creatures of the Void
+- Reworked eight creatures with eight animation frames each, observed-creature portraits and distant Titan fog adjustment. 3.1 CI passed; 3.2 pending.

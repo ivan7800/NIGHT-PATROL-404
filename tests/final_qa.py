@@ -361,7 +361,7 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===141&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===141")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===189&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===189")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
@@ -376,6 +376,19 @@ try:
         page.wait_for_timeout(120)
         page.screenshot(path="visual-v31-ruins.png")
         mark("expanded atlas, authored wall panels, material routing, unchanged evidence and portal access")
+        # Validate all eight baked phases per entity and reduced-motion selection.
+        assert page.evaluate("""()=>BESTIARY.every((p,i)=>{let cells=Array.from({length:8},(_,f)=>ART.cells['beast'+i+'Frame'+f]);if(cells.some(v=>!v))return false;let ctx=ART.atlas.getContext('2d'),frames=cells.map(([x,y])=>{let b=ctx.getImageData(x*64,y*64,64,64).data;let count=0;for(let k=3;k<b.length;k+=4)if(b[k]>128)count++;return {count,key:Array.from(b).join(',')}});return frames.every(f=>f.count>200)&&new Set(frames.map(f=>f.key)).size>=4&&beastFrame(i,9,true)==='beast'+i+'Frame0'&&new Set(Array.from({length:8},(_,f)=>beastFrame(i,(f+.1)/BEAST_RATES[i],false))).size===8})""")
+        page.evaluate("()=>{state.other=null;state.beastSeen=BESTIARY.map((_,i)=>i);state.driving=false;state.flashlight=false;state.gear='emf';state.binocular=false}")
+        for i in range(8):
+            page.evaluate("i=>{let a=creatureAnchor(BESTIARY[i]);state.x=a.x;state.z=a.z+(i===6?65:16);state.yaw=Math.PI;state.driving=false}",i)
+            page.wait_for_timeout(120)
+            page.screenshot(path=f"visual-v32-creature-{i}.png")
+        page.keyboard.press("j")
+        page.get_by_role("button",name="Bestiario de Blackwood").click()
+        assert page.locator(".beastGallery canvas").count()==8
+        page.screenshot(path="visual-v32-bestiary.png")
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        mark("64 populated creature frames, anatomical animation, reduced motion and observed-creature portraits")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"

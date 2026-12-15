@@ -25,3 +25,6 @@ Use a clean browser profile and an exported copy of your campaign. Test main cam
 
 ## RC1 verification / 3.1 candidate
 RC1 exact head 24a8bdd6fc57d424dcdc121eb5edc59fe11e053b passed CI 49550600268 including mobile detail/map touch controls. Short software GPU samples median/p95 low 33.3/50, balanced 33.3/66.7, high 50/66.6 ms. Performance is not accepted. 3.1 introduces original art/materials and a cheaper radial-light approximation; verification pending. No new claims of sustained speed or commercial art quality.
+
+## 3.1 / 3.2
+3.1 exact head 9994f26c2a2971ad12f70807026d6e53f5630204 passed CI job 152574193933, run 49553617969. Brief software GPU timing: low {'samples': 68, 'median_ms': 33.3, 'p95_ms': 50}; balanced {'samples': 61, 'median_ms': 33.3, 'p95_ms': 50}; high {'samples': 51, 'median_ms': 33.4, 'p95_ms': 50.1}. 3.2 adds pixel-data checks, eight creature screenshots and bestiary portrait check. Pending exact-head CI and actual visual review, physical tests and human acceptance.

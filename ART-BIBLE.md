@@ -36,3 +36,6 @@ Warm doorway and street lighting anchored to fixtures; cool windows for institut
 
 ## 3.1 Artistic Overhaul A
 Expanded atlas to 512×2048 retaining all old cell coordinates; 14 original new cells: siding, institution tile, rune stone, water, seven room identity panels, three ruin ornaments. Stepped roof profiles, trim, jambs, workstation details and ward headboards; separate visual-only elevated realm arches and stone ornament. No change to movement or evidence collision. Fragment radial light uses squared-distance approximation; performance and new visual review pending.
+
+## 3.2 Creatures of the Void
+Eight original redesigned silhouettes, eight baked anatomical animation phases each (64 total); no new runtime skeletal rig or AI. Distinct limbs, gills, stitched uniform, mouths and organic aperture. Fixed reduced-motion frame and modest Titan fog adjustment. Bestiary portrait gallery restricted to observed creatures. Existing observation conditions unchanged. Visual acceptance pending.
