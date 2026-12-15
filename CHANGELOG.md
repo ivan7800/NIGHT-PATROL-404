@@ -73,3 +73,8 @@
 - Explicit Canvas diagnostic route, stricter malformed-save checks, touch layout with safe area, free-destination record reset.
 - Added device regression for emulated mobile, simulated gamepad, Canvas fallback and malformed saves; diagnostic frame timings and machine-readable report.
 - Release gate documented; physical devices, human art acceptance and performance targets remain pending.
+
+## RC2 Patrol Depth (candidate)
+- Directional guidance and optional dispatch navigation, fourteen authored dispatches with two archival choices each, green atlas marker and separate persistent journal. Does not alter the primary campaign score or required decisions.
+- Optional event triggers after 18 active seconds or proximity, deduplicated and preserved across nights; legacy saves migrate. Free patrol resets optional records when selecting a destination; training excludes dispatches.
+- Regression covers first dispatch via explicit position fixture, save/reload and next-night persistence. Not a full 14-dispatch traversal test.
