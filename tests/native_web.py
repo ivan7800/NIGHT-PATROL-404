@@ -142,10 +142,14 @@ try:
         assert page.evaluate("state.anomalyLog") == []
         assert page.evaluate("exposure(state)") == 0
         # Legacy six-night save format resumes without losing progress.
+        # Stop the live session first: otherwise a visibilitychange pause or periodic autosave can overwrite the fixture.
+        page.locator("#pause").click()
+        page.get_by_role("button", name="Menú principal").click()
         page.evaluate("""() => {let old=fresh(5,3,Array.from({length:5},()=>({case:"Caso anterior",choice:"Registro conservado"})));delete old.witnessLog;delete old.roomLog;delete old.anomalySeen;delete old.anomalyLog;localStorage.setItem(SAVE,JSON.stringify(old))}""")
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
-        assert "TURNO 6/14" in page.locator("#status").inner_text()
+        status = page.locator("#status").inner_text()
+        assert "TURNO 6/14" in status, status
         assert page.evaluate("state.score===3 && state.log.length===5 && Array.isArray(state.anomalyLog)")
         page.locator("#pause").click()
         page.get_by_role("button", name="Menú principal").click()
