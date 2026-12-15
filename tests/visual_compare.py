@@ -18,9 +18,16 @@ with tempfile.TemporaryDirectory() as d:
             p.evaluate("() => {state.x=1;state.z=-22;state.yaw=1.57;state.driving=false;state.worldTime=0}")
             p.wait_for_timeout(350)
             p.screenshot(path=str(root/f"visual-{label}-comparison-diner.png"))
-            for name,x,z,yaw in [("front",0,-37,3.14159265),("quarter",6,-39,-2.35619449),("side",6,-45,-1.57079633)]:
+            for name,x,z,yaw in [("front",0,-37,3.14159265),("quarter",-6,-39,2.35619449),("side",6,-45,-1.57079633)]:
                 p.evaluate("a=>{state.x=a[0];state.z=a[1];state.yaw=a[2];state.driving=false;state.cx=0;state.cz=-45;state.cyaw=0}",[x,z,yaw])
                 p.wait_for_timeout(250)
                 p.screenshot(path=str(root/f"visual-{label}-comparison-car-{name}.png"))
+            for i in range(6):
+                p.evaluate("""i=>{let [x,z,w,d]=buildings[i],[nx,nz]=roomInfo[i].door,dep=(nx?w:d)/2;state.driving=false;state.x=x+nx*(dep+5);state.z=z+nz*(dep+5);state.yaw=Math.atan2(-nx,-nz)}""",i)
+                p.wait_for_timeout(200)
+                p.screenshot(path=str(root/f"visual-{label}-location-{i+1}-exterior.png"))
+                p.evaluate("""i=>{let [x,z]=buildings[i],[nx,nz]=roomInfo[i].door;state.x=x+nx*1.1;state.z=z+nz*1.1;state.yaw=Math.atan2(-nx,-nz)}""",i)
+                p.wait_for_timeout(200)
+                p.screenshot(path=str(root/f"visual-{label}-location-{i+1}-interior.png"))
             p.close()
         browser.close()

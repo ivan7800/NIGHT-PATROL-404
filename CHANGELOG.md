@@ -53,3 +53,8 @@
 - Eight original front/rear/quarter-view sedan sprite cells plus objective icon; existing side cells used for police and civilian traffic. Direction selected by relative camera position, collision/simulation unchanged.
 - Reduced asphalt and grass contrast/noise, banded night sky, compact HUD and lighter rain; removed large 3D objective marker.
 - Added three matching vehicle camera captures and angle-selection tests. Subjective quality and full device performance not yet approved.
+
+## 0.9C — Distinct locations (candidate)
+- Eighteen original 64px illustrated atlas cells: unique signs, windows and interior panels for six sites, 24 fixed wall placements; atlas 512x512.
+- Diner/motel/hospital canopies, differentiated cornices, church roof structure and field station antenna. Posts no longer use masonry texture. Existing room collision and evidence rules unchanged.
+- Matched exterior/interior captures of all six sites, clear quarter-angle vehicle fixture, atlas/placement regression. Visual and performance acceptance still pending.

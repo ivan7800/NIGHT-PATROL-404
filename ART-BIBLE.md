@@ -15,3 +15,6 @@ Compare two identical fixture camera views with 0.8; capture via tests/visual_co
 
 ## 0.9B revision
 Atlas expands to 256x512, 25 occupied cells. Side/front/rear/quarter vehicle art switches by camera-relative bearing, with horizontal reflection. Retain physical positions and collision dimensions. Sky bands and restrained ground grain improve readability. Objective marker is a sprite rather than a column. Review vehicle captures and HUD at mobile sizes before release.
+
+## 0.9C architecture
+512x512 atlas, 43 occupied cells. Each site has a three-cell visual identity: sign, window, interior panel. Fixed-plane decals (depth-tested WebGL; approximate Canvas projection) above/beside traversable doorway. Diner warm amber, motel faded teal, hospital desaturated institutional green, house brown, chapel muted stained glass, lab green instrumentation. Additional geometry is overhead decorative only. Human visual acceptance pending.
