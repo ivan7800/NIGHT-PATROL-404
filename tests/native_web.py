@@ -30,7 +30,7 @@ try:
         assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         assert page.evaluate("canvas.height===240 && canvas.width===pixelSize()[0]")
-        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===512 && Object.keys(ART.cells).length===62")
+        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===512 && Object.keys(ART.cells).length===63")
         assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='witness')")
         assert page.evaluate("ARCH_ART.length===24 && ARCH_ART.every(o=>ART.cells[o.name] && o.fixed)")
         assert page.evaluate("['figure','door','orbit','mirror','bell','signal'].every(k=>[0,1,2].every(i=>ART.cells[k+'Motion'+i]))")
@@ -94,6 +94,26 @@ try:
             page.keyboard.down(key)
             page.wait_for_function("Math.abs(state.z+18)<1.4", timeout=15000)
             page.keyboard.up(key)
+        # Dispatch is a separate optional observation, not a campaign decision.
+        assert page.evaluate("dispatches.length===14 && dispatches.every(d=>!blocked(d[1],d[2],.32))")
+        assert page.evaluate("navigationLabel({x:0,z:0,yaw:0},0,10)==='↑ RECTO' && navigationLabel({x:0,z:0,yaw:0},10,0)==='→ DERECHA'")
+        dispatch_return = page.evaluate("({x:state.x,z:state.z,yaw:state.yaw})")
+        page.evaluate("() => {state.worldTime=18;state.x=-5;state.z=-12}")
+        page.wait_for_function("dispatchAvailable(state)")
+        page.keyboard.press("k")
+        assert "El coche sin conductor" in page.locator("#card h1").inner_text()
+        page.get_by_role("button", name="Avisar a la central y preservar el papel").click()
+        assert page.evaluate("state.dispatchLog.length===1 && state.n===0 && state.score===0")
+        page.keyboard.press("k")
+        assert page.locator("#modal").is_hidden()
+        page.keyboard.press("j")
+        assert "El coche sin conductor" in page.locator("#card p").inner_text()
+        page.get_by_role("button", name="Volver a la patrulla").click()
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert page.evaluate("dispatchDone(state) && state.dispatchLog.length===1")
+        page.evaluate("p=>Object.assign(state,p)",dispatch_return)
         # Optional anomaly interaction from an explicit nearby fixture.
         anomaly_return = page.evaluate("({x:state.x,z:state.z,yaw:state.yaw})")
         page.evaluate("() => {state.x=-5;state.z=-31}")
@@ -162,6 +182,7 @@ try:
         assert page.evaluate("state.roomLog") == [0]
         assert page.evaluate("state.anomalyLog") == [0]
         assert page.evaluate("exposure(state)") == 10
+        assert page.evaluate("state.dispatchLog.length===1 && state.dispatchLog[0].n===0 && !state.dispatchActive")
         # Fixture positions for remaining investigations: not a traversal test.
         assert page.evaluate('missions.length === 14 && witnesses.length === 14 && anomalies.length === 14')
         assert page.evaluate('missions.every(m=>!blocked(m[2],m[3],.32)) && witnesses.every(w=>!blocked(w[1],w[2],.32))')

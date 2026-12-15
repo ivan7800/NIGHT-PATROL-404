@@ -21,3 +21,5 @@ Pixel Luxe vertical slice: original atlas, fixed 240p world rendering, material 
 0.9E: cinematic menu, paper journal, free patrol and interactive tutorial, 180/240/320p quality settings. Free/training sessions do not write campaign saves.
 
 0.9F: see QA-PIXEL-LUXE.md for release gates. Diagnostic fallback ?renderer=canvas. CI device emulation and frame timing report are not physical hardware certification.
+
+RC2 Patrol Depth candidate: compass and 14 optional dispatch observations, available via K or Aviso near the green marker. Main campaign unchanged. Optional records appear in the journal and are saved across nights.
