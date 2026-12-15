@@ -131,3 +131,6 @@
 
 ## 2.7 The Other Side
 - Three connected pocket spaces with separate geometry, collision, original artifacts and portal sprites. Return via pause or portal. Persistent exploration and safe surface return. Regression pending.
+
+## 2.8 Endless Night
+- Separate persistent patrol mode; 18 incident stories, 70 candidate roadside positions, shuffle, two-stage investigation, decisions, independent journal and guidance. Regression pending.

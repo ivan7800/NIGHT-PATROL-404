@@ -51,3 +51,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 2.6 candidate: after the original ending choose Continuar: The Blackwood Conspiracy. Sixteen new nights use existing district evidence, tools, creatures and Route 404. F at the gold marker submits a report; missing evidence can be closed under reserve. Three Act II endings depend on reports and archive depth. No claimed playtime until measured.
 
 2.7 candidate: three optional gateways near Coldwater chapel, observatory and mine. H crosses on foot; inside use H at artifact or arch. Pausa > Regresar a Blackwood returns to the saved surface position. Three artifacts persist. No surface traffic or main case interactions inside.
+
+2.8 candidate: select Endless Night at the title menu. K requests or investigates a radio incident; stop and walk to both markers. Pause > Registro Endless Night shows history and allows discarding an active incident. Its save is separate from the 30-night campaign and classic free patrol. Eighteen authored stories recur in shuffled cycles with variable locations.

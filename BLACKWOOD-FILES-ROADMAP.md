@@ -30,3 +30,6 @@ Sixteen optional sequel nights, 30 nights total. Separate index, evidence gates 
 
 ## 2.7 The Other Side candidate
 Three linked pocket spaces, three surface gates, separate geometry/render/collision, three artifacts, original four sprite cells, return to saved surface position and pause escape. No surface mission/traffic simulation in pockets; save migration and import position checks. Local walking and portal/reload/return test. 2.6 CI was still running when this work began; do not claim passed. No fully non-Euclidean renderer or complex underground campaign yet.
+
+## 2.8 Endless Night candidate
+Independent mode/save, eighteen authored incident templates and seventy candidate roadside positions, deterministic shuffled deck without repeat within a cycle, one active incident with two inspection points, radio guidance, sprites, verified/reserve/discard decisions and bounded last-60 journal. Locations filtered for collision accessibility. Recombination is not 80 unique authored stories. Prior 2.6 CI 49545297771 passed; 2.7 was still running. No human replayability or sustained performance certification. New tests exercise real UI with position fixtures, persistence and classic isolation.
