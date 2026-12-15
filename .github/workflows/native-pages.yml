@@ -8,6 +8,8 @@ on:
       - manifest.webmanifest
       - sw.js
       - tests/native_web.py
+      - tests/visual_compare.py
+      - tests/device_qa.py
       - .github/workflows/native-pages.yml
   pull_request:
     branches: [main]
@@ -23,17 +25,24 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python tests/native_web.py
+      - run: python tests/device_qa.py
+      - run: python tests/visual_compare.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: native-web-qa
-          path: native-web-qa.png
+          path: |
+            native-web-qa.png
+            visual-*.png
+            qa-device-report.json
           if-no-files-found: ignore
       - name: Prepare static site
         run: |

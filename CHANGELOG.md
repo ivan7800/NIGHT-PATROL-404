@@ -42,3 +42,34 @@
 - Procedural car bodies, wheels, headlamps, tail lamps and police livery; roadside and building accents.
 - Small witness position routines, simulated patrol clock and two timed dispatch notices per shift in journal.
 - Persistent current-shift traffic and time with legacy default migration. Tests cover movement, braking, timed event and paused clock. Full traffic AI, art overhaul and visual human acceptance pending.
+
+## 0.9A — Pixel Luxe vertical slice (candidate)
+- 240p adaptive-width nearest-neighbor world, original 16-cell texture/sprite atlas, textured asphalt, ground, wall, roof, floor and furniture, layered distance fog and subtle ordered dither in WebGL.
+- Replaced cube tree/witness/anomaly visuals with alpha-cutout textured billboards; Canvas fallback uses same sprites.
+- Pixel-drawn dashboard, restrained high-contrast HUD and journal. No changes to campaign, collision geometry or saves except cache version.
+- Added regression checks and reproducible matched before/after screenshots. Detailed vehicle art, distinct facades and human visual approval remain pending.
+
+## 0.9B — Vehicle sprites and visual refinement (candidate)
+- Eight original front/rear/quarter-view sedan sprite cells plus objective icon; existing side cells used for police and civilian traffic. Direction selected by relative camera position, collision/simulation unchanged.
+- Reduced asphalt and grass contrast/noise, banded night sky, compact HUD and lighter rain; removed large 3D objective marker.
+- Added three matching vehicle camera captures and angle-selection tests. Subjective quality and full device performance not yet approved.
+
+## 0.9C — Distinct locations (candidate)
+- Eighteen original 64px illustrated atlas cells: unique signs, windows and interior panels for six sites, 24 fixed wall placements; atlas 512x512.
+- Diner/motel/hospital canopies, differentiated cornices, church roof structure and field station antenna. Posts no longer use masonry texture. Existing room collision and evidence rules unchanged.
+- Matched exterior/interior captures of all six sites, clear quarter-angle vehicle fixture, atlas/placement regression. Visual and performance acceptance still pending.
+
+## 0.9D — Cosmic Nightmares (candidate)
+- Eighteen authored organic 64px anomaly frames across six families: asymmetrical limbs, vertebrae, tendrils, split faces and geometric fragments. Three-frame looping at slow speed, stable middle pose with reduced motion.
+- Rasterized rain and subtle animated ground-level mist, static contact-shadow atlas tile with world-space projection, improved vehicle ground alignment. No flash, shake or gameplay changes.
+- Adds anomaly frame coverage, weather resolution and shadow checks plus six controlled anomaly camera captures. Manual visual quality and performance pending.
+
+## 0.9E — Cinematic Dispatch (candidate)
+- Cinematic title menu, aged-paper journal, accessible service manual.
+- Session-only free patrol with six selectable reference destinations and isolated five-step interactive training. Campaign save key unchanged.
+- Persistent 180/240/320p quality profiles; tests cover save isolation, tutorial sequence with final approach fixture, settings persistence, and menu screenshots. No dedicated loading film or illustrated dossier portraits yet.
+
+## 0.9F — Quality Assurance (candidate)
+- Explicit Canvas diagnostic route, stricter malformed-save checks, touch layout with safe area, free-destination record reset.
+- Added device regression for emulated mobile, simulated gamepad, Canvas fallback and malformed saves; diagnostic frame timings and machine-readable report.
+- Release gate documented; physical devices, human art acceptance and performance targets remain pending.
