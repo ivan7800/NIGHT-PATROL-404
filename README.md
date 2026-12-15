@@ -45,3 +45,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 2.3 candidate: I opens equipment, U uses selected tool; pause menu also provides equipment for touch players. Investigate district signals with camera and recorder, use the detector, flashlight and binoculars. Camera captures a downloadable PNG; recorded signals are fictional game records rather than audio files.
 
 2.4 candidate: proximity to undocumented signals reduces sanity; distance and station rest restore it. Route 404 at (768,-525) offers an optional two-pass road anomaly via H. Leave the marked road or cancel from pause to exit. Perception effects respect reduced-motion preference.
+
+2.5 candidate: consult Bestiario de Blackwood in the journal. Eight entities have specific observation requirements; some respond to equipment or orientation. No combat or forced movement. Observations persist separately from main case score.

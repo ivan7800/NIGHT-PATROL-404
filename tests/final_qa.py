@@ -224,6 +224,47 @@ try:
         page.get_by_role("button",name="Continuar patrulla").click()
         assert page.evaluate("state.loopDone&&state.fractureLog.length===3")
         mark("perception threshold, paused clock, station recovery and two real loop passes")
+        # Eight authored encounters and 16 original atlas frames.
+        assert page.evaluate("BESTIARY.length===8 && BESTIARY.every((p,i)=>ART.cells['beast'+i+'Frame0']&&ART.cells['beast'+i+'Frame1']&&!blocked(creatureAnchor(p).x,creatureAnchor(p).z,.32))")
+        # Photo encounter: explicit position and heading fixture, real camera UI.
+        page.evaluate("()=>{let a=creatureAnchor(BESTIARY[0]);state.x=a.x;state.z=a.z+12;state.yaw=Math.PI;state.driving=false;state.gear='camera';state.beastSeen=[];state.beastLog=[]}")
+        page.keyboard.press("u")
+        assert "Fotografía de campo" in page.locator("#card h1").inner_text()
+        assert "El Vigía del Bosque" in page.locator("#card p").inner_text()
+        assert page.evaluate("state.beastLog.includes(0)")
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        # Amphibian light response, stationary observation.
+        page.evaluate("()=>{let a=creatureAnchor(BESTIARY[1]);state.x=a.x;state.z=a.z+14;state.yaw=Math.PI;state.flashlight=true}")
+        assert page.evaluate("!creaturePose(state,1).visible")
+        page.evaluate("state.flashlight=false")
+        page.wait_for_function("state.beastLog.includes(1)",timeout=12000)
+        # EMF-only creature: hidden when other tool selected, reveal and record.
+        page.evaluate("()=>{let a=creatureAnchor(BESTIARY[5]);state.x=a.x;state.z=a.z+12;state.yaw=Math.PI;state.gear='flashlight'}")
+        assert page.evaluate("!creaturePose(state,5).visible")
+        page.evaluate("state.gear='emf'")
+        assert page.evaluate("creaturePose(state,5).visible")
+        page.keyboard.press("u")
+        assert page.evaluate("state.beastLog.includes(5)")
+        # Observation-based approach behavior for the seam creature.
+        page.evaluate("()=>{let a=creatureAnchor(BESTIARY[3]);state.x=a.x;state.z=a.z+20;state.yaw=0;state.beastMotion[3]=0}")
+        page.wait_for_function("state.beastMotion[3]>.3",timeout=5000)
+        page.evaluate("state.yaw=Math.PI")
+        frozen=page.evaluate("state.beastMotion[3]")
+        page.wait_for_timeout(600)
+        assert page.evaluate("state.beastMotion[3]")==frozen
+        # Titan: long-distance observation using binoculars.
+        page.evaluate("()=>{let a=creatureAnchor(BESTIARY[6]);state.x=a.x;state.z=a.z+65;state.yaw=Math.PI;state.gear='binocular';state.binocular=true}")
+        page.wait_for_function("state.beastLog.includes(6)",timeout=12000)
+        page.screenshot(path="visual-v25-titan.png")
+        page.keyboard.press("j")
+        page.get_by_role("button",name="Bestiario de Blackwood").click()
+        assert "DOCUMENTADO" in page.locator("#card p").inner_text()
+        page.get_by_role("button",name="Volver a la patrulla").click()
+        page.locator("#pause").click()
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("[0,1,5,6].every(i=>state.beastLog.includes(i))")
+        mark("bestiary frames and anchors, camera, light response, EMF, approach behavior, titan observation and persistence")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"

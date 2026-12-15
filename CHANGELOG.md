@@ -122,3 +122,6 @@
 
 ## 2.4 The Fractured Mind
 - Exposure-based sanity and persistent perception anomalies, station recovery, bounded Route 404 loop and subtle visual/audio distortion. Fixed PNG signature assertion using explicit eight-byte signature. Added perception and loop regression.
+
+## 2.5 Beyond Human Understanding
+- Eight cosmic creatures, 16 authored pixel frames, camera/recorder/EMF/binocular/observation conditions, local motion, light response, bestiary and save persistence. CI 2.4 successful; 2.5 pending regression.
