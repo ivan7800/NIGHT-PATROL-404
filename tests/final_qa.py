@@ -184,7 +184,7 @@ try:
         page.keyboard.press("i")
         page.get_by_role("button",name="Detector EMF",exact=True).click()
         page.get_by_role("button",name="Utilizar herramienta").click()
-        assert "Detector EMF:" in page.locator("#radio").inner_text()
+        page.wait_for_function("document.getElementById('gearHint').textContent.includes('EMF ') && state.gear==='emf'")
         assert page.evaluate("emfReading(state)>70 && state.photoLog.length===1 && state.audioLog.length===1")
         page.locator("#pause").click()
         page.reload()
@@ -265,6 +265,32 @@ try:
         page.get_by_role("button",name="Continuar patrulla").click()
         assert page.evaluate("[0,1,5,6].every(i=>state.beastLog.includes(i))")
         mark("bestiary frames and anchors, camera, light response, EMF, approach behavior, titan observation and persistence")
+        # Act II: valid last-classic-night fixture, then actual report buttons.
+        page.evaluate("()=>{let s=fresh(13,13,Array.from({length:13},(_,i)=>({case:missions[i][0],choice:missions[i][5+missions[i][7]],verified:true})));start(s);let m=missions[13];state.x=m[2];state.z=m[3];state.driving=false}")
+        page.keyboard.press("f")
+        page.get_by_role("button",name=page.evaluate("missions[13][5+missions[13][7]]"),exact=True).click()
+        page.get_by_role("button",name="Continuar: The Blackwood Conspiracy").click()
+        assert "Noche 15" in page.locator("#card h1").inner_text()
+        assert page.evaluate("CONSPIRACY.length===16&&CONSPIRACY.every(c=>{let p=storyPoint(c);return !blocked(p.x,p.z,.32)})")
+        for i in range(16):
+            page.get_by_role("button",name="Iniciar investigación").click()
+            page.evaluate("i=>{let c=CONSPIRACY[i],p=storyPoint(c),id=c[3];state.x=p.x;state.z=p.z;state.driving=false;if(i===0)return;if(c[2]==='interior'&&!state.interiorLog.includes(id))state.interiorLog.push(id);if(c[2]==='report'){for(let k of [id*2,id*2+1])if(!state.countyEvidence.includes(k))state.countyEvidence.push(k);if(!state.countyReports.includes(id))state.countyReports.push(id)}if(c[2]==='photo')state.photoLog.push(id);if(c[2]==='audio')state.audioLog.push(id);if(c[2]==='beast')state.beastLog.push(id);if(c[2]==='loop')state.loopDone=true;if(c[2]==='links')state.linkLog=[0,1];if(c[2]==='archive')state.beastLog=[0,1,6]}",i)
+            page.keyboard.press("f")
+            if i==0:
+                assert page.get_by_role("button",name="Remitir informe contrastado").count()==0
+                page.get_by_role("button",name="Cerrar sin contrastar").click()
+            else:
+                page.get_by_role("button",name="Remitir informe contrastado").click()
+            if i==7:
+                page.get_by_role("button",name="Menú principal").click()
+                page.reload()
+                page.get_by_role("button",name="Continuar patrulla").click()
+                assert page.evaluate("state.story.index===8 && storyScore(state)===7")
+                page.evaluate("storyBrief()")
+        assert "El archivo del horizonte" in page.locator("#card h1").inner_text()
+        assert page.evaluate("state.story.index===16&&storyScore(state)===15&&storyValid(state.story)")
+        page.screenshot(path="visual-v26-conspiracy-ending.png")
+        mark("classic continuation, sixteen act-II report paths, evidence gating, persistence and ending (fixtures)")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"

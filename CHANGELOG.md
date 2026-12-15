@@ -125,3 +125,6 @@
 
 ## 2.5 Beyond Human Understanding
 - Eight cosmic creatures, 16 authored pixel frames, camera/recorder/EMF/binocular/observation conditions, local motion, light response, bestiary and save persistence. CI 2.4 successful; 2.5 pending regression.
+
+## 2.6 Blackwood Conspiracy
+- Optional Act II, 16 authored nights, evidence-gated reports, 3 new endings and persisted progress. 30 nights total; original 14 and five endings retained. EMF feedback fix and regression pending.

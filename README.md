@@ -47,3 +47,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 2.4 candidate: proximity to undocumented signals reduces sanity; distance and station rest restore it. Route 404 at (768,-525) offers an optional two-pass road anomaly via H. Leave the marked road or cancel from pause to exit. Perception effects respect reduced-motion preference.
 
 2.5 candidate: consult Bestiario de Blackwood in the journal. Eight entities have specific observation requirements; some respond to equipment or orientation. No combat or forced movement. Observations persist separately from main case score.
+
+2.6 candidate: after the original ending choose Continuar: The Blackwood Conspiracy. Sixteen new nights use existing district evidence, tools, creatures and Route 404. F at the gold marker submits a report; missing evidence can be closed under reserve. Three Act II endings depend on reports and archive depth. No claimed playtime until measured.

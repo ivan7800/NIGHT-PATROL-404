@@ -24,3 +24,6 @@ Exposure-based 0–100 sanity, three persistent perception events, two original 
 
 ## 2.5 Beyond Human Understanding candidate
 Eight authored entities, 16 original pixel sprite frames, local behavior and persistent bestiary. Camera, recorder, EMF, binocular and stationary observation conditions; amphibian light response and seam entity approaches when unobserved, bounded motion and collision checks. No global creature AI, combat, damage or guaranteed sightings. 2.4 exact head ae40295a1d05d8ccd2688655dbd1b75b4f8ec4d passed all CI (49542836036), median 33.3ms across profiles in brief software GPU samples, slower than classic. New regression pending; 3/8 new entity record paths not exercised by dedicated UI test. Full visual and physical acceptance pending.
+
+## 2.6 Blackwood Conspiracy candidate
+Sixteen optional sequel nights, 30 nights total. Separate index, evidence gates and report choices preserve the classic mission schema. Existing locations, tools and creatures are reused; three ending rules, journal and saved progression. CI 49544003074 failed on transient EMF feedback, changed to persistent HUD and immediate radio update; bestiary tests still pending. Full 16-night UI regression uses controlled positions/evidence fixtures, not a human playthrough. Campaign duration unmeasured.
