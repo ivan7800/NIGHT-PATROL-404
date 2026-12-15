@@ -29,3 +29,5 @@ RC3 candidate adds fleeting visual road apparitions, six encounter types and aut
 RC4 candidate: six differentiated witnesses, 28 optional follow-up questions and memory of earlier case decisions. Additional statements are preserved separately in the journal.
 
 RC5 candidate expands Blackwood to 320x320 world units, with eight peripheral outdoor sites, exploration journal and optional field evidence. Use H on foot near violet markers. Main case coordinates unchanged.
+
+RC6 candidate: open the Mesa de conexiones in the journal to compare recorded evidence. Trust and a contrasted link can unlock confidential conversations; exploration and corroboration alter the final epilogue while preserving the original five endings.

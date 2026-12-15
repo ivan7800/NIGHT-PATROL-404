@@ -93,3 +93,8 @@
 - World dimensions grow from 200 to 320 units square; main roads extended, four peripheral road segments, new forest belt and eight physical outdoor landmarks with original signs and evidence markers. Covered tunnel has collision walls and a drivable passage; bunker exterior only.
 - Optional discovery and evidence records persist across nights, legacy saves and expanded coordinates supported; no primary score effect. Map scale updated; H inspects nearby field evidence on foot.
 - Tests cover actual travel beyond former boundary, tunnel/limit collision, all evidence coordinates, first discovery/record/reload/deduplication. No claim of full exploration or interior bunker.
+
+## RC6 Consequences (candidate)
+- Trust derives from unique statements, follow-up interviews, careful dispatch records and prior case decisions. Six explicitly contrasted connections require two compatible recorded sources; six confidential testimonies unlock through trust and corresponding connection.
+- Case dialogues reflect recorded links, optional observations persist, five existing ending categories preserved with five contextual epilogue outcomes based on exploration, links, witness records and score. No claim that a link proves supernatural causation.
+- Browser tests cover first connection, trust, confidential statement, deduplication, journal, reload and next-night persistence plus ending variants. Remaining connections are authored logic, not full manual playthrough.
