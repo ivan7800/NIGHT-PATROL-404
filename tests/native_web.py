@@ -26,7 +26,7 @@ try:
         page.evaluate("""async()=>{for(const k of ['np404-native-rc8-final-quality','np404-blackwood-files-v40-rc1','unrelated-app-cache'])await caches.open(k)}""")
         page.goto(url)
         page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
-        assert page.evaluate("""async()=>{const ks=await caches.keys();return ks.includes('np404-blackwood-files-definitive-dev1')&&ks.includes('unrelated-app-cache')&&!ks.includes('np404-native-rc8-final-quality')&&!ks.includes('np404-blackwood-files-v40-rc1')}""")
+        assert page.evaluate("""async()=>{const ks=await caches.keys();return ks.includes('np404-blackwood-files-definitive-dev2')&&ks.includes('unrelated-app-cache')&&!ks.includes('np404-native-rc8-final-quality')&&!ks.includes('np404-blackwood-files-v40-rc1')}""")
         print("PASS: real PWA activation cleans obsolete Night Patrol caches without deleting unrelated caches")
         page.get_by_role("button", name="Nueva campaña").click()
         assert "TURNO 1/14" in page.locator("#status").inner_text()
