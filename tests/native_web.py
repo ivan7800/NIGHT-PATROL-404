@@ -23,7 +23,7 @@ try:
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
         page.get_by_role("button", name="Nueva campaña").click()
-        assert "TURNO 1/6" in page.locator("#status").inner_text()
+        assert "TURNO 1/14" in page.locator("#status").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         page.locator("#lights").click()
         assert page.locator("body").get_attribute("data-lights") == "on"
@@ -127,16 +127,29 @@ try:
         assert page.evaluate("state.anomalyLog") == [0]
         assert page.evaluate("exposure(state)") == 10
         # Fixture positions for remaining investigations: not a traversal test.
-        for i in range(1,6):
+        assert page.evaluate('missions.length === 14 && witnesses.length === 14 && anomalies.length === 14')
+        assert page.evaluate('missions.every(m=>!blocked(m[2],m[3],.32)) && witnesses.every(w=>!blocked(w[1],w[2],.32))')
+        for i in range(1,14):
             page.evaluate("() => {let m=missions[state.n];state.x=m[2]-1;state.z=m[3];state.driving=false;save()}")
             page.locator("#inspect").click()
-            page.locator("#card button").nth(i%2).click()
-            if i<5:
+            page.locator("#card button").nth(page.evaluate("missions[state.n][7]")).click()
+            if i<13:
                 page.get_by_role("button", name=f"Iniciar turno {i+2}").click()
-        assert "Archivo preservado" in page.locator("#card h1").inner_text()
+        assert "Testigo de la noche" in page.locator("#card h1").inner_text()
+        assert "14/14" in page.locator("#card p").inner_text()
+        assert page.evaluate("[[14,7],[14,1],[8,0],[5,0],[0,0]].map(([s,d])=>campaignEnding(s,d)[0])") == ["Archivo preservado","Testigo de la noche","El condado guarda silencio","La patrulla sin nombre","La señal te ha encontrado"]
         page.get_by_role("button", name="Nueva campaña").click()
         assert page.evaluate("state.anomalyLog") == []
         assert page.evaluate("exposure(state)") == 0
+        # Legacy six-night save format resumes without losing progress.
+        page.evaluate("""() => {let old=fresh(5,3,Array.from({length:5},()=>({case:"Caso anterior",choice:"Registro conservado"})));delete old.witnessLog;delete old.roomLog;delete old.anomalySeen;delete old.anomalyLog;localStorage.setItem(SAVE,JSON.stringify(old))}""")
+        page.reload()
+        page.get_by_role("button", name="Continuar patrulla").click()
+        assert "TURNO 6/14" in page.locator("#status").inner_text()
+        assert page.evaluate("state.score===3 && state.log.length===5 && Array.isArray(state.anomalyLog)")
+        page.locator("#pause").click()
+        page.get_by_role("button", name="Menú principal").click()
+        page.get_by_role("button", name="Nueva campaña").click()
         page.locator("#act").click()
         assert "A PIE" in page.locator("#status").inner_text()
         page.locator("#act").click()
@@ -144,15 +157,15 @@ try:
         page.locator("#pause").click()
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
-        assert "TURNO 1/6" in page.locator("#status").inner_text()
+        assert "TURNO 1/14" in page.locator("#status").inner_text()
         page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
         context.set_offline(True)
         page.reload()
         page.get_by_role("button", name="Continuar patrulla").click()
-        assert "TURNO 1/6" in page.locator("#status").inner_text()
+        assert "TURNO 1/14" in page.locator("#status").inner_text()
         page.screenshot(path="native-web-qa.png")
         assert not errors, errors
-        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset")
+        print("PASS: native web campaign, first traversal, vehicle, persistence, offline, witness interview and journal, room doors, first interior traversal and persistent notes, anomaly proximity, documentation, deduplication and reset, fourteen-night progression, five ending rules and legacy saves")
         browser.close()
 finally:
     server.terminate()
