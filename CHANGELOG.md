@@ -128,3 +128,6 @@
 
 ## 2.6 Blackwood Conspiracy
 - Optional Act II, 16 authored nights, evidence-gated reports, 3 new endings and persisted progress. 30 nights total; original 14 and five endings retained. EMF feedback fix and regression pending.
+
+## 2.7 The Other Side
+- Three connected pocket spaces with separate geometry, collision, original artifacts and portal sprites. Return via pause or portal. Persistent exploration and safe surface return. Regression pending.

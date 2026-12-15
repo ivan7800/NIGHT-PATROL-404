@@ -27,3 +27,6 @@ Eight authored entities, 16 original pixel sprite frames, local behavior and per
 
 ## 2.6 Blackwood Conspiracy candidate
 Sixteen optional sequel nights, 30 nights total. Separate index, evidence gates and report choices preserve the classic mission schema. Existing locations, tools and creatures are reused; three ending rules, journal and saved progression. CI 49544003074 failed on transient EMF feedback, changed to persistent HUD and immediate radio update; bestiary tests still pending. Full 16-night UI regression uses controlled positions/evidence fixtures, not a human playthrough. Campaign duration unmeasured.
+
+## 2.7 The Other Side candidate
+Three linked pocket spaces, three surface gates, separate geometry/render/collision, three artifacts, original four sprite cells, return to saved surface position and pause escape. No surface mission/traffic simulation in pockets; save migration and import position checks. Local walking and portal/reload/return test. 2.6 CI was still running when this work began; do not claim passed. No fully non-Euclidean renderer or complex underground campaign yet.

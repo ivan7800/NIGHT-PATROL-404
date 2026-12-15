@@ -49,3 +49,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 2.5 candidate: consult Bestiario de Blackwood in the journal. Eight entities have specific observation requirements; some respond to equipment or orientation. No combat or forced movement. Observations persist separately from main case score.
 
 2.6 candidate: after the original ending choose Continuar: The Blackwood Conspiracy. Sixteen new nights use existing district evidence, tools, creatures and Route 404. F at the gold marker submits a report; missing evidence can be closed under reserve. Three Act II endings depend on reports and archive depth. No claimed playtime until measured.
+
+2.7 candidate: three optional gateways near Coldwater chapel, observatory and mine. H crosses on foot; inside use H at artifact or arch. Pausa > Regresar a Blackwood returns to the saved surface position. Three artifacts persist. No surface traffic or main case interactions inside.
