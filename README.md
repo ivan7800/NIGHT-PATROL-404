@@ -69,3 +69,5 @@ The Blackwood Files 2.0 is a separate expansion alpha. See BLACKWOOD-FILES-ROADM
 3.5 candidate: Atlas operativo available in journal and pause, choose one of 12 destinations; inventory shows six evidence categories; captured photo previews immediately before PNG download. Settings accessible in title/pause, D-pad up/down and A navigate buttons. Touch shortcuts available in HUD details. Existing controls preserved. Physical-device validation pending.
 
 3.6 candidate: performance-focused changes, no new game content. Automated CI now checks indexed collision against original brute-force predicate and samples 30 seconds across regions. Physical performance and listening/visual acceptance remain pending.
+
+4.0 RC1: acceptance candidate. See QA-BLACKWOOD-4.0.md. Successful GitHub Actions runs produce blackwood-4.0-rc1-preview, with Python loopback launcher and manual checklist. Main RC8 remains untouched until acceptance.

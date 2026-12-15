@@ -158,3 +158,6 @@
 
 ## 3.6 Performance & Stability
 - Spatial collision broad phase, cache reuse, bounded sprite uploads, early alpha discard, HUD/weather rate control, paused render suppression and 30-second soak. 3.4/3.5 CI passed; 3.6 pending.
+
+## 4.0 RC1
+- Acceptance candidate, extra creature/artifact/ending/event regression, local preview package and manual acceptance checklist. Not GOLD; exact-head CI pending.

@@ -57,3 +57,6 @@ Operational atlas, six category inventory, immediate captured image preview, ser
 
 ## 3.6 Performance & Stability
 3.4 and 3.5 CI passed. 3.6 optimizes collision broad phase, active sector aggregation, Canvas geometry conversion, WebGL upload buffer, fragment alpha test, HUD/weather update rate and paused rendering. Adds reference equivalence and 30-second multi-region soak. No gameplay or save format change. Validation pending. 4.0 acceptance remains gated.
+
+## 4.0 RC1 — Final Acceptance
+Candidate prepared, expanded fixture coverage and isolated local preview package after CI passes. 3.5 artifact reviewed; 3.6 and RC1 exact-head validation pending. Physical, human and commercial acceptance remains blocked. RC8 stays published.

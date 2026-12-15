@@ -56,6 +56,17 @@ jobs:
           mkdir -p dist
           cp index.html icon.svg manifest.webmanifest sw.js dist/
           touch dist/.nojekyll
+      - name: Prepare local acceptance preview
+        run: |
+          mkdir -p preview
+          cp index.html icon.svg manifest.webmanifest sw.js preview/
+          cp qa/serve-preview.py qa/PREVIEW.md qa/acceptance-checklist.csv preview/
+          printf 'Commit: %s\nRun: %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > preview/BUILD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blackwood-4.0-rc1-preview
+          path: preview/
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

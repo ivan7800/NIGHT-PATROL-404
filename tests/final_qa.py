@@ -420,6 +420,56 @@ try:
         assert page.evaluate("volume===.35&&JSON.parse(localStorage.getItem(AUDIO_KEY)).volume===.35")
         page.get_by_role("button",name="Volver",exact=True).click()
         mark("operational atlas target, six inventory categories and actual persistent service settings")
+        # Remaining creature record paths, actual actions from accessible position fixtures.
+        # Find a clear sightline, do not bypass the record action or prefill the record.
+        page.evaluate("()=>{state.other=null;state.driving=false;state.beastLog=state.beastLog.filter(i=>![2,3,4,7].includes(i));state.flashlight=false;state.binocular=false}")
+        for i in [2,3,4,7]:
+            page.evaluate("""i=>{let a=creatureAnchor(BESTIARY[i]);state.beastMotion[i]=0;state.gear=i===2?'recorder':i===7?'camera':'flashlight';for(let j=0;j<16;j++){let ang=j*Math.PI/8,x=a.x+Math.sin(ang)*14,z=a.z+Math.cos(ang)*14,s={...state,x,z,yaw:ang+Math.PI},o=creaturePose(s,i);if(!blocked(x,z,.32)&&roomAt(x,z)<0&&countyRoomAt(x,z)<0&&o.visible&&creatureFacing(s,o)&&creatureClear(s,o)){state.x=x;state.z=z;state.yaw=s.yaw;creatureFocus=null;return}}throw Error('No accessible observation fixture '+i)}""",i)
+            if i in [2,7]:
+                page.keyboard.press("u")
+            if i==7:
+                page.get_by_role("button",name="Descargar fotografía").wait_for()
+                assert page.locator(".fieldPhoto").is_visible()
+                assert page.evaluate("state.beastLog.includes(7)")
+                page.get_by_role("button",name="Volver a la patrulla").click()
+            else:
+                page.wait_for_function("i=>state.beastLog.includes(i)",arg=i,timeout=20000)
+        assert page.evaluate("[2,3,4,7].every(i=>state.beastLog.includes(i))")
+        mark("remaining four creature documentation paths and current photo preview (position fixtures)")
+        # All three artifacts, entering through a real gateway and transitioning by UI.
+        page.evaluate("()=>{let g=OTHER_GATES[0];state.other=null;state.otherLog=[];state.x=g.x;state.z=g.z;state.driving=false}")
+        page.keyboard.press("h")
+        page.get_by_role("button",name="Cruzar el umbral").click()
+        for i in range(3):
+            assert page.evaluate("state.other.room")==i
+            page.evaluate("state.x=0;state.z=8")
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Archivar evidencia del Otro Lado").click()
+            assert page.evaluate("i=>state.otherLog.includes(i)",i)
+            page.evaluate("state.x=0;state.z=30")
+            page.keyboard.press("h")
+            if i<2:
+                page.get_by_role("button",name="Atravesar la puerta").click()
+            else:
+                page.get_by_role("button",name="Regresar a Blackwood").click()
+        assert page.evaluate("state.otherLog.length===3&&!otherActive(state)")
+        mark("all three alternate-space artifact and portal UI paths (position fixtures)")
+        # Ending branches, including insufficient archive despite high report count.
+        assert page.evaluate("""()=>{let names=[];for(let [n,reports,beasts] of [[15,[0,1,2,3],[0,1,2]],[15,[],[]],[9,[],[]],[8,[],[]]]){let s={story:{log:Array.from({length:16},(_,i)=>({i,verified:i<n}))},countyReports:reports,beastLog:beasts};names.push(storyEnding(s)[0])}return JSON.stringify(names)===JSON.stringify(['El archivo del horizonte','La conspiración bajo reserva','La conspiración bajo reserva','El condado que se borró'])}""")
+        mark("all three sequel ending rules and archive requirement")
+        # Full shuffled deck: actual generation and both UI paths at prepared positions.
+        page.evaluate("()=>{sessionKind='endless';start(Object.assign(fresh(),{endless:endlessState(404)}))}")
+        for i in range(18):
+            page.keyboard.press("k")
+            page.evaluate("()=>{let p=endlessTarget(state);state.x=p.x;state.z=p.z;state.driving=false}")
+            page.keyboard.press("k")
+            page.get_by_role("button",name="Registrar primera observación").click()
+            page.evaluate("()=>{let p=endlessTarget(state);state.x=p.x;state.z=p.z;state.driving=false}")
+            page.keyboard.press("k")
+            page.get_by_role("button",name="Contrastar ambas observaciones").click()
+        assert page.evaluate("state.endless.total===18&&state.endless.verified===18&&new Set(state.endless.history.map(r=>r.event)).size===18&&endlessValid(state.endless)")
+        page.screenshot(path="visual-v40-full-deck.png")
+        mark("all eighteen Endless Night templates through both report UI stages (position fixtures)")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
