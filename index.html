@@ -281,7 +281,7 @@ function dialog(title,body,buttons,kind='dossier'){document.body.dataset.screen=
 function beginCampaign(s){sessionKind='campaign';if(s.story&&storyValid(s.story)&&s.n===TOTAL_NIGHTS-1){state=normalizeCampaign(s);if(state.story.index===CONSPIRACY.length){save();storyFinish(state);return}if(state.story.index===0&&state.story.transitionPending===true){classicConclusion(state);return}}start(s)}
 function beginFree(){sessionKind='free';start(fresh());radio='Central: patrulla libre. Explora sin límite de turnos.';ui()}
 function beginTutorial(){sessionKind='tutorial';tutorialStep=0;start(fresh());ui()}
-function menu(){sessionKind='campaign';let s=load();dialog('NIGHT\nPATROL — 404','BLACKWOOD COUNTY / 1987\nLa última unidad no regresó. Esta noche te toca a ti.\n\n30 noches · The Blackwood Files 5.0 DEV7 · Performance & QA.',[...(s?[['Continuar patrulla',()=>beginCampaign(s)]]:[]),['Nueva campaña',requestNewCampaign],['Patrulla libre',beginFree],['Endless Night',endlessMenu],['Entrenamiento interactivo',beginTutorial],['Opciones gráficas',()=>graphicsMenu(menu)],['Configuración de servicio',()=>serviceSettings(menu)],['Manual de servicio',manual],['Copias de seguridad',backupMenu]],'title')}
+function menu(){sessionKind='campaign';let s=load();dialog('NIGHT\nPATROL — 404','BLACKWOOD COUNTY / 1987\nLa última unidad no regresó. Esta noche te toca a ti.\n\n30 noches · The Blackwood Files 5.0 DEV8 · Premium Art.',[...(s?[['Continuar patrulla',()=>beginCampaign(s)]]:[]),['Nueva campaña',requestNewCampaign],['Patrulla libre',beginFree],['Endless Night',endlessMenu],['Entrenamiento interactivo',beginTutorial],['Opciones gráficas',()=>graphicsMenu(menu)],['Configuración de servicio',()=>serviceSettings(menu)],['Manual de servicio',manual],['Copias de seguridad',backupMenu]],'title')}
 function manual(){dialog('Manual de servicio','WASD / flechas: conducir y caminar · E: vehículo · F: examinar · Espacio: freno · Ratón o flechas: girar · Esc: pausa · L: luces · G: testigo · J: libreta · H: interior · R: señal · K: aviso opcional · I: equipamiento · U: usar herramienta. Pulsa Detalles para ampliar el HUD y el mapa para alternar su escala. La patrulla libre y el entrenamiento no modifican tu campaña.',[['Volver al menú',menu]])}
 /* Expanded operational atlas, not a second map simulation. */
 function insertPanel(node){let card=$('card');card.insertBefore(node,card.querySelector('button'))}
@@ -922,6 +922,15 @@ const SKYLINE=[
 ];
 function skylineSprites(s){if(otherActive(s)||roomAt(s.x,s.z)>=0||countyRoomAt(s.x,s.z)>=0)return [];let si=Math.sin(s.yaw),co=Math.cos(s.yaw);return SKYLINE.filter(o=>{let dx=o.x-s.x,dz=o.z-s.z,d=Math.hypot(dx,dz),dep=dx*si+dz*co,side=dx*co-dz*si;return d>=95&&d<430&&dep>60&&Math.abs(side)<dep*1.65+o.w/2}).map(o=>({...o,y:-1,skyline:true}))}
 function roadsideSprites(s){if(otherActive(s)||roomAt(s.x,s.z)>=0||countyRoomAt(s.x,s.z)>=0)return [];let si=Math.sin(s.yaw),co=Math.cos(s.yaw),limit=quality==='low'?20:quality==='balanced'?32:44;let candidates=[];for(const o of activeCountyData(s).decor){let dx=o.x-s.x,dz=o.z-s.z,d=dx*dx+dz*dz,dep=dx*si+dz*co;if(d<55*55&&dep>2&&Math.abs(dx*co-dz*si)<dep*1.6+3)candidates.push({o,d})}return candidates.sort((a,b)=>a.d-b.d).slice(0,limit).map(v=>v.o)}
+/* Deterministic regional roadside vignettes; bounded by existing sprite draw list. */
+const PREMIUM_SCENERY=[
+ ['rustFence','utilityPole','abandonedBarrel','warningSign'],['pineThicket','pineThicket','deadBrush','rustFence'],['marshReedbed','marshReedbed','deadBrush','stoneCairn'],['warningSign','rustFence','utilityPole','abandonedBarrel'],['stoneCairn','deadBrush','rustFence','warningSign'],['deadBrush','abandonedBarrel','rustFence','utilityPole'],['utilityPole','warningSign','abandonedBarrel','rustFence'],['stoneCairn','pineThicket','deadBrush','warningSign'],['warningSign','deadBrush','utilityPole','stoneCairn']
+];
+const PREMIUM_SIZE={pineThicket:[4.8,3.8],deadBrush:[1.5,2.1],marshReedbed:[1.9,3],stoneCairn:[1.2,1.3],rustFence:[1.55,3.9],utilityPole:[6,1.65],warningSign:[2.05,1.05],abandonedBarrel:[1.15,.85]};
+function premiumScenery(ix,iz){const {x,z}=sectorBounds(ix,iz),S=SECTOR_SIZE,r=seeded(88573+ix*1907+iz*107),profile=DISTRICTS.indexOf(countyDistrict(x+S/2,z+S/2)),names=PREMIUM_SCENERY[profile]||PREMIUM_SCENERY[0],out=[];
+ for(let j=0;j<28;j++){const axis=j%2,lanes=COUNTY_ROADS.filter(l=>axis?l>=z-19&&l<z+S+19:l>=x-19&&l<x+S+19);if(!lanes.length)continue;let lane=lanes[Math.floor(r()*lanes.length)],offset=(r()<.5?-1:1)*(9+r()*10),px=axis?x+r()*S:lane+offset,pz=axis?lane+offset:z+r()*S;if(px<x||px>=x+S||pz<z||pz>=z+S||!sceneryClear(px,pz)||wetRoadAt(px,pz)||COUNTY_ROADS.some(l=>Math.abs(px-l)<8||Math.abs(pz-l)<8)||OPERATIONS.some(p=>dist(px,pz,p.start.x,p.start.z)<12)||COSMIC_CASES.some(p=>dist(px,pz,p.x,p.z)<12)||SEARCH_CLUES.some(p=>dist(px,pz,p.x,p.z)<9))continue;let name=names[j%names.length],[h,w]=PREMIUM_SIZE[name];out.push({x:px,z:pz,h:h*(.90+r()*.20),w,name,premium:true})}
+ return out.slice(0,18)
+}
 function sectorData(ix,iz){
  const key=ix+':'+iz;
  if(sectorCache.has(key)){let value=sectorCache.get(key);sectorCache.delete(key);sectorCache.set(key,value);return value}
@@ -944,6 +953,7 @@ function sectorData(ix,iz){
  for(const q of BYWAY_SAMPLES)if(q.x>=x&&q.x<x+S&&q.z>=z&&q.z<z+S){const route=COUNTY_BYWAYS[q.id];add(q.x,.021,q.z,11.4,.02,11.4,route.color,route.material)}
  for(const o of COUNTY_SITE_GEOMETRY){const a=o.a;if(a[0]>=x&&a[0]<x+S&&a[2]>=z&&a[2]<z+S)boxes.push(a)}
  for(const p of COUNTY_SITES){let px=p.x+7,pz=p.z+9;if(px>=x&&px<x+S&&pz>=z&&pz<z+S){add(px,1.8,pz,.16,3.6,.16,[.32,.37,.35]);add(px,3.6,pz,.55,.18,.38,[.78,.65,.38])}}
+ decor.push(...premiumScenery(ix,iz));
  const result={key,ix,iz,boxes,trees,decor};
  sectorCache.set(key,result);while(sectorCache.size>36)sectorCache.delete(sectorCache.keys().next().value);
  return result;
@@ -1082,7 +1092,7 @@ function cosmicUI(){let el=$('cosmicHint');el.hidden=!cosmicAllowed(state)||!sta
    Main witnesses and campaign scoring are unchanged. Decisions are discrete, validated,
    and carried across both acts; a later visit is required to resolve each story. */
 const RESIDENT_STORIES=[
- {title:'Las tazas de los ausentes',unlock:1,people:[{name:'Lillian Cross',role:'Camarera del turno de madrugada',x:5,z:-26,sprite:'person0'},{name:'Owen Pike',role:'Mecánico del motel',x:-6,z:27,sprite:'person1'}],
+ {title:'Las tazas de los ausentes',unlock:1,people:[{name:'Lillian Cross',role:'Camarera del turno de madrugada',x:5,z:-26,sprite:'resident0'},{name:'Owen Pike',role:'Mecánico del motel',x:-6,z:27,sprite:'resident1'}],
  first:'Mi hermano dejó una taza aquí. Desde que desapareció, cada madrugada alguien vuelve a llenarla. Owen tiene la llave de su coche. No diga mi nombre por radio.',
  secondSafe:'Lillian me avisó de que podía confiar en usted. La llave abre un coche que lleva veinte años en el desguace. Tengo una copia del parte.',
  secondRisk:'Central repitió el nombre de Lillian. Dos hombres preguntaron por ella. Le daré la copia, pero no me vuelva a llamar por radio.',
@@ -1090,7 +1100,7 @@ const RESIDENT_STORIES=[
  mixed:'Lillian ha cambiado de turno y Owen guarda una copia del parte. Ninguno quiere declarar en abierto.',
  bad:'La silla de Lillian está vacía. Owen solo ha encontrado la taza rota y una nota: «No volvieron por el coche».',
  epilogues:['Las tazas de los ausentes: una copia llegó a la familia.','Las tazas de los ausentes: los testigos se refugiaron en el silencio.','Las tazas de los ausentes: queda una silla vacía y un parte sin respaldo.']},
- {title:'El paciente de la fotografía',unlock:3,people:[{name:'Ada Finch',role:'Auxiliar de St. Mercy',x:37,z:4,sprite:'person2'},{name:'Samuel Ward',role:'Archivero municipal',x:-39,z:-3,sprite:'person3'}],
+ {title:'El paciente de la fotografía',unlock:3,people:[{name:'Ada Finch',role:'Auxiliar de St. Mercy',x:37,z:4,sprite:'resident2'},{name:'Samuel Ward',role:'Archivero municipal',x:-39,z:-3,sprite:'resident3'}],
  first:'Cada noche ingreso al mismo paciente. En la fotografía de 1927 lleva mi uniforme. Samuel conserva el negativo. Si se sabe que lo tengo, perderé el acceso al archivo.',
  secondSafe:'Ada ha reservado su identidad. El negativo no coincide con la copia que recibió el hospital. Mantener ambas versiones puede protegerla.',
  secondRisk:'El director conoce el nombre de Ada. El archivo ha sido clausurado. Guardé una copia antes de que retiraran los negativos.',
@@ -1098,7 +1108,7 @@ const RESIDENT_STORIES=[
  mixed:'Ada sigue trabajando. Samuel ha trasladado la copia, pero las hojas de ingreso ya no llevan firma.',
  bad:'La tarjeta de Ada ha desaparecido del tablón. Samuel no encuentra el negativo; solo una fotografía del pasillo vacío.',
  epilogues:['El paciente de la fotografía: el negativo sigue disponible para contraste.','El paciente de la fotografía: el testimonio se conserva de forma incompleta.','El paciente de la fotografía: los registros desaparecieron del hospital.']},
- {title:'El coro de la última frecuencia',unlock:5,people:[{name:'Mara Bell',role:'Cuidadora del coro',x:6,z:58,sprite:'person4'},{name:'Victor Shaw',role:'Operador de radio',x:-6,z:-77,sprite:'person5'}],
+ {title:'El coro de la última frecuencia',unlock:5,people:[{name:'Mara Bell',role:'Cuidadora del coro',x:6,z:58,sprite:'resident4'},{name:'Victor Shaw',role:'Operador de radio',x:-6,z:-77,sprite:'resident5'}],
  first:'El coro canta nombres que todavía no han nacido. Victor tiene una cinta. Los hombres de UMBRAL han pedido la lista de quienes la escucharon. No les entregue mi nombre.',
  secondSafe:'Mara me dio permiso para contrastar la cinta sin identificarla. La frecuencia coincide con un transmisor que no existe en el plano.',
  secondRisk:'Alguien ha retirado el libro de firmas. Mara no vuelve a la iglesia. Esta es la última copia de la cinta.',
@@ -1264,6 +1274,7 @@ function pixelArt(){
  for(let y=0;y<32;y++)for(let x=0;x<8;x++)if(!used.has(x+','+y))free.push([x,y]);
  for(const k of ['figure','door','orbit','mirror','bell','signal'])for(let f=0;f<3;f++)cells[k+'Motion'+f]=free.shift();
  cells.contactShadow=free.shift();cells.dispatchBeacon=free.shift();cells.ghostCar=free.shift();for(let i=0;i<6;i++)cells['person'+i]=free.shift();for(let i=0;i<8;i++)cells['outpost'+i]=free.shift();cells.fieldBeacon=free.shift();cells.wetGlint=free.shift();cells.lampHalo=free.shift();cells.moth=free.shift();for(let i=0;i<COUNTY_SITES.length;i++)cells['countySign'+i]=free.shift();for(let i=0;i<COUNTY_INTERIORS.length;i++)cells['interiorSign'+i]=free.shift();cells.mindShadow=free.shift();cells.mindStars=free.shift();for(let i=0;i<BESTIARY.length;i++)for(let f=0;f<2;f++)cells['beast'+i+'Frame'+f]=free.shift();for(let k of ['otherPortal','otherMonolith','otherCrown','otherEye'])cells[k]=free.shift();for(let k of ['treeBare','treeFir','countyWindowCool','countyWindowWarm'])cells[k]=free.shift();for(let k of ['siding','institution','runeStone','waterDark','stationPanel','cabinPanel','chapelPanel','wardPanel','housePanel','labPanel','observatoryPanel','ruinGlyph','ruinArch','ruinRelief'])cells[k]=free.shift();for(let i=0;i<BESTIARY.length;i++)for(let f=2;f<8;f++)cells['beast'+i+'Frame'+f]=free.shift();for(let k of ['forestFloor','marshFloor','dryGround','stoneGround','roadGrass','roadFern','roadReeds','roadStone','roadMarker','roadCrack','mountainRidge','mountainPeak','forestRidge'])cells[k]=free.shift();
+ for(const k of ['pineThicket','deadBrush','marshReedbed','stoneCairn','rustFence','utilityPole','warningSign','abandonedBarrel'])cells[k]=free.shift();for(let i=0;i<6;i++)cells['resident'+i]=free.shift();
  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
  const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()};
  function tile(name,fn){let [x,y]=cells[name];ctx.save();ctx.translate(x*64,y*64);ctx.beginPath();ctx.rect(0,0,64,64);ctx.clip();fn(seeded(404+x+17*y));ctx.restore()}
@@ -1476,6 +1487,16 @@ for(let i=0;i<BESTIARY.length;i++)for(let f=0;f<8;f++)tile('beast'+i+'Frame'+f,(
  tile('roadReeds',r=>{for(let j=0;j<12;j++){let x=6+r()*52,y=4+r()*30;poly([[x,64],[x-1,y],[x+2,64]],'#65735b');rect(x-2,y,4,10,'#8e8063');rect(x-1,y,1,8,'#a69a77')}});
  tile('roadStone',r=>{poly([[4,60],[10,36],[23,28],[39,31],[56,47],[61,60]],'#444f53');poly([[10,36],[23,28],[39,31],[45,44],[22,49]],'#6e7472');poly([[22,49],[45,44],[56,47],[61,60],[34,63]],'#29383e');grain(r,['#62696a','#505958'],28)});
  tile('roadMarker',()=>{rect(27,8,10,56,'#424d4e');rect(29,9,6,47,'#b3b0a0');rect(29,13,6,9,'#a38c5c');rect(29,21,6,2,'#504b39')});
+ tile('pineThicket',r=>{for(let i=0;i<5;i++){let x=6+i*13,h=25+Math.floor(r()*23);rect(x-1,64-h,3,h,'#4e473a');for(let j=0;j<4;j++){let y=64-h+j*h*.19,w=3+j*2;poly([[x,y-7],[x-w,y+10],[x+w,y+10]],j%2?'#294339':'#1c322d');rect(x-w*.4,y+2,3,2,'#496454')}}});
+ tile('deadBrush',r=>{for(let i=0;i<12;i++){let x=5+r()*54,y=33+r()*18;poly([[x,64],[x-2,y],[x+2,y-9],[x+2,64]],'#4b4c42');for(let j=0;j<3;j++){let side=j%2?1:-1;poly([[x,y+j*8],[x+side*(5+r()*7),y+j*8-9],[x+side*2,y+j*8+3]],'#70665a')}}});
+ tile('marshReedbed',r=>{for(let i=0;i<25;i++){let x=r()*64,h=12+r()*32;rect(x,64-h,2,h,i%3?'#596b52':'#34493d');rect(x-1,61-h,4,8,'#867456');if(i%3===0)poly([[x,54],[x+9,43],[x+2,56]],'#75816a')}});
+ tile('stoneCairn',()=>{for(let i=0;i<5;i++){let w=38-i*6,x=32-w/2,y=57-i*8;poly([[x,y],[x+5,y-7],[x+w-6,y-8],[x+w,y],[x+w-3,y+6],[x+2,y+5]],'#414b4d');rect(x+5,y-5,w-12,2,'#818982');rect(x+4,y+3,w-7,2,'#252e32')}});
+ tile('rustFence',()=>{for(let x of [3,30,57]){rect(x,18,4,46,'#555b51');rect(x+1,19,1,40,'#8e7960')}for(let y of [26,39,51]){rect(3,y,58,2,'#746657');rect(3,y+2,58,1,'#343c39')}for(let x=6;x<58;x+=8)rect(x,32,1,18,'#615c4c')});
+ tile('utilityPole',()=>{rect(29,3,6,61,'#4e4032');rect(30,5,2,59,'#8a7256');rect(8,9,47,5,'#625849');for(let x of [11,23,41,52]){rect(x,6,3,7,'#a4aaa0');rect(x-1,9,5,2,'#3e4e50')}rect(35,17,8,13,'#65706b');rect(36,18,6,2,'#94958a')});
+ tile('warningSign',()=>{rect(30,28,4,36,'#6d756e');poly([[32,4],[56,25],[32,46],[8,25]],'#a88b4a');poly([[32,9],[50,25],[32,40],[14,25]],'#c5aa61');rect(30,15,4,13,'#302f2a');rect(30,31,4,4,'#302f2a')});
+ tile('abandonedBarrel',r=>{poly([[17,15],[24,11],[43,11],[49,16],[47,59],[18,59]],'#53493c');rect(19,18,27,3,'#9b7956');rect(19,37,27,3,'#343e3b');rect(19,54,27,3,'#82725a');for(let i=0;i<28;i++)rect(20+r()*24,19+r()*33,2,1,'#a06c4e')});
+ const residentPalettes=[['#86684f','#3b302b','#c4a084'],['#4a6264','#594633','#b18d73'],['#849990','#765142','#bc9a86'],['#6d5f55','#a3a099','#c0a08a'],['#64556e','#3a2e36','#9f796b'],['#394c59','#564b41','#b58f72']];
+ for(let i=0;i<6;i++)tile('resident'+i,()=>{const [coat,hair,skin]=residentPalettes[i];let broad=i%2?3:0;poly([[19-broad,63],[22,40],[42,40],[45+broad,63],[34,63],[32,47],[29,63]],'#202931');rect(17-broad,59,14+broad,5,'#121b21');rect(34,59,13+broad,5,'#121b21');poly([[23,22],[40,22],[47+broad,31],[48+broad,44],[41,44],[40,34],[42,48],[22,48],[24,34],[18,44],[13-broad,43],[17-broad,28]],coat);rect(26,25,3,19,'#9b9b8270');rect(32,23,2,24,'#303c40');poly([[25,7],[37,6],[42,12],[40,19],[36,23],[27,22],[23,16]],skin);poly([[23,10],[25,5],[38,5],[42,10],[39,13],[25,11]],hair);rect(26,14,3,1,'#243038');rect(35,14,3,1,'#243038');rect(30,19,5,1,'#76564b');rect(15-broad,42,5,4,skin);rect(42+broad,42,5,4,skin);if(i===0){rect(22,34,20,14,'#b7a08a');rect(26,38,12,2,'#6f594a')}if(i===1){rect(21,27,5,16,'#b3a17b');rect(37,34,6,3,'#63777d')}if(i===2){rect(34,25,8,7,'#e1ddd1');rect(37,27,2,4,'#99605b')}if(i===3){rect(25,13,6,3,'#3b4342');rect(34,13,6,3,'#3b4342');rect(31,14,3,1,'#3b4342');rect(36,36,9,11,'#aa9477')}if(i===4){rect(24,22,17,4,'#ad9e88');rect(26,28,13,3,'#8e8177')}if(i===5){rect(23,7,18,4,'#26343f');rect(39,12,5,8,'#889294');rect(35,26,8,6,'#a4b1a6')}});
  tile('roadCrack',()=>{for(let j=0;j<5;j++){let y=j*12,x=18+(j%2)*8;rect(x,y,2,13,'#17292e');rect(x+2,y+5,9,2,'#17292e');rect(x+11,y+3,1,10,'#26363a')}});
  for(let [name,peaks,col] of [
  ['mountainRidge',[[0,62],[0,38],[8,27],[17,33],[25,15],[33,22],[41,7],[49,22],[57,17],[64,34],[64,64]],[ '#303e4d','#46515f','#606977']],
