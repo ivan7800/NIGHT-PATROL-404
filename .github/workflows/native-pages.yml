@@ -11,6 +11,7 @@ on:
       - tests/visual_compare.py
       - tests/device_qa.py
       - tests/final_qa.py
+      - tests/extended_qa.py
       - .github/workflows/native-pages.yml
   pull_request:
     branches: [main]
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +46,8 @@ jobs:
       - run: python tests/device_qa.py
       - run: python tests/final_qa.py
       - run: python tests/visual_compare.py
+      - name: Extended 120-second stability benchmark
+        run: python tests/extended_qa.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -54,6 +57,7 @@ jobs:
             visual-*.png
             qa-device-report.json
             qa-final-report.json
+            qa-extended-report.json
           if-no-files-found: ignore
       - name: Prepare static site
         run: |
@@ -68,7 +72,7 @@ jobs:
           printf 'Commit: %s\nRun: %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > preview/BUILD.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: blackwood-definitive-dev6-preview
+          name: blackwood-definitive-dev7-preview
           path: preview/
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
