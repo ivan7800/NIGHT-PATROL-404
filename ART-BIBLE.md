@@ -30,3 +30,6 @@ Eight original sign tiles plus field beacon; geometry shared between WebGL and C
 
 ## RC7 night atmosphere
 Bounded four-light approximation shared across renderers, soft warm/cool pools, rain-only dithered ground glints and small lamp halos, restrained motion. Original synthesized ambient soundscape uses seven location-specific pitch/filter palettes and bounded audio graph; no third-party recordings.
+
+## Cinematic Nightmare
+Warm doorway and street lighting anchored to fixtures; cool windows for institutional buildings. Fog and sky violet in the Other Side, with distinct synthetic sound beds. Two tree variants and four added atlas cells. Maintain readable clues and no flashing. Canvas lighting is approximate; inspect actual screenshots and physical devices before release.

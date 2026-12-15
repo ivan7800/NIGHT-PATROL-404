@@ -134,3 +134,6 @@
 
 ## 2.8 Endless Night
 - Separate persistent patrol mode; 18 incident stories, 70 candidate roadside positions, shuffle, two-stage investigation, decisions, independent journal and guidance. Regression pending.
+
+## 2.9 Cinematic Nightmare
+- Per-fragment local lighting, corrected reflection/halo placement, district window art, tree variants, other-realm palette and audio, foliage culling, low weather budget and title polish. CI 2.8 successful; 2.9 pending.

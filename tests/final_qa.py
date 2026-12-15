@@ -349,6 +349,17 @@ try:
         assert page.evaluate("localStorage.getItem(SAVE)")==classic
         page.screenshot(path="visual-v28-endless.png")
         mark("endless deck, independent save, two-stage report, reload, discard and classic isolation")
+        # Rendering fixtures: checks refer to actual data used by both renderers.
+        assert page.evaluate("['treeBare','treeFir','countyWindowCool','countyWindowWarm'].every(k=>ART.cells[k])")
+        assert page.evaluate("NIGHT_LAMPS.every(p=>Number.isFinite(p.y)&&p.y>2)&&NIGHT_LAMPS.every(p=>{let r=roadReflection(p);return !r||wetRoadAt(r.x,r.z)})")
+        assert page.evaluate("visibleForest({x:0,z:0,yaw:0},[{x:0,z:30,w:4},{x:0,z:-30,w:4}]).length===1")
+        assert page.evaluate("!surfaceSceneVisible({x:768,z:384})&&surfaceSceneVisible({x:0,z:0})")
+        assert page.evaluate("skyBands(240,{other:{room:0}})[0][2][2]>skyBands(240,{})[0][2][2]&&ambientZone({other:{room:2}})===9")
+        page.evaluate("()=>{let p=COUNTY_INTERIORS[5];state.x=p.x;state.z=p.z+p.d/2+14;state.yaw=Math.PI;state.driving=false}")
+        page.screenshot(path="visual-v29-umbral-facade.png")
+        page.evaluate("()=>{state.x=0;state.z=-45;state.yaw=0;state.driving=true;state.cx=0;state.cz=-45}")
+        page.screenshot(path="visual-v29-wet-road.png")
+        mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
