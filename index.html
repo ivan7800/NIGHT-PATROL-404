@@ -522,6 +522,26 @@ const COUNTY_INTERIORS=[
 function interiorDoor(p){return {x:p.x,z:p.z+p.d/2}}
 function interiorEvidence(p){return {x:p.x,z:p.z-p.d*.23}}
 function countyRoomAt(x,z){return COUNTY_INTERIORS.findIndex(p=>Math.abs(x-p.x)<p.w/2-.14&&Math.abs(z-p.z)<p.d/2-.14)}
+const WING_PLANS=[
+ {building:0,rooms:['Archivo de expedientes','Sala de comunicaciones'],notes:['Un cajón contiene partes firmados por una unidad que aún no existía.','El magnetófono reproduce la respuesta de Central antes de que el agente pulse el transmisor.']},
+ {building:3,rooms:['Sala de observación','Sala de aislamiento'],notes:['La gráfica de constantes vitales repite el mismo minuto durante treinta años.','Tras el cristal, la ficha del paciente lleva fecha de ingreso de mañana.']},
+ {building:5,rooms:['Laboratorio de señales','Archivo de acceso restringido'],notes:['Dos osciloscopios sincronizados muestran señales opuestas con un retraso negativo.','La autorización de acceso está firmada con la huella de alguien que nunca existió.']}
+];
+const WING_ROOMS=WING_PLANS.flatMap((v,i)=>[-1,1].map((side,j)=>{const p=COUNTY_INTERIORS[v.building];return {id:i*2+j,building:v.building,side,name:v.rooms[j],note:v.notes[j],x:p.x+side*p.w*.30,z:p.z-p.d*.24,doorX:p.x+side*2.7,doorZ:p.z+p.d*.12}}));
+function wingPartitions(p,put){
+ const i=COUNTY_INTERIORS.indexOf(p);if(!WING_PLANS.some(v=>v.building===i))return;
+ const wall=.22,h=Math.min(3.1,p.h-.25),door=p.d*.12,halfGap=1.3,lo=-p.d/2+.13,hi=p.d/2-.13,paint=[.38,.43,.42],trim=[.31,.45,.43],warm=[.75,.65,.39];
+ for(let side of [-1,1]){
+  const x=side*2.7,a=door-halfGap,b=door+halfGap;
+  put(x,h/2,(lo+a)/2,wall,h,a-lo,paint,true,'institution');
+  put(x,h/2,(b+hi)/2,wall,h,hi-b,paint,true,'institution');
+  put(x,2.77,door,.30,.23,halfGap*2,trim,false);
+  for(let z of [a,b])put(x,1.30,z,.32,2.6,.15,trim,false);
+  const r=WING_ROOMS.find(v=>v.building===i&&v.side===side);
+  put(r.x-p.x,.105,r.z-p.z,.55,.21,.55,warm,false);
+  put(side*p.w*.30,Math.min(p.h-.4,2.9),-p.d*.24,1.5,.12,.32,warm,false);
+ }
+}
 function countyRoomGeometry(p){
  const out=[],wall=.26,gap=3.0,rock=[.30,.33,.32],wood=[.32,.23,.17],metal=[.32,.43,.43],pale=[.63,.66,.58],dark=[.13,.19,.23],amber=[.76,.61,.32];
  const put=(dx,y,dz,w,h,d,c,solid=false,mat=null)=>out.push({a:[p.x+dx,y,p.z+dz,w,h,d,c,mat],solid});
@@ -557,7 +577,7 @@ function countyRoomGeometry(p){
  if(p.kind==='ward')for(let side of [-1,1])for(let z=-d/2+2;z<d/2-2;z+=3.4)put(side*(w/2-1.05),1.15,z-1.02,1.26,.48,.10,metal);
  if(p.kind==='chapel')put(0,2.9,-d/2+.18,1.65,.17,.12,amber);
 
- definitiveSetDressing(p,put);
+ definitiveSetDressing(p,put);wingPartitions(p,put);
  const ep=interiorEvidence(p);put(ep.x-p.x,.1,ep.z-p.z,.55,.2,.55,amber);
  return out;
 }
