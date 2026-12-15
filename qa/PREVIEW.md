@@ -1,4 +1,4 @@
-# NIGHT PATROL — 404 / 4.0 RC1 local preview
+# NIGHT PATROL — 404 / 4.0 RC2 local preview
 This is a candidate, not GOLD or a public release. Extract the entire archive into a new directory.
 - Windows: `py -3 serve-preview.py` (Python 3.9+).
 - Linux / Steam Deck desktop: `python3 serve-preview.py`.
@@ -7,3 +7,5 @@ This is a candidate, not GOLD or a public release. Extract the entire archive in
 - Use Chromium first, then Firefox and the physical device/browser of choice. `?renderer=canvas` forces the fallback. No install or external audio assets required.
 - Record findings in the checklist. For performance open DevTools and collect a representative 10-minute frame pacing sample; do not treat the CI fixture soak as physical certification.
 - This package is produced only after the automated workflow succeeds. Its BUILD.txt records the exact tested commit and run. It is not a published release and does not change GitHub Pages.
+
+RC2 migrates the original RC8 storage key on the same origin when no newer campaign exists. The original remains intact. Cross-origin transfer still requires JSON export/import.
