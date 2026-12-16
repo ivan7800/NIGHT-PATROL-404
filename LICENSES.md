@@ -16,3 +16,5 @@ Este registro identifica los materiales empleados. No concede una licencia nueva
 La silueta del observador, el casete, la geometría de dos puestos y las nuevas historias se generan mediante código propio de esta ampliación, sin descargar recursos de otras obras. Se mantienen pendientes los permisos de distribución del contenido heredado.
 
 Los dos enclaves de realidad añaden geometría, textos y rutinas originales escritas en el motor existente; reutilizan celdas del atlas y audio sintetizado anterior, sin incorporar archivos externos.
+
+Los estudios del Otro Lado incorporan geometría procedimental escrita para este proyecto, textos originales y modulación de los osciladores existentes. Utilizan el atlas anterior; no añaden recursos de terceros.

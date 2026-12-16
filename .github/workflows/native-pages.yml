@@ -44,6 +44,7 @@ jobs:
           node --check sw.js
           node tests/beyond_logic.cjs
           node tests/living_county_logic.cjs
+          node tests/other_study_logic.cjs
       - run: python -m pip install playwright==1.51.0
       - name: Install test browsers and Linux dependencies
         run: |
@@ -67,7 +68,7 @@ jobs:
             acceptance) python tests/acceptance_qa.py && python tests/device_qa.py ;;
             systems)
               failed=0
-              for test in interiors horror narrative patrol display beyond living_county; do
+              for test in interiors horror narrative patrol display beyond living_county other_study; do
                 python "tests/${test}_qa.py" || failed=1
               done
               NP404_ISOLATED_XVFB=1 xvfb-run -a python tests/update_qa.py || failed=1

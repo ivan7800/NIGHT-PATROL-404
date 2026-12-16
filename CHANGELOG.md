@@ -1,5 +1,12 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Beyond the Blackwood 6.0 — El Otro Lado (rama de desarrollo)
+- Tres cámaras laterales diferenciadas, contrastes instrumentales opcionales, archivo y epílogo.
+- Recuperación de partidas antiguas dentro de nuevas paredes, conservación entre turnos, modulación acústica y subtítulos.
+- Ampliación de la regresión de campaña de nueve a once interiores; nuevas pruebas de estudios y rutas de colisión.
+- Publicación en main no autorizada para esta candidata; aceptación PENDIENTE.
+
+
 ## Beyond the Blackwood 6.0 — enclaves y habitantes (rama de desarrollo)
 - Dos edificios transitables con habitaciones conectadas y dos investigaciones de realidad opcionales.
 - Seis habitantes con desplazamientos acotados, consecuencias visitables en otra noche y archivo persistente.

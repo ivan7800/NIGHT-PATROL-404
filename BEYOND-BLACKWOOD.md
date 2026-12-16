@@ -51,3 +51,13 @@ La posición antigua dentro de una estructura nueva se desplaza únicamente si c
 - PENDIENTE: `tests/living_county_qa.py` en CI real, interacción con teclado a partir de posiciones de prueba exteriores, orientación y equipo mediante fixture, temporizador real, recarga y capturas del motor. No es una campaña humana.
 - PENDIENTE: ampliación sustancial de espacios extradimensionales, dirección artística y revisión humana de atmósfera, sonido, duración y ritmo; no se declara GOLD.
 - BLOQUEADO: validación física, aceptación independiente humana y derechos heredados. La rama de publicación no se modifica.
+
+## Resultado de la ampliación anterior y estudios del Otro Lado
+
+- VERIFICADO en CI del commit d7a4d6e: seis suites de siete (native, acceptance, engines, systems, stability y endurance); el informe de sistemas registra ambos casos nuevos, recorrido de teclado, recarga y cero errores de ejecución. Capturas `visual-living-3.png` y `visual-living-4.png`, artefacto 17051981538, run 49911611071.
+- FALLIDO en ese mismo commit: campaign, línea 153 de final_qa.py; esperaba 9/9 interiores cuando el inventario contiene 11. No se generó paquete. El ensayo se amplía a los once interiores, no se elimina la comprobación. PENDIENTE de verificar en el nuevo commit.
+- IMPLEMENTADO: tres cámaras laterales, una por cada dimensión original, con geometría sólida, acceso abierto y paletas propias. La cartografía imposible, las voces futuras y la mirada ajena conservan dos observaciones independientes. Se exige el instrumento correspondiente, mirada hacia el pedestal y quietud durante tres segundos. Los tres contrastes se añaden al expediente y al epílogo, sin modificar la puntuación primaria. La cámara documenta un encuadre ficticio; no se guarda un archivo PNG en este estudio.
+- IMPLEMENTADO: modulación acústica sintetizada y subtítulos de contraste; sin voces interpretadas. Diferenciación de materiales entre los dos edificios previos.
+- VERIFICADO (Node con DOM simulado): `other_study_logic.cjs` ejercita 1033 muestras de recorrido, tres estudios, tres recuperaciones idempotentes, rechazo por instrumento, orientación y movimiento, persistencia al pasar de turno. La búsqueda de colisión devuelve 72 rutas en total.
+- PENDIENTE de navegador: `tests/other_study_qa.py` entra mediante la puerta original, recorre la avenida y la cámara mediante teclado, selecciona equipo en el menú, espera el temporizador real, sale mediante Pausa, recarga y comprueba el archivo. Capturas del nuevo motor pendientes de CI.
+- PENDIENTE: revisión humana de horror, composición, mezcla acústica, campaña completa y pruebas sobre equipo físico. No GOLD; main no se modifica.

@@ -49,7 +49,7 @@ paths = """() => {
   if(room){const d=interiorDoor(room);targets.push(['acceso',d.x,d.z+1,.25])}
   bfs(p.name,p.x,p.z+16,27,targets);
  });
- OTHER_ROOMS.forEach((p,i)=>bfs(p.name,0,-30,65,[['estela',0,10,.5],['salida',0,32,.5]],(x,z,r)=>otherBlocked(i,x,z,r),.50));
+ OTHER_ROOMS.forEach((p,i)=>bfs(p.name,0,-30,65,[['estela',0,10,.5],['salida',0,32,.5],...([0,1].map(k=>{let q=otherStudyPoint(i,k);return ['estudio '+k,q.x,q.z,.20]}))],(x,z,r)=>otherBlocked(i,x,z,r),.50));
  return results;
 }"""
 
@@ -65,7 +65,7 @@ with ThreadingHTTPServer(("127.0.0.1",8792),partial(SimpleHTTPRequestHandler,dir
         p.get_by_role("button",name="Nueva campaña").click()
         p.wait_for_function("mode==='play'")
         routes=p.evaluate(paths)
-        assert len(routes)==66, len(routes)
+        assert len(routes)==72, len(routes)
         print("Collision routes",len(routes),flush=True)
         assert p.evaluate("""()=>{let s={x:-10,z:19.5,driving:false,wingLog:[0,0,-1,42]};if(!blocked(s.x,s.z,.32))return false;restoreWings(s);return !blocked(s.x,s.z,.32)&&roomAt(s.x,s.z)===1&&s.wingLog.join()==='0'}""")
         assert p.evaluate("""()=>WING_ROOMS.every(r=>{let p=COUNTY_INTERIORS[r.building],a=[[p.x,p.z+p.d/2+1],[p.x,r.doorZ],[r.x,r.doorZ],[r.x,r.z]];return blocked(r.doorX,p.z-p.d*.3,.32)&&a.slice(1).every(([u,v],i)=>{let [x,z]=a[i],n=Math.ceil(Math.hypot(u-x,v-z)/.1);return Array.from({length:n+1},(_,j)=>!blocked(x+(u-x)*j/n,z+(v-z)*j/n,.32)).every(Boolean)})})""")
