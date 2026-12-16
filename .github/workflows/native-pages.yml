@@ -7,15 +7,17 @@ on:
       - icon.svg
       - manifest.webmanifest
       - sw.js
-      - tests/native_web.py
-      - tests/visual_compare.py
-      - tests/device_qa.py
-      - tests/final_qa.py
-      - tests/extended_qa.py
+      - 'tests/**'
+      - 'icon-*.png'
       - .github/workflows/native-pages.yml
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      long_soak:
+        description: 'Ensayo de dos horas en Chromium'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -24,7 +26,11 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [native, campaign, acceptance, systems, stability, endurance, engines]
+    timeout-minutes: ${{ matrix.suite == 'endurance' && inputs.long_soak && 145 || 25 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,51 +43,73 @@ jobs:
           node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');const scripts=[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];if(!scripts.length)throw Error('Missing game script');for(const m of scripts)new Function(m[1]);console.log('PASS: embedded JavaScript syntax')"
           node --check sw.js
       - run: python -m pip install playwright==1.51.0
-      - name: Install Chromium and Linux dependencies
+      - name: Install test browsers and Linux dependencies
         run: |
           # This game does not require the unrelated Microsoft package feed.
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
-          python -m playwright install --with-deps chromium
-      - run: python tests/native_web.py
-      - run: python tests/device_qa.py
-      - run: python tests/final_qa.py
-      - run: python tests/visual_compare.py
-      - name: Extended 120-second stability benchmark
-        run: python tests/extended_qa.py
+          if [ "${{ matrix.suite }}" = engines ]; then
+            python -m playwright install --with-deps firefox webkit
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Run isolated regression suites
+        env:
+          SUITE: ${{ matrix.suite }}
+          SOAK: ${{ inputs.long_soak && '7200' || '600' }}
+        run: |
+          set -eu
+          case "$SUITE" in
+            engines) python tests/engines_qa.py ;;
+            native) python tests/native_web.py && python tests/visual_compare.py ;;
+            campaign) python tests/final_qa.py ;;
+            acceptance) python tests/acceptance_qa.py && python tests/device_qa.py ;;
+            systems)
+              failed=0
+              for test in interiors horror narrative patrol display; do
+                python "tests/${test}_qa.py" || failed=1
+              done
+              NP404_ISOLATED_XVFB=1 xvfb-run -a python tests/update_qa.py || failed=1
+              exit "$failed" ;;
+            stability) python tests/extended_qa.py ;;
+            endurance) NP404_SOAK_SECONDS="$SOAK" python tests/extended_qa.py ;;
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-web-qa
+          name: native-web-qa-${{ matrix.suite }}
           path: |
             native-web-qa.png
             visual-*.png
-            qa-device-report.json
-            qa-final-report.json
-            qa-extended-report.json
-          if-no-files-found: ignore
+            qa-*-report.json
+          if-no-files-found: warn
+  package:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
       - name: Prepare static site
         run: |
           mkdir -p dist
-          cp index.html icon.svg manifest.webmanifest sw.js dist/
+          cp index.html icon.svg icon-*.png manifest.webmanifest sw.js dist/
           touch dist/.nojekyll
       - name: Prepare local acceptance preview
         run: |
           mkdir -p preview
-          cp index.html icon.svg manifest.webmanifest sw.js preview/
+          cp index.html icon.svg icon-*.png manifest.webmanifest sw.js preview/
           cp qa/serve-preview.py qa/PREVIEW.md qa/acceptance-checklist.csv preview/
           printf 'Commit: %s\nRun: %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > preview/BUILD.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: blackwood-definitive-dev7-preview
+          name: blackwood-definitive-rc
           path: preview/
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push'
         with:
           path: dist
   deploy:
-    needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: package
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       pages: write

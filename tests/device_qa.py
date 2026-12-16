@@ -82,10 +82,35 @@ try:
         # 30-second active soak across representative sector and realm fixtures.
         # This is not a continuous human drive or ten-minute physical-device benchmark.
         p.evaluate("setQuality('low')")
-        soak=p.evaluate("""()=>new Promise(resolve=>{let start=performance.now(),prev=start,values=[],base={...PERF},phases=0;function f(t){values.push(t-prev);prev=t;let phase=Math.min(5,Math.floor((t-start)/5000));if(phase!==phases){phases=phase;let d=DISTRICTS[[0,1,2,7,8,0][phase]];state.other=null;state.x=d.x+7;state.z=d.z+35;state.driving=false;state.yaw=phase*Math.PI/3;if(phase===5){state.other={room:1,returnAt:{x:0,z:-45,yaw:0}};state.x=0;state.z=-22}}if(t-start>=30000){let v=values.slice(1).sort((a,b)=>a-b);resolve({duration_ms:Math.round(t-start),samples:v.length,median_ms:v[Math.floor(v.length/2)],p95_ms:v[Math.min(v.length-1,Math.floor(v.length*.95))],counters:Object.fromEntries(Object.keys(PERF).map(k=>[k,PERF[k]-base[k]])),cache:sectorCache.size,active:activeSectors.length,atlasCells:Object.keys(ART.cells).length,finite:Number.isFinite(state.x)&&Number.isFinite(state.z)})}else requestAnimationFrame(f)}requestAnimationFrame(f)})""")
+        # The first rAF timestamp can precede performance.now() at registration.
+        # Start on that first frame so the sampled phase can never be negative.
+        soak=p.evaluate("""()=>new Promise((resolve,reject)=>{
+          let start,prev,values=[],base={...PERF},phases=0;
+          function f(t){
+            try{
+              if(start===undefined){start=prev=t;requestAnimationFrame(f);return}
+              values.push(t-prev);prev=t;
+              const phase=Math.min(5,Math.floor((t-start)/5000));
+              if(phase!==phases){
+                phases=phase;
+                const d=DISTRICTS[[0,1,2,7,8,0][phase]];
+                state.other=null;state.x=d.x+7;state.z=d.z+35;state.driving=false;state.yaw=phase*Math.PI/3;
+                if(phase===5){state.other={room:1,returnAt:{x:0,z:-45,yaw:0}};state.x=0;state.z=-22}
+              }
+              if(t-start<30000){requestAnimationFrame(f);return}
+              const v=values.sort((a,b)=>a-b);
+              resolve({duration_ms:Math.round(t-start),samples:v.length,median_ms:v[Math.floor(v.length/2)],
+                p95_ms:v[Math.min(v.length-1,Math.floor(v.length*.95))],
+                counters:Object.fromEntries(Object.keys(PERF).map(k=>[k,PERF[k]-base[k]])),
+                cache:sectorCache.size,active:activeSectors.length,atlasCells:Object.keys(ART.cells).length,
+                finite:Number.isFinite(state.x)&&Number.isFinite(state.z)});
+            }catch(err){reject(err)}
+          }
+          requestAnimationFrame(f)
+        })""")
         report["soak"]=soak
         print("SOAK TIMING",soak)
-        assert soak["duration_ms"]>=30000 and soak["samples"]>=100 and soak["cache"]<=36 and soak["active"]<=9 and soak["atlasCells"]==202 and soak["finite"]
+        assert soak["duration_ms"]>=30000 and soak["samples"]>=100 and soak["cache"]<=36 and soak["active"]<=9 and soak["atlasCells"]==254 and soak["finite"]
         assert soak["counters"]["hudUpdates"]<=soak["counters"]["frames"] and soak["counters"]["worldRenders"]<=soak["counters"]["frames"]
         p.evaluate("()=>{state.other=null;state.x=0;state.z=-45;state.driving=true;state.cx=0;state.cz=-45}")
         mark("30-second multi-region render soak and bounded cache")

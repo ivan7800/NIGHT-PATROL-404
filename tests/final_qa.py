@@ -144,19 +144,19 @@ try:
         page.get_by_role("button",name="Volver a la patrulla").click()
         page.screenshot(path="visual-v22-station-interior.png")
         # Remaining rooms: controlled evidence-position fixtures, not full traversal.
-        for i in range(1,7):
+        for i in range(1,9):
             page.evaluate("i=>{let e=interiorEvidence(COUNTY_INTERIORS[i]);state.x=e.x;state.z=e.z;state.driving=false}",i)
             page.keyboard.press("h")
             page.get_by_role("button",name="Archivar nota interior").click()
-        assert page.evaluate("state.interiorLog.length===7")
+        assert page.evaluate("state.interiorLog.length===9")
         page.keyboard.press("j")
-        assert "INTERIORES DE DISTRITO (7/7)" in page.locator("#card p").inner_text()
+        assert "INTERIORES DE DISTRITO (9/9)" in page.locator("#card p").inner_text()
         page.get_by_role("button",name="Volver a la patrulla").click()
         page.locator("#pause").click()
         page.reload()
         page.get_by_role("button",name="Continuar patrulla").click()
-        assert page.evaluate("state.interiorLog.length===7 && countyRoomAt(state.x,state.z)===6")
-        mark("seven room collision/evidence checks, actual station entrance, station atlas and reload")
+        assert page.evaluate("state.interiorLog.length===9 && countyRoomAt(state.x,state.z)===8")
+        mark("nine room collision/evidence checks, actual station entrance, station atlas and reload")
         # Equipment: independent evidence records, real framing and recording clock.
         page.evaluate("()=>{let p=gearTarget(COUNTY_SITES[0]);state.x=p.x;state.z=p.z+12;state.yaw=Math.PI;state.driving=false}")
         page.keyboard.press("i")
@@ -362,11 +362,11 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===202&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===202")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===254&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===254")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
-        for i in [0,2,3,5,6]:
+        for i in range(9):
             page.evaluate("i=>{let p=COUNTY_INTERIORS[i];state.x=p.x;state.z=p.z+p.d/2+12;state.yaw=Math.PI;state.driving=false}",i)
             page.wait_for_timeout(120)
             page.screenshot(path=f"visual-v31-facade-{i}.png")
@@ -393,7 +393,7 @@ try:
         # Regional artwork: deterministic sectors, bounded scenery, accessible clues.
         assert page.evaluate("BIOMES.length===9&&new Set(BIOMES.map(p=>p.ground)).size>=5&&BIOMES.every(p=>ART.cells[p.ground]&&ART.cells[p.tree]&&ART.cells[p.accent])")
         assert page.evaluate("fogDensity({x:768,z:384})>fogDensity({x:384,z:-768})")
-        assert page.evaluate("""()=>{let sectors=[];for(let x=0;x<16;x++)for(let z=0;z<16;z++)sectors.push(sectorData(x,z));return sectors.every(v=>v.decor.length<=48&&v.decor.every(o=>ART.cells[o.name]&&(!o.ground?(!wetRoadAt(o.x,o.z)&&sceneryClear(o.x,o.z)):wetRoadAt(o.x,o.z))))}""")
+        assert page.evaluate("""()=>{let sectors=[];for(let x=0;x<16;x++)for(let z=0;z<16;z++)sectors.push(sectorData(x,z));return sectors.every(v=>v.decor.length<=66&&v.decor.every(o=>ART.cells[o.name]&&(!o.ground?(!wetRoadAt(o.x,o.z)&&sceneryClear(o.x,o.z)):wetRoadAt(o.x,o.z))))}""")
         assert page.evaluate("COUNTY_SITES.every(p=>[0,1].every(k=>{let a=countyClue(p,k);return !blocked(a.x,a.z,.32)}))")
         assert page.evaluate("skylineSprites({x:400,z:-760,yaw:Math.PI}).some(o=>o.name==='mountainPeak')")
         assert page.evaluate("COUNTY_SITE_GEOMETRY.some(o=>o.solid&&o.a[7]==='waterDark')")
@@ -635,6 +635,87 @@ try:
             page.get_by_role("button",name="Continuar patrulla").click()
             assert page.evaluate("i=>state.residents.arcs[i].step===3&&residentEpilogue(state).includes(RESIDENT_STORIES[i].epilogues[i])",i)
         mark("three resident outcomes using real dialogue controls, night transitions, absence sprite and reload")
+        # Premium art: new atlas cells are distinct, nonempty and assigned to actual residents.
+        assert page.evaluate("""()=>{let names=[...Object.keys(PREMIUM_SIZE),...RESIDENT_STORIES.flatMap(p=>p.people.map(q=>q.sprite))];let ctx=ART.atlas.getContext('2d');let keys=names.map(n=>{let [x,y]=ART.cells[n],a=ctx.getImageData(x*64,y*64,64,64).data;return a.some((v,i)=>i%4===3&&v>0)?Array.from(a).join(','):''});return names.length===14&&keys.every(Boolean)&&new Set(keys).size===14}""")
+        assert page.evaluate("""()=>{let count=0;for(let x=0;x<16;x++)for(let z=0;z<16;z++){let d=premiumScenery(x,z);if(d.length>18||JSON.stringify(d)!==JSON.stringify(premiumScenery(x,z))||d.some(o=>wetRoadAt(o.x,o.z)||!sceneryClear(o.x,o.z)||!ART.cells[o.name]))return false;count+=d.length}return count===1934}""")
+        for i in [1,2,6,7]:
+            page.evaluate("i=>{let d=DISTRICTS[i];state.x=state.cx=d.x;state.z=state.cz=d.z+35;state.yaw=state.cyaw=0;state.driving=true;speed=0}",i)
+            page.wait_for_timeout(250)
+            page.screenshot(path=f"visual-dev8-region-{i}.png")
+        mark("fourteen distinct pixel atlas assets, deterministic bounded regional scenery, four region screenshots")
+        # Cinematic polish: distinct, nonempty art, safe placements and actual dialogue portrait.
+        assert page.evaluate("""()=>{let names=[...Object.keys(SCENIC_SIZE),...Array.from({length:6},(_,i)=>'portrait'+i)],ctx=ART.atlas.getContext('2d');let keys=names.map(n=>{let [x,y]=ART.cells[n],a=ctx.getImageData(x*64,y*64,64,64).data;return a.some((v,i)=>i%4===3&&v>0)?Array.from(a).join(','):''});return keys.every(Boolean)&&new Set(keys).size===10}""")
+        assert page.evaluate("""()=>{let a=scenicPlacements();return a.length===48&&DISTRICTS.slice(1).every((d,i)=>a.filter(o=>o.district===i+1).length===6)&&a.every(o=>!blocked(o.x,o.z,.32)&&!wetRoadAt(o.x,o.z)&&ART.cells[o.name])}""")
+        for i in range(1,9):
+            page.evaluate("i=>{let d=DISTRICTS[i];state.x=state.cx=d.x;state.z=state.cz=d.z+35;state.yaw=state.cyaw=0;state.driving=true;speed=0}",i)
+            assert page.evaluate("scenicSprites(state).length>=3&&scenicSprites(state).length<=12")
+            page.wait_for_timeout(250)
+            page.screenshot(path=f"visual-dev9-approach-{i}.png")
+        page.evaluate("()=>{sessionKind='campaign';beginCampaign(fresh());let p=RESIDENT_STORIES[0].people[0];state.x=p.x;state.z=p.z;state.driving=false}")
+        page.keyboard.press("h")
+        assert page.get_by_role("img",name="Retrato de Lillian Cross").is_visible()
+        page.screenshot(path="visual-dev9-resident-portrait.png")
+        page.get_by_role("button",name="Volver sin decidir",exact=True).click()
+        assert page.evaluate("state.residents.arcs[0].step===0")
+        mark("ten new atlas assets, eight authored approaches and actual optional resident portrait dialogue")
+        # Interior overhaul: verify original entrances and all eight new passage routes.
+        assert page.evaluate("""()=>WING_ROOMS.every(r=>{let p=COUNTY_INTERIORS[r.building],a=[[p.x,p.z+p.d/2+1],[p.x,r.doorZ],[r.x,r.doorZ],[r.x,r.z]];return blocked(r.doorX,p.z-p.d*.3,.32)&&a.slice(1).every(([u,v],i)=>{let [x,z]=a[i],n=Math.ceil(Math.hypot(u-x,v-z)/.1);return Array.from({length:n+1},(_,j)=>!blocked(x+(u-x)*j/n,z+(v-z)*j/n,.32)).every(Boolean)})})""")
+        page.evaluate("()=>{sessionKind='campaign';beginCampaign(fresh())}")
+        for i in range(8):
+            # Position fixture at building entrance, then actual movement down corridor.
+            page.evaluate("i=>{let r=WING_ROOMS[i],p=COUNTY_INTERIORS[r.building];state.x=p.x;state.z=p.z+p.d/2+1;state.yaw=Math.PI;state.driving=false;speed=0}",i)
+            page.keyboard.down("w")
+            try:
+                page.wait_for_function("i=>state.z<=WING_ROOMS[i].doorZ+.20",arg=i,timeout=20000)
+            finally:
+                page.keyboard.up("w")
+            # Change facing only, never relocate the pedestrian along the route.
+            page.evaluate("i=>{state.yaw=WING_ROOMS[i].side*Math.PI/2}",i)
+            page.keyboard.down("w")
+            try:
+                page.wait_for_function("i=>WING_ROOMS[i].side*(state.x-WING_ROOMS[i].x)>=-.20",arg=i,timeout=20000)
+            finally:
+                page.keyboard.up("w")
+            page.evaluate("state.yaw=Math.PI")
+            page.keyboard.down("w")
+            try:
+                page.wait_for_function("i=>wingRoomNear(state)===i",arg=i,timeout=20000)
+            finally:
+                page.keyboard.up("w")
+            page.screenshot(path=f"visual-dev10-wing-{i}.png")
+            page.keyboard.press("h")
+            page.get_by_role("button",name="Archivar hallazgo de sala",exact=True).click()
+            assert page.evaluate("i=>load().wingLog.includes(i)",i)
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.wingLog.length===8")
+        assert page.evaluate("""()=>WING_ROOMS.every(r=>{let p=COUNTY_INTERIORS[r.building],s={x:r.doorX,z:p.z-p.d*.3,driving:false,wingLog:[r.id,r.id,99,-1]};restoreWings(s);return !blocked(s.x,s.z,.32)&&s.wingLog.length===1&&s.wingLog[0]===r.id})""")
+        page.evaluate("resolve(mission()[7])")
+        page.get_by_role("button",name=re.compile("^Iniciar turno ")).click()
+        assert page.evaluate("state.wingLog.length===8")
+        mark("eight traversable interior rooms via real keyboard travel, evidence, old save recovery and night transition")
+        # Nightmare variants: four actual timed encounters at controlled observation fixtures.
+        assert page.evaluate("""()=>{let ctx=ART.atlas.getContext('2d');let keys=NIGHTMARE_FORMS.map(f=>{let [x,y]=ART.cells['nightmare'+f.i],a=ctx.getImageData(x*64,y*64,64,64).data;return a.some((v,i)=>i%4===3&&v>0)?Array.from(a).join(','):''});return keys.every(Boolean)&&new Set(keys).size===4}""")
+        page.evaluate("()=>{sessionKind='campaign';beginCampaign(fresh());state.beastLog=[0,3,4,6];state.beastSeen=[0,3,4,6]}")
+        for i in [0,3,4,6]:
+            page.evaluate("""i=>{let a=creatureAnchor(BESTIARY[i]),d=i===6?55:18;state.driving=false;state.other=null;state.loopActive=false;state.operations.active=null;state.cosmic.active=null;state.director.active=null;state.nightmare.active=null;state.nightmare.cooldown=0;for(let j=0;j<16;j++){let ang=j*Math.PI/8,x=a.x+Math.sin(ang)*d,z=a.z+Math.cos(ang)*d,s={...state,x,z};if(!blocked(x,z,.32)&&nightmareAllowed(s)&&creatureClear(s,a)){state.x=x;state.z=z;state.yaw=ang;return}}throw Error('No safe nightmare fixture')}""",i)
+            page.wait_for_function("i=>state.nightmare.active?.i===i",arg=i)
+            page.wait_for_timeout(1200)
+            assert page.evaluate("state.nightmare.active.seen===0")
+            assert page.evaluate("!blocked(state.nightmare.active.x,state.nightmare.active.z,.32)")
+            page.evaluate("()=>{let a=state.nightmare.active;state.yaw=Math.atan2(a.x-state.x,a.z-state.z)}")
+            page.wait_for_timeout(200)
+            page.screenshot(path=f"visual-dev11-nightmare-{i}.png")
+            page.wait_for_function("i=>state.nightmare.log.includes(i)",arg=i,timeout=20000)
+            assert page.evaluate("i=>load().nightmare.log.includes(i)&&!state.nightmare.active",i)
+        page.reload()
+        page.get_by_role("button",name="Continuar patrulla").click()
+        assert page.evaluate("state.nightmare.log.length===4")
+        page.locator("#pause").click()
+        page.get_by_role("button",name="Ecos del bestiario",exact=True).click()
+        assert page.locator("#card").inner_text().count("[ARCHIVADO]")==4
+        page.screenshot(path="visual-dev11-nightmare-archive.png")
+        mark("four nightmare forms with actual elapsed observation, separate archive and reload")
         assert not errors,errors
         browser.close()
     report["overall"]="PASS"
