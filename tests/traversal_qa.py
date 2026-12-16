@@ -1,19 +1,31 @@
-"""One continuous route through both acts. Inputs only, no scene setup, clock advance
+"""Continuous campaign routes through one or both acts. Inputs only, no scene setup, clock advance
 or saves injected. Uses read-only knowledge of the map and solutions to navigate.
 Allow at least an hour on a software renderer. Run separately from the smoke tests.
 """
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 from threading import Thread
 import time
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
+# Two short first-act runs and three full runs cover all narrative outcomes.
+# Every run starts with an empty browser profile and a new patrol.
+config = {
+    "archive": (14, True, "Archivo preservado", 15, "El archivo del horizonte"),
+    "witness": (12, False, "Testigo de la noche", 9, "La conspiración bajo reserva"),
+    "silence": (7, False, "El condado guarda silencio", 0, "El condado que se borró"),
+    "nameless": (4, False, "La patrulla sin nombre", None, None),
+    "signal": (0, False, "La señal te ha encontrado", None, None)
+}
+variant=os.environ.get("NP404_ROUTE","archive")
+classic_target,signals,first_expected,second_target,second_expected=config[variant]
 root = Path(__file__).resolve().parents[1]
 planner = (root/'tests/route.js').read_text(encoding="utf-8")
-report = dict(method="Automated keyboard and UI. Read-only map and case knowledge. No teleportation.",
+report = dict(variant=variant,method="Automated keyboard and UI. Read-only map and case knowledge. No teleportation.",
               status="FALLIDO",nights=[],errors=[],segments=0,replans=0)
 
 def click(label):
@@ -99,11 +111,11 @@ def main():
             page.wait_for_function("Math.abs(speed)<.25")
             page.keyboard.up("Space")
         page.keyboard.press("e")
-        if n in [1,2,6,7,8,12,13,14]:
+        if signals and n in [1,2,6,7,8,12,13,14]:
             walk(0,page.evaluate("anomalies[state.n].z"))
             page.keyboard.press("r")
             click("Registrar observación sin atribuir una causa")
-        x,z,solution=page.evaluate("()=>{const m=mission();return [m[2],m[3],m[5+m[7]]]}")
+        x,z,solution=page.evaluate("correct=>{const m=mission();return [m[2],m[3],m[5+(correct?m[7]:1-m[7])]]}",n<=classic_target)
         walk(x,z)
         page.keyboard.press("f")
         snap(n)
@@ -112,9 +124,17 @@ def main():
         if n<14:
             click("Iniciar turno "+str(n+1))
     first=page.locator("#dialogTitle").inner_text()
-    assert first=="Archivo preservado",first
+    assert first==first_expected,first
+    assert page.evaluate("state.story.classicScore")==classic_target
     report["first_ending"]=first
     snap(31)
+    if second_target is None:
+        page.reload()
+        click("Continuar patrulla")
+        assert page.locator("#dialogTitle").inner_text()==first_expected
+        assert len(report["nights"])==14 and not report["errors"]
+        report["status"]="VERIFICADO"
+        return
     click("Continuar: The Blackwood Conspiracy")
     for n in range(15,31):
         click("Iniciar investigación")
@@ -123,39 +143,40 @@ def main():
             page.keyboard.press("e")
         x,z,kind,idx=page.evaluate("""()=>{const c=CONSPIRACY[state.story.index],p=storyPoint(c);
             return [p.x,p.z,c[2],c[3]]}""")
-        if kind=="interior":
+        verify=n!=28 and (n<=14+second_target or second_target==15)
+        if verify and kind=="interior":
             ep=page.evaluate("i=>interiorEvidence(COUNTY_INTERIORS[i])",idx)
             walk(ep["x"],ep["z"])
             page.keyboard.press("h")
             click("Archivar nota interior")
-        if kind=="report":
+        if verify and kind=="report":
             for dx in (6,0):
                 walk(x+dx,z)
                 page.keyboard.press("h")
                 click("Registrar evidencia de distrito")
             click("Cerrar expediente de distrito")
-        if n==17:
+        if verify and n==17:
             walk(-352,440)
             tool("Cámara")
             click("Volver a la patrulla")
-        if n==18:
+        if verify and n==18:
             walk(x,z)
             tool("Grabadora")
             page.wait_for_function("state.audioLog.includes(2)")
-        if n==19:
+        if verify and n==19:
             walk(705,441)
             page.keyboard.press("u")
             page.wait_for_function("state.beastLog.includes(2)")
-        if n==24:
+        if verify and n==24:
             walk(-392,-786)
             tool("Detector EMF")
             page.wait_for_function("state.beastLog.includes(5)")
-        if n==25:
+        if verify and n==25:
             walk(467,-860)
             tool("Prismáticos")
             page.wait_for_function("state.beastLog.includes(6)")
             page.keyboard.press("u")
-        if n==29:
+        if verify and n==29:
             page.keyboard.press("j")
             click("Mesa de conexiones")
             click("Papel carbón")
@@ -168,17 +189,17 @@ def main():
         page.keyboard.press("f")
         snap(n)
         # Reserve the route loop for the dedicated two-pass driving regression.
-        choice="Cerrar sin contrastar" if n==28 else "Remitir informe contrastado"
+        choice="Remitir informe contrastado" if verify else "Cerrar sin contrastar"
         record(n,choice)
         click(choice)
     second=page.locator("#dialogTitle").inner_text()
-    assert second=="El archivo del horizonte",second
+    assert second==second_expected,second
     report["second_ending"]=second
     snap(32)
     page.reload()
     click("Continuar patrulla")
     assert page.locator("#dialogTitle").inner_text()==second
-    assert page.evaluate("state.story.index===16&&storyScore(state)===15&&state.story.classicScore===14")
+    assert page.evaluate("()=>[state.story.index,storyScore(state),state.story.classicScore]")==[16,second_target,classic_target]
     assert len(report["nights"])==30 and not report["errors"],report
     report["status"]="VERIFICADO"
 

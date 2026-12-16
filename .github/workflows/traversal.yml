@@ -7,6 +7,12 @@ permissions:
   contents: read
 jobs:
   traversal:
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [archive, witness, silence, nameless, signal]
+    env:
+      NP404_ROUTE: ${{ matrix.route }}
     runs-on: ubuntu-24.04
     timeout-minutes: 145
     steps:
@@ -22,7 +28,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: blackwood-campaign-route
+          name: blackwood-campaign-route-${{ matrix.route }}
           path: |
             qa-route-report.json
             visual-route-*.png
