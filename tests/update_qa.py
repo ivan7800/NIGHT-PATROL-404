@@ -3,7 +3,7 @@ No synthetic saves or cache edits. The old game creates the saved patrol.
 """
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-import hashlib, json, shutil, subprocess, tempfile
+import hashlib, json, os, shutil, subprocess, tempfile
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
@@ -22,8 +22,13 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         try:
             for ref in origins:
                 r=report[ref]=dict(status="FALLIDO",errors=[])
+                # SimpleHTTPRequestHandler uses second-resolution If-Modified-Since.
+                # Preserve the historical timestamp so a fast copy of the newer
+                # worker cannot be misreported as an unchanged 304 response.
+                historical=int(subprocess.check_output(["git","show","-s","--format=%ct",ref],cwd=root))
                 for name in files:
                     (folder/name).write_bytes(subprocess.check_output(["git","show",ref+":"+name],cwd=root))
+                    os.utime(folder/name,(historical,historical))
                 with browser.new_context(viewport={"width":1100,"height":700}) as ctx:
                     p=ctx.new_page()
                     p.on("pageerror",lambda e:r["errors"].append(str(e)))
