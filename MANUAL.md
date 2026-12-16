@@ -80,3 +80,6 @@ Desde Pausa → Expediente de realidad, selecciona **Localizar** para la estaci�
 
 ### Estudios laterales del Otro Lado
 En las tres dimensiones originales, además de la estela y la puerta, encontrarás una cámara lateral marcada en el mapa. Acércate a la baliza de entrada y pulsa H para archivar la primera observación. Entra por el frente abierto, camina hasta la segunda baliza, equipa Cámara, Grabadora o Detector EMF según la indicación y mira hacia el pedestal. Pulsa H y permanece inmóvil durante tres segundos. Puedes salir en cualquier momento desde Pausa → Regresar a Blackwood. El menú Archivo del Otro Lado conserva los contrastes entre turnos; no cambian la puntuación de campaña.
+
+### Diligencias de custodia y vigilancia
+Desde Pausa → Operaciones especiales, acepta **La unidad que nunca salió** o **La vigilancia del relevo**. La primera requiere entrar en el depósito Route 404, registrar el inventario con H, salir y encuadrar la puerta con la cámara durante cuatro segundos; después contrasta las fuentes en el punto de informe. La segunda comienza estacionando la unidad junto a Ashwood y mirando hacia el relevo seis segundos; baja, sigue las huellas e investiga el registro. Las indicaciones de giro no dependen del sonido. Puedes cancelar sin penalización ni perder un contraste ya archivado.

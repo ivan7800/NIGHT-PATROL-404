@@ -18,3 +18,5 @@ La silueta del observador, el casete, la geometría de dos puestos y las nuevas 
 Los dos enclaves de realidad añaden geometría, textos y rutinas originales escritas en el motor existente; reutilizan celdas del atlas y audio sintetizado anterior, sin incorporar archivos externos.
 
 Los estudios del Otro Lado incorporan geometría procedimental escrita para este proyecto, textos originales y modulación de los osciladores existentes. Utilizan el atlas anterior; no añaden recursos de terceros.
+
+Las diligencias de custodia y vigilancia contienen textos, lógica y efectos acústicos sintetizados originales; utilizan geometría y celdas del atlas existentes. No incluyen imágenes ni audio externos.

@@ -1,5 +1,12 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Beyond the Blackwood 6.0 — diligencias policiales
+- Dos operaciones de reconstrucción y vigilancia, con medición orientada, contraste, resultado y persistencia.
+- Conexiones opcionales a los expedientes de realidad y epílogos; guía en el atlas y audio adaptativo.
+- Diferenciación del motivo de la primera cámara del Otro Lado, orientación lateral y pruebas nuevas.
+- Publicación en main PENDIENTE.
+
+
 ## Beyond the Blackwood 6.0 — El Otro Lado (rama de desarrollo)
 - Tres cámaras laterales diferenciadas, contrastes instrumentales opcionales, archivo y epílogo.
 - Recuperación de partidas antiguas dentro de nuevas paredes, conservación entre turnos, modulación acústica y subtítulos.
