@@ -1,4 +1,27 @@
-# Native Web changelog
+# NIGHT PATROL — 404 · Registro de cambios
+
+## 5.0 Definitive Edition · Release Candidate · 16 de diciembre de 2026
+
+### Mundo, luz y sonido
+
+- Nueva portada procedural y láminas de los ocho cierres. El atlas pasa de 236 a 254 celdas. Las nueve regiones reciben perfiles de horizonte y referencias en los márgenes de las carreteras.
+- Ajustes de brillo y reducción de movimiento y destellos. Tormenta distante, alumbrado local y nueva presentación de la cabina. El perfil de ahorro limita el repintado del mundo sin limitar la entrada al mismo ritmo.
+- Mezcla independiente de música, ambiente, patrulla y señales con control de ganancia. Señal orientable en la búsqueda de Elsie y respuesta sonora de las entidades.
+
+### Investigación
+
+- Acceso a la cripta y al taller. Dos dependencias del observatorio se suman a las seis salas de DEV10. Habitación 12, llave y albarán permiten reconstruir una desaparición.
+- Cintas personales para las treinta noches, recuerdos ligados a decisiones y tres cotejos de Papel carbón. La noche 29 admite pruebas de interiores recuperables si se omitieron sucesos temporales.
+- Director con cuatro escenas, pausas, historial acotado y exclusiones cerca de refugios e investigaciones. Ocho criaturas con reacciones propias y cuatro ecos revisados.
+- Cuarta operación especial con localización por radio, rescate y escolta. Ajustes de giro, frenada y adherencia según el firme y la lluvia.
+
+### Integridad y pruebas
+
+- Migración local de coordenadas afectadas por tabiques y muros ampliados. Ajuste del panel táctil y de la navegación con mando. Iconos de instalación y caché PWA renovados.
+- Validación separada en GitHub Actions, incluidas rutas de colisión, recuperación, pruebas de actualización desde ediciones anteriores, comprobación de desenlaces y recorridos con controles. Los resultados y límites se documentan en DEFINITIVE-EDITION.md.
+
+## Historial anterior
+
 
 ## 0.2 Alpha — Atmosphere (candidate)
 - Procedural road-edge markings and roadside details in WebGL and Canvas.

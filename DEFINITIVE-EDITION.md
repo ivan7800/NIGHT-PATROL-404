@@ -1,4 +1,35 @@
-# NIGHT PATROL — 404 / Definitive Edition
+# NIGHT PATROL — 404 · The Blackwood Files
+
+## Definitive Edition 5.0 · Release Candidate · 16 de diciembre de 2026
+
+**IMPLEMENTADO** en [blackwood-definitive-final](https://github.com/ivan7800/NIGHT-PATROL-404/tree/blackwood-definitive-final). [PR 29](https://github.com/ivan7800/NIGHT-PATROL-404/pull/29) contra main. **BLOQUEADO** para GOLD y para despliegue. Faltan aceptación independiente, recorrido humano, medición en hardware de destino, escucha y derechos documentados. No se atribuye una duración de 10 a 15 horas. La [valoración razonada](qa/AUDIT.md) es de **7,2/10** sobre veinte apartados, provisional.
+
+### Verificación de la candidata
+
+- La [auditoría inicial](qa/REQUIREMENTS.md) identifica la base, los informes descargados de DEV9 a DEV11 y sus hashes. El punto de retorno [backup-main-c71f79f](https://github.com/ivan7800/NIGHT-PATROL-404/tree/backup-main-c71f79f) precede a la integración. 2ac4172 conserva el árbol de DEV11. 11fb8e1 reúne los cambios de juego, 663c3a6 corrige regresiones y a795944 recupera posiciones antiguas.
+- El runtime de [2e8f272](https://github.com/ivan7800/NIGHT-PATROL-404/commit/2e8f27243fcb60c57162ac47b9116be1581d2fca) incluye la revisión de las nueve entradas. El SHA-256 de index.html es `58efdb5d13aad807ce4716a702b483a5ca7842690cacb178e96da6a5e1042a06`. Las revisiones siguientes afectan a validación, capturas y documentación.
+- [Siete baterías y paquete](https://github.com/ivan7800/NIGHT-PATROL-404/actions/runs/49747356011) · VERIFICADO. Se probó la actualización de PWA desde dos instalaciones antiguas, incluida la reanudación sin red. La [repetición sobre fa8d43d](https://github.com/ivan7800/NIGHT-PATROL-404/actions/runs/49750581784) también superó la matriz.
+- [Cinco partidas nuevas](https://github.com/ivan7800/NIGHT-PATROL-404/actions/runs/49750572872) · VERIFICADO. Tres alcanzaron la noche 30 y dos se detuvieron en la 14. Los ocho desenlaces se alcanzaron mediante controles sin inyectar posiciones. El programa conoce las respuestas y el mapa. Las 507.904 evaluaciones adicionales comprueban reglas por separado.
+- [Ensayo de dos horas](https://github.com/ivan7800/NIGHT-PATROL-404/actions/runs/49744677301) · VERIFICADO. El artefacto 16982398954 registra 7.208,26 segundos, 120 fases y 216.071 dibujos en SwiftShader. No hubo errores de página ni fases por debajo de los umbrales de CI. El ensayo físico sigue BLOQUEADO por falta de dispositivos.
+- [Comprobaciones de la cabecera de la PR](https://github.com/ivan7800/NIGHT-PATROL-404/pull/29/checks). Consultar el commit y el resultado del flujo antes de integrar. Los identificadores anteriores son referencias inmutables de pruebas. El último commit documental no puede incluir su propio SHA.
+
+### Documentación de entrega
+
+|Consulta|Documento|
+|---|---|
+|Arranque, herramientas, guía de campo y copias|[README](README.md) · [Manual](MANUAL.md) · [Paquete local](qa/PREVIEW.md)|
+|Novedades e historial|[Notas de edición](RELEASE-NOTES.md) · [Registro de cambios](CHANGELOG.md)|
+|Seguimiento y aceptación|[Matriz](qa/REQUIREMENTS.md) · [Auditoría editorial](qa/AUDIT.md) · [Incidencias](qa/ISSUES.md)|
+|Método y resultados|[Informe QA y OMEGA-404](qa/QA.md) · [Rendimiento](qa/PERFORMANCE.md) · [Compatibilidad](qa/COMPATIBILITY.md)|
+|Revisión visual|[Imágenes reales del motor](qa/evidence/README.md) · [Lista de aceptación física](qa/acceptance-checklist.csv)|
+|Distribución|[Procedencia y licencias](LICENSES.md) · [Publicación y reversión](PUBLICACION.md)|
+
+Los documentos QA de 3.0, 4.0, RC2 y Pixel Luxe, la hoja de ruta antigua y el registro que sigue son antecedentes de desarrollo. Sus descripciones y decisiones de publicación se refieren a sus versiones respectivas.
+
+---
+
+## Registro histórico de desarrollo
+
 ## Release separation
 The public baseline is 4.0 RC2 (fa21e1c). Integrity Update 4.0.1 is PR #17. This development branch includes its changes, but is not a public release. Do not merge this draft until all commercial acceptance gates have evidence.
 ## DEV1 implemented, awaiting exact-head CI
