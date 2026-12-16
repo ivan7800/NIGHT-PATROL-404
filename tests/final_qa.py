@@ -144,19 +144,19 @@ try:
         page.get_by_role("button",name="Volver a la patrulla").click()
         page.screenshot(path="visual-v22-station-interior.png")
         # Remaining rooms: controlled evidence-position fixtures, not full traversal.
-        for i in range(1,7):
+        for i in range(1,9):
             page.evaluate("i=>{let e=interiorEvidence(COUNTY_INTERIORS[i]);state.x=e.x;state.z=e.z;state.driving=false}",i)
             page.keyboard.press("h")
             page.get_by_role("button",name="Archivar nota interior").click()
-        assert page.evaluate("state.interiorLog.length===7")
+        assert page.evaluate("state.interiorLog.length===9")
         page.keyboard.press("j")
-        assert "INTERIORES DE DISTRITO (7/7)" in page.locator("#card p").inner_text()
+        assert "INTERIORES DE DISTRITO (9/9)" in page.locator("#card p").inner_text()
         page.get_by_role("button",name="Volver a la patrulla").click()
         page.locator("#pause").click()
         page.reload()
         page.get_by_role("button",name="Continuar patrulla").click()
-        assert page.evaluate("state.interiorLog.length===7 && countyRoomAt(state.x,state.z)===6")
-        mark("seven room collision/evidence checks, actual station entrance, station atlas and reload")
+        assert page.evaluate("state.interiorLog.length===9 && countyRoomAt(state.x,state.z)===8")
+        mark("nine room collision/evidence checks, actual station entrance, station atlas and reload")
         # Equipment: independent evidence records, real framing and recording clock.
         page.evaluate("()=>{let p=gearTarget(COUNTY_SITES[0]);state.x=p.x;state.z=p.z+12;state.yaw=Math.PI;state.driving=false}")
         page.keyboard.press("i")
@@ -362,11 +362,11 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===236&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===236")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===254&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===254")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")
-        for i in [0,2,3,5,6]:
+        for i in range(9):
             page.evaluate("i=>{let p=COUNTY_INTERIORS[i];state.x=p.x;state.z=p.z+p.d/2+12;state.yaw=Math.PI;state.driving=false}",i)
             page.wait_for_timeout(120)
             page.screenshot(path=f"visual-v31-facade-{i}.png")
@@ -658,10 +658,10 @@ try:
         page.get_by_role("button",name="Volver sin decidir",exact=True).click()
         assert page.evaluate("state.residents.arcs[0].step===0")
         mark("ten new atlas assets, eight authored approaches and actual optional resident portrait dialogue")
-        # Interior overhaul: verify original entrances and all six new passage routes.
+        # Interior overhaul: verify original entrances and all eight new passage routes.
         assert page.evaluate("""()=>WING_ROOMS.every(r=>{let p=COUNTY_INTERIORS[r.building],a=[[p.x,p.z+p.d/2+1],[p.x,r.doorZ],[r.x,r.doorZ],[r.x,r.z]];return blocked(r.doorX,p.z-p.d*.3,.32)&&a.slice(1).every(([u,v],i)=>{let [x,z]=a[i],n=Math.ceil(Math.hypot(u-x,v-z)/.1);return Array.from({length:n+1},(_,j)=>!blocked(x+(u-x)*j/n,z+(v-z)*j/n,.32)).every(Boolean)})})""")
         page.evaluate("()=>{sessionKind='campaign';beginCampaign(fresh())}")
-        for i in range(6):
+        for i in range(8):
             # Position fixture at building entrance, then actual movement down corridor.
             page.evaluate("i=>{let r=WING_ROOMS[i],p=COUNTY_INTERIORS[r.building];state.x=p.x;state.z=p.z+p.d/2+1;state.yaw=Math.PI;state.driving=false;speed=0}",i)
             page.keyboard.down("w")
@@ -688,12 +688,12 @@ try:
             assert page.evaluate("i=>load().wingLog.includes(i)",i)
         page.reload()
         page.get_by_role("button",name="Continuar patrulla").click()
-        assert page.evaluate("state.wingLog.length===6")
+        assert page.evaluate("state.wingLog.length===8")
         assert page.evaluate("""()=>WING_ROOMS.every(r=>{let p=COUNTY_INTERIORS[r.building],s={x:r.doorX,z:p.z-p.d*.3,driving:false,wingLog:[r.id,r.id,99,-1]};restoreWings(s);return !blocked(s.x,s.z,.32)&&s.wingLog.length===1&&s.wingLog[0]===r.id})""")
         page.evaluate("resolve(mission()[7])")
         page.get_by_role("button",name=re.compile("^Iniciar turno ")).click()
-        assert page.evaluate("state.wingLog.length===6")
-        mark("six traversable interior rooms via real keyboard travel, evidence, old save recovery and night transition")
+        assert page.evaluate("state.wingLog.length===8")
+        mark("eight traversable interior rooms via real keyboard travel, evidence, old save recovery and night transition")
         # Nightmare variants: four actual timed encounters at controlled observation fixtures.
         assert page.evaluate("""()=>{let ctx=ART.atlas.getContext('2d');let keys=NIGHTMARE_FORMS.map(f=>{let [x,y]=ART.cells['nightmare'+f.i],a=ctx.getImageData(x*64,y*64,64,64).data;return a.some((v,i)=>i%4===3&&v>0)?Array.from(a).join(','):''});return keys.every(Boolean)&&new Set(keys).size===4}""")
         page.evaluate("()=>{sessionKind='campaign';beginCampaign(fresh());state.beastLog=[0,3,4,6];state.beastSeen=[0,3,4,6]}")
