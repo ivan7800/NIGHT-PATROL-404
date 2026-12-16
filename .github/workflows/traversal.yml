@@ -1,0 +1,29 @@
+name: Blackwood · recorrido continuo de campaña
+on:
+  push:
+    branches: [blackwood-definitive-final]
+    paths: ['tests/traversal_qa.py', 'tests/route.js', 'index.html']
+permissions:
+  contents: read
+jobs:
+  traversal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          python -m playwright install --with-deps chromium
+      - run: python tests/traversal_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blackwood-campaign-route
+          path: |
+            qa-route-report.json
+            visual-route-*.png
+          if-no-files-found: error

@@ -40,8 +40,12 @@ with ThreadingHTTPServer(('127.0.0.1',8797),partial(SimpleHTTPRequestHandler,dir
         assert rules["combinations"]==507904 and rules["recovered"]==18,rules
         props=p.evaluate("DISTRICT_PROPS.filter(o=>/^countySilhouette[0-8]$/.test(o.name)).map(o=>o.district)")
         assert len(set(props))==9,props
+        shoulders=p.evaluate("""()=>DISTRICTS.map((d,i)=>DISTRICT_PROPS.filter(o=>o.district===i
+            &&!/^countySilhouette[0-8]$/.test(o.name)).map(o=>o.name).sort())""")
+        assert len({tuple(row) for row in shoulders})==9
+        assert [i for i,row in enumerate(shoulders) if 'countySilhouette9' in row]==[0,8]
         assert not errors,errors
-        (root/'qa-display-report.json').write_text(json.dumps(dict(rules=rules,districts=props,load_ms=timing['loadEventEnd'],renderer=p.locator('body').get_attribute('data-renderer'),browser=browser.version,errors=errors),indent=2))
+        (root/'qa-display-report.json').write_text(json.dumps(dict(rules=rules,shoulders=shoulders,districts=props,load_ms=timing['loadEventEnd'],renderer=p.locator('body').get_attribute('data-renderer'),browser=browser.version,errors=errors),indent=2))
         browser.close()
     finally:
         http.shutdown()

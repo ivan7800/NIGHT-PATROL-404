@@ -65,7 +65,7 @@ jobs:
             acceptance) python tests/acceptance_qa.py && python tests/device_qa.py ;;
             systems)
               failed=0
-              for test in interiors horror narrative patrol display; do
+              for test in interiors horror narrative patrol display update; do
                 python "tests/${test}_qa.py" || failed=1
               done
               exit "$failed" ;;
