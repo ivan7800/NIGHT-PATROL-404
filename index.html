@@ -364,7 +364,7 @@ function parseBackup(text){if(typeof text!=='string'||new Blob([text]).size>MAX_
 })}catch{throw Error('JSON no válido.')}if(!p||p.format!==BACKUP_FORMAT||p.version!==BACKUP_VERSION||!validCampaign(p.campaign))throw Error('Formato o partida no compatible.');let s=p.campaign;restoreWings(s);if((otherActive(s)?(!otherReturnValid(s.other.returnAt)||s.driving||otherBlocked(s.other.room,s.x,s.z,.32)):blocked(s.x,s.z,s.driving?1:.32))||blocked(s.cx,s.cz,1))throw Error('La posición guardada no es transitable.');normalizeCampaign(s);if(new Blob([backupText(s)]).size>MAX_BACKUP)throw Error('La copia normalizada supera el límite.');return s}
 function exportCampaign(back){try{let s=load(),blob=new Blob([backupText(s)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='NIGHT-PATROL-404-noche-'+String(campaignProgress(s)).padStart(2,'0')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);dialog('Copia preparada','El navegador ha recibido la solicitud de descarga. Conserva el archivo JSON fuera del navegador.',[['Volver',back]],'settings')}catch(err){dialog('No se pudo exportar',String(err.message||err),[['Volver',back]],'settings')}}
 function backupMenu(){const s=load();dialog('Copias de seguridad','Exporta o importa una campaña completa. La importación requiere confirmación y no modifica las preferencias gráficas ni de audio. '+(s?'Partida actual: '+campaignLabel(s)+'.':'No hay campaña válida guardada.'),[...(s?[['Exportar campaña',()=>exportCampaign(backupMenu)]]:[]),['Menú principal',menu]],'settings');const box=$('card'),label=document.createElement('label'),input=document.createElement('input');label.textContent='Seleccionar copia JSON';label.htmlFor='backupInput';input.id='backupInput';input.type='file';input.accept='.json,application/json';input.onchange=async()=>{const f=input.files?.[0];if(!f)return;try{if(f.size>MAX_BACKUP)throw Error('Archivo demasiado grande.');let candidate=parseBackup(await f.text());if(!input.isConnected)return;dialog('Confirmar restauración','La copia contiene '+campaignLabel(candidate)+'. '+(load()?'Se sustituirá la campaña local actual.':'Se creará una campaña local.'),[['Restaurar campaña',()=>{try{if(!writeSave(SAVE,candidate)||!load())throw Error('No se pudo verificar el guardado.');dialog('Campaña restaurada','La copia se ha guardado correctamente.',[['Menú principal',menu]],'settings')}catch(err){dialog('No se pudo restaurar',String(err.message||err),[['Volver',backupMenu]],'settings')}}],['Cancelar',backupMenu]],'settings')}catch(err){if(input.isConnected)dialog('Copia rechazada',String(err.message||err)+' La partida local no se ha modificado.',[['Volver',backupMenu]],'settings')}};box.append(label,input)}
-function normalizeCampaign(s){const state=s;if(!Array.isArray(state.witnessLog))state.witnessLog=[];state.witnessLog=state.witnessLog.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<=state.n&&a.indexOf(v)===i);if(!Array.isArray(state.roomLog))state.roomLog=[];state.roomLog=state.roomLog.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<roomInfo.length&&a.indexOf(v)===i);for(const key of ['anomalySeen','anomalyLog']){if(!Array.isArray(state[key]))state[key]=[];state[key]=state[key].filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<=state.n&&a.indexOf(v)===i)}state.anomalySeen=[...new Set([...state.anomalySeen,...state.anomalyLog])];restoreWorld(state);restoreDispatch(state);restoreEncounter(state);restorePeople(state);restoreOutposts(state);restoreConsequences(state);restoreCounty(state);restoreCountySites(state);restoreInteriors(state);restoreGear(state);restoreMind(state);restoreBestiary(state);restoreStory(state);restoreOther(state);restoreDirector(state);restoreOperations(state);restoreCosmic(state);restoreResidents(state);restoreWings(state);restoreNightmare(state);restoreBeyond(state);return state}
+function normalizeCampaign(s){const state=s;if(!Array.isArray(state.witnessLog))state.witnessLog=[];state.witnessLog=state.witnessLog.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<=state.n&&a.indexOf(v)===i);if(!Array.isArray(state.roomLog))state.roomLog=[];state.roomLog=state.roomLog.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<roomInfo.length&&a.indexOf(v)===i);for(const key of ['anomalySeen','anomalyLog']){if(!Array.isArray(state[key]))state[key]=[];state[key]=state[key].filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<=state.n&&a.indexOf(v)===i)}state.anomalySeen=[...new Set([...state.anomalySeen,...state.anomalyLog])];restoreWorld(state);restoreDispatch(state);restoreEncounter(state);restorePeople(state);restoreOutposts(state);restoreConsequences(state);restoreCounty(state);restoreCountySites(state);restoreInteriors(state);restoreGear(state);restoreMind(state);restoreBestiary(state);restoreStory(state);recoverBeyondPosition(state);restoreOther(state);restoreDirector(state);restoreOperations(state);restoreCosmic(state);restoreResidents(state);restoreWings(state);restoreNightmare(state);restoreBeyond(state);return state}
 function start(s){beyondRecording=null;lastWorld=-Infinity;document.body.dataset.playing='yes';state=normalizeCampaign(s);footDistance=0;if(endlessMode()&&!endlessValid(state.endless))state.endless=endlessState(404);gearRecording=null;creatureFocus=null;speed=0;mode='play';lastHUD=-Infinity;lastWeather=-Infinity;keys.clear();$('modal').hidden=true;$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches;radio=otherActive(state)?'La radio ha perdido la señal. Busca la estela y el arco.':storyActive(state)?'Central: '+CONSPIRACY[state.story.index][4]:'Central: '+mission()[1]+'. '+(state.n>=6?'Revisa el expediente anterior en J. ':'')+'Sigue el indicador dorado y examina la evidencia a pie.';save();ui();enableAudio()}
 function fresh(n=0,score=0,log=[],witnessLog=[],roomLog=[],anomalySeen=[],anomalyLog=[]){return {n,score,log,witnessLog,roomLog,anomalySeen,anomalyLog,worldTime:0,incidents:[],dispatchLog:[],dispatchActive:false,encounterLog:[],encounterIssued:false,encounter:null,interviewLog:[],outpostSeen:[],outpostLog:[],linkLog:[],confidentialLog:[],districtLog:[],countySeen:[],countyEvidence:[],countyReports:[],countyTarget:-1,interiorLog:[],gear:'flashlight',flashlight:false,binocular:false,photoLog:[],audioLog:[],sanity:100,fractureLog:[],loopDone:false,loopActive:false,loopPasses:0,beastSeen:[],beastLog:[],beastMotion:BESTIARY.map(()=>0),other:null,otherLog:[],traffic:trafficDefs.map(d=>({x:d.start,v:d.rate})),x:0,z:-45,yaw:0,cx:0,cz:-45,cyaw:0,driving:true}}
 function dialog(title,body,buttons,kind='dossier'){beyondRecording=null;document.body.dataset.screen=kind;document.body.dataset.playing='no';mode='menu';keys.clear();speed=0;applyMaster();if(document.pointerLockElement)document.exitPointerLock();$('modal').hidden=false;$('cockpit').hidden=true;$('hud').hidden=true;$('touch').hidden=true;const c=$('card');c.replaceChildren();c.scrollTop=0;c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-labelledby','dialogTitle');let tag=document.createElement('div');tag.className='kicker';tag.textContent=kind==='title'?'THE BLACKWOOD FILES   /   1987':'BLACKWOOD COUNTY   /   UNIDAD 404';c.append(tag);let h=document.createElement('h1');h.id='dialogTitle';h.textContent=title;
@@ -934,7 +934,7 @@ function resetNightmareShift(s){
  if(s.director?.dread){s.director.dread.active=null;s.director.dread.wait=Math.max(45,s.director.dread.wait)}
  s.encounter=null;
  let n=s.nightmare||restoreNightmare(s);n.active=null;n.cooldown=40;return n}
-function nightmareAllowed(s){return !s.encounter&&!s.director?.dread?.active&&(sessionKind==='campaign'||sessionKind==='free')&&!s.driving&&!otherActive(s)&&roomAt(s.x,s.z)<0&&countyRoomAt(s.x,s.z)<0&&!s.cosmic?.active&&!s.operations?.active&&!s.director?.active?.accepted&&!s.loopActive}
+function nightmareAllowed(s){return !(s===state&&beyondRecording)&&!s.encounter&&!s.director?.dread?.active&&(sessionKind==='campaign'||sessionKind==='free')&&!s.driving&&!otherActive(s)&&roomAt(s.x,s.z)<0&&countyRoomAt(s.x,s.z)<0&&!s.cosmic?.active&&!s.operations?.active&&!s.director?.active?.accepted&&!s.loopActive}
 function nightmareRange(i,d){return i===6?d>=38&&d<=105:d>=12&&d<=32}
 function advanceNightmare(s,dt){
  if(!Number.isFinite(dt)||dt<=0||dt>1)return '';
@@ -1265,7 +1265,7 @@ function recoverAnnex(s){
   }
  }
 }
-function restoreWings(s){recoverAnnex(s);s.wingLog=Array.isArray(s.wingLog)?[...new Set(s.wingLog.filter(i=>Number.isInteger(i)&&i>=0&&i<=MOTEL_SUITE.id))]:[];
+function restoreWings(s){recoverAnnex(s);recoverBeyondPosition(s);s.wingLog=Array.isArray(s.wingLog)?[...new Set(s.wingLog.filter(i=>Number.isInteger(i)&&i>=0&&i<=MOTEL_SUITE.id))]:[];
  if(!s.driving&&!otherActive(s)){
   if(roomAt(s.x,s.z)===1&&blocked(s.x,s.z,.32)){s.x=buildings[1][0];s.z=buildings[1][1]}
   let i=countyRoomAt(s.x,s.z);if(WING_PLANS.some(v=>v.building===i)&&blocked(s.x,s.z,.32)){const p=COUNTY_INTERIORS[i];if(!blocked(p.x,s.z,.32))s.x=p.x;else if(!blocked(p.x,p.z,.32)){s.x=p.x;s.z=p.z}}}
@@ -1359,7 +1359,8 @@ function beyondStationGeometry(){
   else{put(-1.65,2.30,-1.45,.18,1.2,.18,steel);put(-1.65,2.8,-1.45,1.2,.18,.36,amber)}
  }return out
 }
-const COUNTY_SITE_GEOMETRY=makeCountySites().concat(COUNTY_ROOM_GEOMETRY,makeLandmarkGeometry(),beyondStationGeometry());
+const BEYOND_GEOMETRY=beyondStationGeometry();
+const COUNTY_SITE_GEOMETRY=makeCountySites().concat(COUNTY_ROOM_GEOMETRY,makeLandmarkGeometry(),BEYOND_GEOMETRY);
 function countySiteNear(s,range=32){let i=-1,d=range;COUNTY_SITES.forEach((p,j)=>{let n=dist(s.x,s.z,p.x,p.z);if(n<d){i=j;d=n}});return i}
 function restoreCountySites(s){
  for(let k of ['countySeen','countyReports'])s[k]=Array.isArray(s[k])?[...new Set(s[k].filter(i=>Number.isInteger(i)&&i>=0&&i<COUNTY_SITES.length))]:[];
@@ -1615,7 +1616,7 @@ function advanceDirector(s,dt,moved,velocity){
 }
 function completeDirector(s,verified){const d=s.director;if(!d?.active)return;d.history.push({kind:d.active.kind,verified:!!verified});d.history=d.history.slice(-16);d.active=null;d.cooldown=70}
 function directorSpeedLimit(s){const o=operationsAllowed(s)?s.operations?.active:null;if(o?.kind===0&&o.stage===1)return 7.5;if(o?.kind===2&&o.stage===1)return 5;return s.director?.active?.accepted&&s.director.active.kind===2&&!otherActive(s)&&!endlessMode()?8:17}
-function directorAllowed(s){return !s.nightmare?.active&&!s.director?.dread?.active&&!s.encounter&&!s.loopActive&&sessionKind!=='tutorial'&&!endlessMode()&&!otherActive(s)&&!s.operations?.active&&!s.cosmic?.active}
+function directorAllowed(s){return !(s===state&&beyondRecording)&&!s.nightmare?.active&&!s.director?.dread?.active&&!s.encounter&&!s.loopActive&&sessionKind!=='tutorial'&&!endlessMode()&&!otherActive(s)&&!s.operations?.active&&!s.cosmic?.active}
 function directorUI(){const el=$('directorHint'),a=state.director?.active;el.hidden=!directorAllowed(state)||!a;if(el.hidden)return;let c=DIRECTOR_CASES[a.kind],heading=((Math.round(a.heading*180/Math.PI)%360)+360)%360;$('directorText').textContent=a.accepted?c.title+' · '+Math.floor(a.progress)+'/'+c.seconds+' s'+(a.kind===1?' · rumbo '+heading+'° (actual '+(((Math.round(state.yaw*180/Math.PI)%360)+360)%360)+'°)':''):'AVISO OPCIONAL · '+c.title}
 function directorPanel(){if(!directorAllowed(state)){start(state);return}const d=state.director||restoreDirector(state),a=d.active,summary=d.history.map(e=>(e.verified?'✓ ':'— ')+DIRECTOR_CASES[e.kind].title).join('\n')||'Sin sucesos archivados.';if(!a){dialog('Radio 404','Registro de sucesos opcionales. No alteran la puntuación principal.\n\n'+summary,[['Volver a la patrulla',()=>start(state)]],'journal');return}
  const c=DIRECTOR_CASES[a.kind];dialog(c.title,c.intro+'\n\n'+(a.accepted?'Progreso: '+Math.floor(a.progress)+'/'+c.seconds+' s. ':'Puedes ignorar este aviso sin penalización.')+'\n\n'+summary,[[a.accepted?'Reanudar observación':'Aceptar aviso',()=>{a.accepted=true;save();start(state)}],['Archivar sin contrastar',()=>{completeDirector(state,false);save();start(state)}],['Volver a la patrulla',()=>start(state)]],'journal')}
@@ -1791,6 +1792,18 @@ const BEYOND_CASES=[
   signal:'La silueta permanece inmóvil cuando las estrellas cambian de posición. Siete pulsos emergen de la dirección del horizonte.',answers:['Entregar una identificación definitiva de la entidad','Preservar dirección, patrón y la incertidumbre'],correct:1,
   good:'Voss sella su placa. El expediente vincula las cuatro frecuencias sin dar un nombre al observador.',bad:'La placa queda en poder de UMBRAL. Sobre el registro aparece la firma de un observador desconocido.'}
 ];
+function recoverBeyondPosition(s){
+ function recover(x,z,r){
+  if(!BEYOND_GEOMETRY.some(o=>o.solid&&Math.abs(x-o.a[0])<o.a[3]/2+r&&Math.abs(z-o.a[2])<o.a[5]/2+r))return null;
+  let opts=[];for(let d=.25;d<=4;d+=.25)for(let k=0;k<16;k++){
+   let a=x+Math.sin(k*Math.PI/8)*d,b=z+Math.cos(k*Math.PI/8)*d;
+   if(!blocked(a,b,r))opts.push([a,b])
+  }return opts.sort((a,b)=>dist(...a,x,z)-dist(...b,x,z))[0]||null
+ }
+ const car=recover(s.cx,s.cz,1);if(car)[s.cx,s.cz]=car;
+ if(!otherActive(s)){const pos=recover(s.x,s.z,s.driving?1:.32);if(pos){[s.x,s.z]=pos;if(s.driving)[s.cx,s.cz]=pos}}
+ if(otherActive(s)&&s.other.returnAt){const p=s.other.returnAt,pos=recover(p.x,p.z,.32);if(pos)[p.x,p.z]=pos}
+}
 function restoreBeyond(s){
  const old=s.beyond,arcs=BEYOND_CASES.map((c,i)=>{
   const a=old?.arcs?.[i];return !a||!Number.isInteger(a.step)||a.step<0||a.step>3?{step:0}:a.step===3&&typeof a.verified==='boolean'?{step:3,verified:a.verified}:a.step===3?{step:2}:{step:a.step}
@@ -1835,7 +1848,7 @@ function openBeyondScene(){
  }]),['Volver sin decidir',()=>start(state)]],'journal')
 }
 function tickBeyond(dt,moved){
- if(!beyondRecording)return;const r=beyondRecording,p=beyondGoal(state);
+ if(!beyondRecording||!Number.isFinite(dt)||dt<=0||dt>1)return;const r=beyondRecording,p=beyondGoal(state);
  if(!p||p.i!==r.i||p.step!==1||state.driving||state.gear!=='recorder'||otherActive(state)||moved>.03||dist(state.x,state.z,r.x,r.z)>.4){beyondRecording=null;radio='Beyond: medición cancelada. Repite con H.';return}
  r.elapsed+=dt;if(r.elapsed<3)return;
  state.beyond.arcs[p.i].step=2;beyondRecording=null;save();radio='Beyond: '+BEYOND_CASES[p.i].signal+' Contrasta el informe en el destino de archivo.'

@@ -110,7 +110,7 @@ try:
         })""")
         report["soak"]=soak
         print("SOAK TIMING",soak)
-        assert soak["duration_ms"]>=30000 and soak["samples"]>=100 and soak["cache"]<=36 and soak["active"]<=9 and soak["atlasCells"]==254 and soak["finite"]
+        assert soak["duration_ms"]>=30000 and soak["samples"]>=100 and soak["cache"]<=36 and soak["active"]<=9 and soak["atlasCells"]==256 and soak["finite"]
         assert soak["counters"]["hudUpdates"]<=soak["counters"]["frames"] and soak["counters"]["worldRenders"]<=soak["counters"]["frames"]
         p.evaluate("()=>{state.other=null;state.x=0;state.z=-45;state.driving=true;state.cx=0;state.cz=-45}")
         mark("30-second multi-region render soak and bounded cache")

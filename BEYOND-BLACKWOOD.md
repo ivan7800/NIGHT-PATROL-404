@@ -35,3 +35,9 @@ BAYESIAN, UNCERTAINTY, OPTIMIZATION, ITERATIVE y RESILIENCE: capacidad del atlas
 INDEPENDENT y RELEASE: ejecución CI reproducible separada, aceptación humana independiente pendiente. main permanece en 5.0 y sirve como reversión.
 
 Ninguna duración comercial ni puntuación final se certifica con esta ampliación. Las capturas del motor deben provenir de la ejecución de QA.
+
+### Corrección de migración y prueba de lógica
+
+La posición antigua dentro de una estructura nueva se desplaza únicamente si colisiona con esas piezas. El punto libre más cercano se busca con radio máximo de cuatro metros; se comprueban vehículo, peatón y posición de retorno al condado.
+
+`node tests/beyond_logic.cjs` — VERIFICADO, empleando DOM y Canvas simulados. Resultado real: 8 desenlaces opcionales ejercitados, 24 visitas mediante posiciones de prueba, cuatro migraciones idempotentes, 256 celdas únicas y persistencia al pasar de noche 1 a 2. La lógica se ejecuta en el motor JavaScript original; las composiciones, controles físicos y audio no quedan verificados por esta prueba.

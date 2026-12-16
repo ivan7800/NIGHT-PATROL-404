@@ -22,6 +22,7 @@ with ThreadingHTTPServer(("127.0.0.1",8798),partial(SimpleHTTPRequestHandler,dir
         # All authored points must be walkable; even-night alternate also checked.
         points=p.evaluate("""()=>{let s=normalizeCampaign(fresh());return BEYOND_CASES.flatMap(c=>[0,1,2].map(step=>{let p=beyondPoint(c,step,s);return [p.label,p.x,p.z,blocked(p.x,p.z,.32)]})).concat([(()=>{s.n=1;let p=beyondPoint(BEYOND_CASES[0],0,s);return [p.label,p.x,p.z,blocked(p.x,p.z,.32)]})()])}""")
         assert not any(v[3] for v in points),points
+        assert p.evaluate("()=>{for(const p of BEYOND_STATIONS){for(const driving of [false,true]){const s=fresh();s.driving=driving;s.x=s.cx=p.x;s.z=s.cz=p.z-1.45;if(!blocked(s.x,s.z,driving?1:.32))return false;let t=parseBackup(backupText(s));if(blocked(t.x,t.z,driving?1:.32)||blocked(t.cx,t.cz,1)||dist(s.x,s.z,t.x,t.z)>4)return false;const u=parseBackup(backupText(t));if(u.x!==t.x||u.z!==t.z||u.cx!==t.cx||u.cz!==t.cz)return false}}return true}")
         p.get_by_role("button",name="Pausa").click()
         p.get_by_role("button",name="Beyond · Archivo de frecuencias").click()
         assert p.get_by_role("button",name="Guiar: La cinta que respira").count()==1
