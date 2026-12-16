@@ -61,7 +61,7 @@ try:
             report["phases"].append(entry)
             print("EXTENDED PHASE",json.dumps(entry),flush=True)
             assert stats["finite"] and stats["cache"]<=36 and stats["active"]<=9 and stats["atlas"]==254
-            assert stats["rendered"]>0 and len(values)>=stats["ms"]/1000*10
+            assert min(stats["rendered"],len(values))>=stats["ms"]/1000*10
             assert entry["p95_ms"]<=report["gates"]["p95_ms_max"], entry
             assert not report["errors"],report["errors"]
             if index<10:
