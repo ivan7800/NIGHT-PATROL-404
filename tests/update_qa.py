@@ -45,6 +45,11 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
                         if(!await Promise.race([changed,new Promise(r=>setTimeout(()=>r(false),20000))]))
                           throw Error('New worker did not claim the existing tab')
                     }""")
+                    # controllerchange may precede completion of activate.waitUntil.
+                    # Require the new worker to finish within a bounded interval
+                    # and then assert cleanup; do not delete any cache from the test.
+                    r["at_controllerchange"]=p.evaluate("caches.keys()")
+                    p.wait_for_function("navigator.serviceWorker.controller?.state==='activated'",timeout=10000)
                     r["new"]=p.evaluate("caches.keys()")
                     assert len(r["new"])==1 and not set(r["old"]).intersection(r["new"]),r
                     ctx.set_offline(True)
