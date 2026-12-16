@@ -83,3 +83,6 @@ En las tres dimensiones originales, además de la estela y la puerta, encontrar�
 
 ### Diligencias de custodia y vigilancia
 Desde Pausa → Operaciones especiales, acepta **La unidad que nunca salió** o **La vigilancia del relevo**. La primera requiere entrar en el depósito Route 404, registrar el inventario con H, salir y encuadrar la puerta con la cámara durante cuatro segundos; después contrasta las fuentes en el punto de informe. La segunda comienza estacionando la unidad junto a Ashwood y mirando hacia el relevo seis segundos; baja, sigue las huellas e investiga el registro. Las indicaciones de giro no dependen del sonido. Puedes cancelar sin penalización ni perder un contraste ya archivado.
+
+### Ecos vinculados del bestiario
+Documenta la entidad base y el expediente de contexto correspondiente, abre Pausa → Ecos del bestiario y selecciona Guiar eco. Los cuatro nuevos encuentros se sitúan en Coldwater, Ashwood, Route 404 y las montañas. Sigue las instrucciones: apagar la linterna, equipar Grabadora o Detector EMF, o apartar la mirada y volver a observar. Permanece inmóvil durante el contraste. Puedes retirarte alejándote, entrando en el vehículo o desde el menú de ecos. El resultado es opcional, persiste en la libreta y no cambia la puntuación principal.

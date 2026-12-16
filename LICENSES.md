@@ -20,3 +20,5 @@ Los dos enclaves de realidad añaden geometría, textos y rutinas originales esc
 Los estudios del Otro Lado incorporan geometría procedimental escrita para este proyecto, textos originales y modulación de los osciladores existentes. Utilizan el atlas anterior; no añaden recursos de terceros.
 
 Las diligencias de custodia y vigilancia contienen textos, lógica y efectos acústicos sintetizados originales; utilizan geometría y celdas del atlas existentes. No incluyen imágenes ni audio externos.
+
+Los cuatro nuevos ecos utilizan combinaciones y transformaciones de los sprites procedimentales existentes, lógica original y síntesis acústica del juego. No se importan imágenes, voces ni recursos externos.

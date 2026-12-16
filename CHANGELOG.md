@@ -1,5 +1,12 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Beyond the Blackwood 6.0 — Ecos vinculados
+- Cuatro manifestaciones secundarias adicionales vinculadas a expedientes e investigaciones.
+- Observación con oscuridad, grabadora, detector EMF y percepción en dos fases; guía, archivo y epílogo.
+- Composiciones de sprites, efectos acústicos y subtítulos; salida voluntaria sin penalización.
+- Ajuste de baliza y figura en vigilancia; pruebas nuevas. Publicación PENDIENTE.
+
+
 ## Beyond the Blackwood 6.0 — diligencias policiales
 - Dos operaciones de reconstrucción y vigilancia, con medición orientada, contraste, resultado y persistencia.
 - Conexiones opcionales a los expedientes de realidad y epílogos; guía en el atlas y audio adaptativo.
