@@ -1,0 +1,37 @@
+# Beyond the Blackwood 6.0 — desarrollo
+
+Base de publicación 5.0 RC: main 1b0e7c1e914d9d4f973e45b2c948b7318a270fc6.
+Rama beyond-blackwood-6. No fusionar hasta comprobar regresiones y aceptación.
+
+## Alcance incorporado
+
+- Cuatro expedientes opcionales de tres etapas (testimonio, medición con grabadora durante tres segundos, custodia contrastada). Desbloqueos de campaña en noches 1, 4, 8 y 15. Patrulla libre permite acceder a los cuatro.
+- Dos posiciones nocturnas de Nora, dos puestos abiertos nuevos con colisiones, cuatro testimonios y ocho desenlaces del archivo. Los resultados se anexan al epílogo sin alterar los ocho finales principales.
+- Balizas, rumbo, mapa, persistencia de etapas y recuperación de guardado viejo. En pausa, Beyond · Archivo de frecuencias. Guiar un expediente, recorrer el mapa y pulsar H en las escenas. En la medición, equipar Grabadora (I), H y permanecer quieto. Cancelar guía recupera las interacciones normales.
+- El observador del horizonte tiene una silueta pixel art propia y una aparición contextual en el mirador. Dos nuevas celdas del atlas original de 512×2048. El filtro CRT opcional es estático y no afecta al HUD; se conserva con los ajustes de brillo y accesibilidad.
+- La portadora acústica se modula durante la medición en el mezclador existente. No contiene voces interpretadas.
+- Nuevos elementos generados de forma original mediante código; no se han importado recursos externos.
+
+## Matriz OMEGA-404 v2.1
+
+| Requisito | Estado | Evidencia actual |
+|---|---|---|
+| Base y rama aislada | VERIFICADO | Commit de main contrastado, blob index.html idéntico a copia local |
+| Casos, persistencia, controles, epílogos | IMPLEMENTADO | index.html, tests/beyond_qa.py |
+| Dos puestos con colisiones | IMPLEMENTADO | 13 puntos sin colisión en ejecución JS con DOM simulado; aproximación frontal y colisión de estructura |
+| Atlas y CRT | IMPLEMENTADO | 256 celdas únicas en ejecución JS con DOM simulado |
+| PWA y migración | IMPLEMENTADO | Clave de caché nueva, formato de campaña existente, prueba de actualización adaptada |
+| Sintaxis JS | VERIFICADO | Node new Function y ejecución con DOM simulado |
+| Ensayos de navegador y CI de expansión | PENDIENTE | tests/beyond_qa.py incorporado a systems. El Chromium local carece de ejecutable real |
+| Campaña, finales, estabilidad y revisión independiente | PENDIENTE | Reejecutar batería completa sobre el commit de expansión |
+| Ampliación de rutinas de todos los habitantes, edificios nuevos y dimensiones de gran alcance | PENDIENTE | Las cuatro cadenas reutilizan interiores y amplían dos emplazamientos exteriores |
+| Horror y narrativa de larga duración | PENDIENTE | Validación de ritmo y duración mediante juego humano |
+| Hardware físico, audio humano, derechos heredados, GOLD | BLOQUEADO | Requiere evidencia y revisión externa |
+
+FIRST-PRINCIPLES, SYSTEMS y CAUSAL: extensión opcional, conservar guardados, puntuaciones y rutas base.
+COMBINATORIAL, COUNTERFACTUAL y ADVERSARIAL: estados de archivo inválidos, bloqueo, movimiento durante medición, selección y diferentes resultados.
+VERIFICATION, QA, REGRESSION y EVIDENCE: compilación, ejecución JS sin navegador, suites de navegador separadas y documentación.
+BAYESIAN, UNCERTAINTY, OPTIMIZATION, ITERATIVE y RESILIENCE: capacidad del atlas, límites de audio/render, restauración de estados y persistencia, pruebas pendientes explícitas.
+INDEPENDENT y RELEASE: ejecución CI reproducible separada, aceptación humana independiente pendiente. main permanece en 5.0 y sirve como reversión.
+
+Ninguna duración comercial ni puntuación final se certifica con esta ampliación. Las capturas del motor deben provenir de la ejecución de QA.

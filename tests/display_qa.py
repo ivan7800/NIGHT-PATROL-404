@@ -31,7 +31,7 @@ with ThreadingHTTPServer(('127.0.0.1',8797),partial(SimpleHTTPRequestHandler,dir
         p.keyboard.press('Escape')
         click('Nueva campaña')
         assert p.evaluate("!REDUCE_MOTION.matches&&!reduceFlashes&&brightness===100")
-        assert p.evaluate("Object.keys(ART.cells).length===254&&Object.values(ART.cells).every(([x,y])=>x>=0&&x<8&&y>=0&&y<32)")
+        assert p.evaluate("Object.keys(ART.cells).length===256&&Object.values(ART.cells).every(([x,y])=>x>=0&&x<8&&y>=0&&y<32)")
         for i in range(9):
             p.evaluate('i=>{let d=DISTRICTS[i];state.x=state.cx=d.x;state.z=state.cz=d.z+(i?35:-45);state.yaw=state.cyaw=0;speed=0}',i)
             p.wait_for_timeout(360)

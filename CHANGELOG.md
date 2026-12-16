@@ -184,3 +184,8 @@
 
 ## 4.0 RC1
 - Acceptance candidate, extra creature/artifact/ending/event regression, local preview package and manual acceptance checklist. Not GOLD; exact-head CI pending.
+
+## 6.0 · Beyond the Blackwood (rama de desarrollo)
+- Archivo de frecuencias con cuatro investigaciones encadenadas, dos puestos de campo, medición y custodia, consecuencias opcionales y epílogo.
+- Filtro CRT estático opcional, aparición del observador, dos nuevas celdas de arte original y portadora acústica contextual.
+- Conservación del formato de guardado base, actualización de caché y prueba de regresión específica. Véase BEYOND-BLACKWOOD.md para estados y límites.

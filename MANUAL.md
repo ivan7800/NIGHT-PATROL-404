@@ -71,3 +71,6 @@ La partida se guarda en el navegador durante la patrulla y al pausar. Espera al 
 4. Para la PWA usa HTTPS o el servidor local y deja que se complete la primera carga con conexión. Si el navegador ofrece instalación, instálala desde su menú. Prueba la reapertura antes de salir sin conexión. Si hay problemas gráficos, consulta [la alternativa Canvas](qa/PREVIEW.md).
 
 Conserva las copias anteriores al cambio de edición. Un navegador privado puede borrar el progreso al cerrar la sesión.
+
+## Archivo Beyond (6.0)
+Desde Pausa selecciona **Beyond · Archivo de frecuencias** y guía un expediente. Sigue la baliza y el rumbo verde del mapa. Pulsa H a pie en el punto de testimonio, equipa la grabadora con I para la segunda escena y pulsa H sin moverte durante tres segundos. En el último destino contrasta las dos fuentes y decide cómo custodiar el expediente. Puedes cancelar la guía y retomarla más tarde. Los avances durante campaña se guardan con ella; la patrulla libre no modifica la campaña. El filtro CRT estático está en Configuración de servicio.

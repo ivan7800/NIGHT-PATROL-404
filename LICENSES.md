@@ -11,3 +11,6 @@
 |Herramientas de QA|Python, Playwright 1.51.0, navegadores de ensayo y acciones de GitHub se obtienen en el entorno de pruebas. No se incluyen sus binarios en la web. Ver los workflows y conservar las condiciones de sus distribuidores si se redistribuyen.|NO APLICABLE|
 
 Este registro identifica los materiales empleados. No concede una licencia nueva sobre el proyecto. Antes de vender o sublicenciar, el titular debe verificar los derechos del material histórico, decidir los términos de distribución y conservar las autorizaciones. La aceptación comercial tiene estado BLOQUEADO hasta documentarlo.
+
+## Beyond the Blackwood (rama 6.0)
+La silueta del observador, el casete, la geometría de dos puestos y las nuevas historias se generan mediante código propio de esta ampliación, sin descargar recursos de otras obras. Se mantienen pendientes los permisos de distribución del contenido heredado.
