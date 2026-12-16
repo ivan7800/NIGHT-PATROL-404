@@ -1,5 +1,12 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Beyond the Blackwood 6.0 — enclaves y habitantes (rama de desarrollo)
+- Dos edificios transitables con habitaciones conectadas y dos investigaciones de realidad opcionales.
+- Seis habitantes con desplazamientos acotados, consecuencias visitables en otra noche y archivo persistente.
+- Recuperación de posiciones antiguas que colisionen con las estructuras nuevas; revisión de caché PWA.
+- Nuevas pruebas de lógica, colisión y navegador; aceptación y publicación PENDIENTE.
+
+
 ## 5.0 Definitive Edition · Release Candidate · 16 de diciembre de 2026
 
 ### Mundo, luz y sonido

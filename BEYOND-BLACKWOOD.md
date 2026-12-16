@@ -41,3 +41,13 @@ Ninguna duración comercial ni puntuación final se certifica con esta ampliaci�
 La posición antigua dentro de una estructura nueva se desplaza únicamente si colisiona con esas piezas. El punto libre más cercano se busca con radio máximo de cuatro metros; se comprueban vehículo, peatón y posición de retorno al condado.
 
 `node tests/beyond_logic.cjs` — VERIFICADO, empleando DOM y Canvas simulados. Resultado real: 8 desenlaces opcionales ejercitados, 24 visitas mediante posiciones de prueba, cuatro migraciones idempotentes, 256 celdas únicas y persistencia al pasar de noche 1 a 2. La lógica se ejecuta en el motor JavaScript original; las composiciones, controles físicos y audio no quedan verificados por esta prueba.
+
+## Ampliación: enclaves y habitantes
+
+- IMPLEMENTADO: estación de relevo Ashwood y depósito de pruebas Route 404. Dos habitaciones conectadas por una apertura real en cada edificio; geometría sólida, señalización y mobiliario propios. Dos nuevos expedientes de realidad, con registro posterior y contraste de una señal o de una prueba de custodia. Localización a través del atlas y del expediente, archivo y epílogo opcionales.
+- IMPLEMENTADO: los seis habitantes existentes realizan recorridos cortos y acotados, con regreso al punto habitual. Tras resolver una historia, una visita en una noche posterior permite encontrar al testigo o la señal de su ausencia según el desenlace. La ruta se calcula contra las colisiones una sola vez por persona/dirección, con límite de 24 entradas. No se altera la puntuación primaria.
+- VERIFICADO (Node con DOM/Canvas simulados): `tests/living_county_logic.cjs` ejercita las dos investigaciones, 213 muestras de paso, cuatro migraciones idempotentes, nueve resultados posteriores y 3264 muestras de rutinas. El atlas mantiene 256 celdas, 1934 elementos de entorno y 48 emplazamientos escénicos. La búsqueda de colisiones de `tests/interiors_qa.py` devuelve 66 rutas al ejecutarse contra el motor con DOM simulado.
+- VERIFICADO (Node con DOM simulado): regresión de 507904 combinaciones de reglas, 18 estados recuperados, 16 preservados y cinco inválidos; prueba previa del archivo Beyond con ocho desenlaces y cuatro migraciones.
+- PENDIENTE: `tests/living_county_qa.py` en CI real, interacción con teclado a partir de posiciones de prueba exteriores, orientación y equipo mediante fixture, temporizador real, recarga y capturas del motor. No es una campaña humana.
+- PENDIENTE: ampliación sustancial de espacios extradimensionales, dirección artística y revisión humana de atmósfera, sonido, duración y ritmo; no se declara GOLD.
+- BLOQUEADO: validación física, aceptación independiente humana y derechos heredados. La rama de publicación no se modifica.
