@@ -65,9 +65,10 @@ jobs:
             acceptance) python tests/acceptance_qa.py && python tests/device_qa.py ;;
             systems)
               failed=0
-              for test in interiors horror narrative patrol display update; do
+              for test in interiors horror narrative patrol display; do
                 python "tests/${test}_qa.py" || failed=1
               done
+              NP404_ISOLATED_XVFB=1 xvfb-run -a python tests/update_qa.py || failed=1
               exit "$failed" ;;
             stability) python tests/extended_qa.py ;;
             endurance) NP404_SOAK_SECONDS="$SOAK" python tests/extended_qa.py ;;

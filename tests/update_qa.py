@@ -3,11 +3,30 @@ No synthetic saves or cache edits. The old game creates the saved patrol.
 """
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-import hashlib, json, os, shutil, subprocess, tempfile
+import ctypes, hashlib, json, os, shutil, subprocess, tempfile
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 
+def move_pointer():
+    # CDP absolute coordinates may have a zero movementX under pointer lock.
+    # Inject a relative X11 motion in the isolated CI virtual display only.
+    x11=ctypes.CDLL("libX11.so.6")
+    test=ctypes.CDLL("libXtst.so.6")
+    x11.XOpenDisplay.argtypes=[ctypes.c_char_p]
+    x11.XOpenDisplay.restype=ctypes.c_void_p
+    x11.XCloseDisplay.argtypes=[ctypes.c_void_p]
+    x11.XSync.argtypes=[ctypes.c_void_p,ctypes.c_int]
+    test.XTestFakeRelativeMotionEvent.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_ulong]
+    display=x11.XOpenDisplay(None)
+    assert display
+    try:
+        assert test.XTestFakeRelativeMotionEvent(display,70,0,0)
+        x11.XSync(display,0)
+    finally:
+        x11.XCloseDisplay(display)
+
+virtual_display=os.getenv("NP404_ISOLATED_XVFB")=="1"
 root=Path(__file__).resolve().parents[1]
 url="http://127.0.0.1:8801/NIGHT-PATROL-404/"
 files=("index.html","manifest.webmanifest","icon.svg","sw.js")
@@ -18,7 +37,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     folder.mkdir()
     with ThreadingHTTPServer(("127.0.0.1",8801),partial(SimpleHTTPRequestHandler,directory=tmp)) as http:
         Thread(target=http.serve_forever,daemon=True).start()
-        browser=pw.chromium.launch(args=["--enable-unsafe-swiftshader","--use-gl=angle","--use-angle=swiftshader"])
+        browser=pw.chromium.launch(headless=not virtual_display,args=["--enable-unsafe-swiftshader","--use-gl=angle","--use-angle=swiftshader"])
         try:
             for ref in origins:
                 r=report[ref]=dict(status="FALLIDO",errors=[])
@@ -69,16 +88,31 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
                             .map(v=>v.toString(16).padStart(2,'0')).join('')}""",name)
                         assert sha==hashlib.sha256((root/name).read_bytes()).hexdigest(),name
                     r["position"]=prior
-                    # Pointer lock requires a real click and can be denied by the browser.
+                    # A zero relative delta cannot exercise the rotation handler.
+                    # Keep OS input and DOM event tests distinct in the record.
                     p.mouse.click(550,350)
-                    p.wait_for_timeout(300)
-                    if p.evaluate("document.pointerLockElement===canvas"):
-                        before=p.evaluate("state.yaw")
-                        p.mouse.move(640,350,steps=6)
-                        p.wait_for_function("previous=>Math.abs(state.yaw-previous)>.001",arg=before,timeout=5000)
+                    p.wait_for_function("document.pointerLockElement===canvas")
+                    p.evaluate("""()=>{window.deltas=[];document.addEventListener('mousemove',
+                        e=>window.deltas.push([e.isTrusted,e.movementX,mode,state.yaw]))}""")
+                    before=p.evaluate("state.yaw")
+                    p.mouse.move(640,350,steps=6)
+                    p.wait_for_timeout(200)
+                    r["absolute"]=p.evaluate("window.deltas.slice()")
+                    if virtual_display:
+                        move_pointer()
+                        p.wait_for_timeout(400)
+                    r["motions"]=p.evaluate("window.deltas.slice()")
+                    print("Relative motion",r["motions"],flush=True)
+                    if any(trusted and delta for trusted,delta,_,_ in r["motions"]):
+                        assert any(abs(yaw-before)>.001 for _,_,_,yaw in r["motions"]),r
                         r["mouse"]="VERIFICADO"
                     else:
                         r["mouse"]="BLOQUEADO"
+                    # Independently validate a known relative displacement.
+                    assert p.evaluate("""()=>{const yaw=state.yaw;
+                        document.dispatchEvent(new MouseEvent('mousemove',{movementX:32}));
+                        return Math.abs(state.yaw-yaw-.064)<1e-6}""")
+                    r["synthetic_delta"]="VERIFICADO"
                     p.keyboard.press("p")
                     p.keyboard.press("Tab")
                     assert p.evaluate("document.activeElement?.textContent==='Volver a la patrulla'")
