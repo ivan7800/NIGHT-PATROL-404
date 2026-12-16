@@ -86,3 +86,6 @@ Desde Pausa → Operaciones especiales, acepta **La unidad que nunca salió** o 
 
 ### Ecos vinculados del bestiario
 Documenta la entidad base y el expediente de contexto correspondiente, abre Pausa → Ecos del bestiario y selecciona Guiar eco. Los cuatro nuevos encuentros se sitúan en Coldwater, Ashwood, Route 404 y las montañas. Sigue las instrucciones: apagar la linterna, equipar Grabadora o Detector EMF, o apartar la mirada y volver a observar. Permanece inmóvil durante el contraste. Puedes retirarte alejándote, entrando en el vehículo o desde el menú de ecos. El resultado es opcional, persiste en la libreta y no cambia la puntuación principal.
+
+### Atmósfera del condado y del Otro Lado
+La niebla cambia gradualmente con la región, el clima y la cordura. Cada dimensión presenta una silueta y luz propias. Las construcciones suspendidas son motivos escénicos, no rutas transitables; utiliza las avenidas, cámaras y balizas existentes. Ajusta el brillo y la reducción de movimiento desde Configuración de servicio si necesitas mayor visibilidad.

@@ -1,5 +1,10 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Beyond the Blackwood 6.0 — acabado atmosférico
+- Arquitectura imposible elevada y perfiles de color diferenciados en las tres dimensiones.
+- Niebla regional localizada, luces próximas acotadas y remates de cuatro fachadas.
+- Pruebas de lógica y capturas WebGL/Canvas; aceptación PENDIENTE.
+
 ## Beyond the Blackwood 6.0 — Ecos vinculados
 - Cuatro manifestaciones secundarias adicionales vinculadas a expedientes e investigaciones.
 - Observación con oscuridad, grabadora, detector EMF y percepción en dos fases; guía, archivo y epílogo.
