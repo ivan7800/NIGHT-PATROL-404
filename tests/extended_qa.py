@@ -38,6 +38,7 @@ try:
         count=max(10,duration//60)
         chunk=duration/count
         wall=time.monotonic()
+        slow_phases=[]
         for index in range(count):
             zone=index%10
             fixture=p.evaluate("""i=>{state.other=null;state.loopActive=false;state.cosmic.active=null;state.operations.active=null;state.director.active=null;let d=DISTRICTS[i%9];let x=d.x,z=d.z+35;if(i===9){state.other={room:1,returnAt:{x:0,z:-45,yaw:0}};x=0;z=-22;}else if(blocked(x,z,1)){x=d.x+35;z=d.z;}if(i!==9&&blocked(x,z,1))throw Error('blocked benchmark fixture '+i);state.x=state.cx=x;state.z=state.cz=z;state.yaw=state.cyaw=0;state.driving=i!==9;speed=0;return {x,z,zone:i===9?'Other Side':d.name}}""",zone)
@@ -61,8 +62,9 @@ try:
             report["phases"].append(entry)
             print("EXTENDED PHASE",json.dumps(entry),flush=True)
             assert stats["finite"] and stats["cache"]<=36 and stats["active"]<=9 and stats["atlas"]==254
-            assert min(stats["rendered"],len(values))>=stats["ms"]/1000*10
-            assert entry["p95_ms"]<=report["gates"]["p95_ms_max"], entry
+            if (min(stats["rendered"],len(values)) < stats["ms"]/1000*10
+                    or entry["p95_ms"] > report["gates"]["p95_ms_max"]):
+                slow_phases.append(index)
             assert not report["errors"],report["errors"]
             if index<10:
                 p.screenshot(path=f"visual-dev7-soak-{index}.png")
@@ -73,6 +75,8 @@ try:
         p.get_by_role("button",name="Continuar patrulla").click()
         assert p.evaluate("state.n===0 && validCampaign(load())")
         assert not report["errors"],report["errors"]
+        report["slow_phases"]=slow_phases
+        assert not slow_phases, slow_phases
         report["overall"]="PASS"
         browser.close()
 finally:

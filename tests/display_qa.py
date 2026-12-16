@@ -36,10 +36,12 @@ with ThreadingHTTPServer(('127.0.0.1',8797),partial(SimpleHTTPRequestHandler,dir
             p.evaluate('i=>{let d=DISTRICTS[i];state.x=state.cx=d.x;state.z=state.cz=d.z+(i?35:-45);state.yaw=state.cyaw=0;speed=0}',i)
             p.wait_for_timeout(360)
             p.screenshot(path=f'visual-county-{i}.png')
+        rules=p.evaluate((root/"tests/rules_qa.js").read_text(encoding="utf-8"))
+        assert rules["combinations"]==507904 and rules["recovered"]==18,rules
         props=p.evaluate("DISTRICT_PROPS.filter(o=>/^countySilhouette[0-8]$/.test(o.name)).map(o=>o.district)")
         assert len(set(props))==9,props
         assert not errors,errors
-        (root/'qa-display-report.json').write_text(json.dumps(dict(districts=props,load_ms=timing['loadEventEnd'],renderer=p.locator('body').get_attribute('data-renderer'),browser=browser.version,errors=errors),indent=2))
+        (root/'qa-display-report.json').write_text(json.dumps(dict(rules=rules,districts=props,load_ms=timing['loadEventEnd'],renderer=p.locator('body').get_attribute('data-renderer'),browser=browser.version,errors=errors),indent=2))
         browser.close()
     finally:
         http.shutdown()

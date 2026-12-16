@@ -1,4 +1,4 @@
-const CACHE = 'np404-blackwood-files-definitive-rc-20261216b';
+const CACHE = 'np404-blackwood-files-definitive-rc-20261216c';
 const FILES = ['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const indexURL = new URL('./index.html', self.registration.scope).href;
 self.addEventListener('install', event => event.waitUntil((async () => {

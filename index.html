@@ -1237,7 +1237,29 @@ function endlessInspect(){if(otherActive(state)){radio='No hay señal en el Otro
 function endlessJournal(){const v=state.endless;dialog('Registro Endless Night',['AVISOS CERRADOS: '+v.total+' · Contrastados: '+v.verified+' · Descartados: '+v.skipped,...v.history.slice().reverse().map(r=>ENDLESS_EVENTS[r.event][0]+' · '+({verified:'Contrastado',reserve:'Bajo reserva',skipped:'Descartado'})[r.result])].join('\n'),[['Volver a la patrulla',()=>start(state)],...(v.active?[['Descartar aviso actual',()=>endlessComplete('skipped')]]:[])],'journal')}
 function endlessMenu(){const s=loadEndless();dialog('Endless Night','Patrulla independiente: avisos sin límite fijo, 18 historias y 70 puntos candidatos. El registro y la posición se guardan aparte de la campaña.',[...(s?[['Continuar Endless Night',()=>beginEndless(s)]]:[]),['Nueva patrulla Endless Night',()=>{if(s)dialog('Reiniciar Endless Night','Se sustituirá únicamente el guardado Endless Night.',[['Confirmar nueva patrulla',()=>beginEndless(null)],['Cancelar',endlessMenu]],'settings');else beginEndless(null)}],['Menú principal',menu]],'title')}
 function endlessSprites(s){const a=s.endless?.active;if(!a)return [];let p=endlessTarget(s);if(dist(s.x,s.z,p.x,p.z)>85)return [];let q=ENDLESS_EVENTS[a.event];return [{x:p.x,z:p.z,h:1.55,w:.84,name:'dispatchBeacon'},{x:p.x+1.6,z:p.z-1.6,h:q[4]==='ghostCar'?2.2:q[4]==='mindStars'?11:3.2,w:q[4]==='ghostCar'?3.8:2.6,name:q[4]}]}
-function restoreWings(s){s.wingLog=Array.isArray(s.wingLog)?[...new Set(s.wingLog.filter(i=>Number.isInteger(i)&&i>=0&&i<=MOTEL_SUITE.id))]:[];
+// The crypt and workshop used to be smaller, solid footprints. Only repair
+// obstructed legacy coordinates within their enlarged collision envelopes.
+function recoverAnnex(s){
+ function outside(x,z,r){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return null;
+  const room=COUNTY_INTERIORS.slice(7,9).find(p=>Math.abs(p.x-x)<p.w/2+r+.14&&Math.abs(p.z-z)<p.d/2+r+.14);
+  if(!room||!blocked(x,z,r))return null;
+  const dx=room.w/2+r+.3,dz=room.d/2+r+.3;
+  const options=[[room.x-dx,z],[room.x+dx,z],[x,room.z-dz],[x,room.z+dz],[room.x,room.z+dz]];
+  return options.filter(([a,b])=>!blocked(a,b,r))
+   .sort(([a,b],[c,d])=>dist(a,b,x,z)-dist(c,d,x,z))[0];
+ }
+ const car=outside(s.cx,s.cz,1);
+ if(car)[s.cx,s.cz]=car;
+ if(!otherActive(s)){
+  const position=outside(s.x,s.z,s.driving?1:.32);
+  if(position){
+   [s.x,s.z]=position;
+   if(s.driving)[s.cx,s.cz]=position;
+  }
+ }
+}
+function restoreWings(s){recoverAnnex(s);s.wingLog=Array.isArray(s.wingLog)?[...new Set(s.wingLog.filter(i=>Number.isInteger(i)&&i>=0&&i<=MOTEL_SUITE.id))]:[];
  if(!s.driving&&!otherActive(s)){
   if(roomAt(s.x,s.z)===1&&blocked(s.x,s.z,.32)){s.x=buildings[1][0];s.z=buildings[1][1]}
   let i=countyRoomAt(s.x,s.z);if(WING_PLANS.some(v=>v.building===i)&&blocked(s.x,s.z,.32)){const p=COUNTY_INTERIORS[i];if(!blocked(p.x,s.z,.32))s.x=p.x;else if(!blocked(p.x,p.z,.32)){s.x=p.x;s.z=p.z}}}
