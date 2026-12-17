@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
                     p.goto(url+"?upgraded=1")
                     p.get_by_role("button",name="Continuar patrulla",exact=True).click()
                     assert p.evaluate("()=>[state.x,state.z,state.n,state.driving]")==prior
-                    assert p.evaluate("Object.keys(ART.cells).length===254")
+                    assert p.evaluate("Object.keys(ART.cells).length===256")
                     # All cached files must match the candidate byte-for-byte, also offline.
                     for name in ("index.html","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png"):
                         sha=p.evaluate("""async name=>{const r=await fetch('./'+name);

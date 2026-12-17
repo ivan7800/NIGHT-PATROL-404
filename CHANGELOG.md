@@ -1,5 +1,45 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Beyond the Blackwood 6.0 — pulido de juego
+- Anatomía expresiva en 64 fotogramas del bestiario; mayor legibilidad del eco EMF.
+- 290 detalles ambientales en once interiores, sin nuevos obstáculos.
+- Conducción progresiva, inversión de marcha tras detenerse e inercia por superficie.
+- Silencios y cuatro subtítulos vinculados al director; nuevas pruebas de regresión.
+- Aceptación y publicación PENDIENTES.
+
+## Beyond the Blackwood 6.0 — acabado atmosférico
+- Arquitectura imposible elevada y perfiles de color diferenciados en las tres dimensiones.
+- Niebla regional localizada, luces próximas acotadas y remates de cuatro fachadas.
+- Pruebas de lógica y capturas WebGL/Canvas; aceptación PENDIENTE.
+
+## Beyond the Blackwood 6.0 — Ecos vinculados
+- Cuatro manifestaciones secundarias adicionales vinculadas a expedientes e investigaciones.
+- Observación con oscuridad, grabadora, detector EMF y percepción en dos fases; guía, archivo y epílogo.
+- Composiciones de sprites, efectos acústicos y subtítulos; salida voluntaria sin penalización.
+- Ajuste de baliza y figura en vigilancia; pruebas nuevas. Publicación PENDIENTE.
+
+
+## Beyond the Blackwood 6.0 — diligencias policiales
+- Dos operaciones de reconstrucción y vigilancia, con medición orientada, contraste, resultado y persistencia.
+- Conexiones opcionales a los expedientes de realidad y epílogos; guía en el atlas y audio adaptativo.
+- Diferenciación del motivo de la primera cámara del Otro Lado, orientación lateral y pruebas nuevas.
+- Publicación en main PENDIENTE.
+
+
+## Beyond the Blackwood 6.0 — El Otro Lado (rama de desarrollo)
+- Tres cámaras laterales diferenciadas, contrastes instrumentales opcionales, archivo y epílogo.
+- Recuperación de partidas antiguas dentro de nuevas paredes, conservación entre turnos, modulación acústica y subtítulos.
+- Ampliación de la regresión de campaña de nueve a once interiores; nuevas pruebas de estudios y rutas de colisión.
+- Publicación en main no autorizada para esta candidata; aceptación PENDIENTE.
+
+
+## Beyond the Blackwood 6.0 — enclaves y habitantes (rama de desarrollo)
+- Dos edificios transitables con habitaciones conectadas y dos investigaciones de realidad opcionales.
+- Seis habitantes con desplazamientos acotados, consecuencias visitables en otra noche y archivo persistente.
+- Recuperación de posiciones antiguas que colisionen con las estructuras nuevas; revisión de caché PWA.
+- Nuevas pruebas de lógica, colisión y navegador; aceptación y publicación PENDIENTE.
+
+
 ## 5.0 Definitive Edition · Release Candidate · 16 de diciembre de 2026
 
 ### Mundo, luz y sonido
@@ -184,3 +224,8 @@
 
 ## 4.0 RC1
 - Acceptance candidate, extra creature/artifact/ending/event regression, local preview package and manual acceptance checklist. Not GOLD; exact-head CI pending.
+
+## 6.0 · Beyond the Blackwood (rama de desarrollo)
+- Archivo de frecuencias con cuatro investigaciones encadenadas, dos puestos de campo, medición y custodia, consecuencias opcionales y epílogo.
+- Filtro CRT estático opcional, aparición del observador, dos nuevas celdas de arte original y portadora acústica contextual.
+- Conservación del formato de guardado base, actualización de caché y prueba de regresión específica. Véase BEYOND-BLACKWOOD.md para estados y límites.

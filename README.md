@@ -26,3 +26,6 @@ En Windows puedes sustituir `python3` por `py -3`. Abre <http://127.0.0.1:8404/>
 El juego se ejecuta en el navegador. El HTML contiene motor, arte procedural, historia y síntesis Web Audio. El manifiesto, el trabajador de servicio y tres iconos completan el paquete estático. No hay compilación ni servidor de partidas. Las pruebas usan Python y Playwright. La comparación visual histórica requiere un clon Git completo.
 
 Revisa la [PR de integración](https://github.com/ivan7800/NIGHT-PATROL-404/pull/29) y sus [comprobaciones](https://github.com/ivan7800/NIGHT-PATROL-404/pull/29/checks). La aceptación humana y de dispositivos físicos sigue pendiente. Los documentos que llevan números de versiones anteriores se conservan como antecedentes.
+
+## Beyond the Blackwood 6.0
+Desarrollo en la rama `beyond-blackwood-6`. El archivo de frecuencias se abre desde Pausa; los cuatro expedientes son opcionales y se incorporan a la campaña de 30 noches. Consultar [BEYOND-BLACKWOOD.md](BEYOND-BLACKWOOD.md) para controles, evidencias y requisitos pendientes. La publicación 5.0 permanece separada.

@@ -71,3 +71,24 @@ La partida se guarda en el navegador durante la patrulla y al pausar. Espera al 
 4. Para la PWA usa HTTPS o el servidor local y deja que se complete la primera carga con conexión. Si el navegador ofrece instalación, instálala desde su menú. Prueba la reapertura antes de salir sin conexión. Si hay problemas gráficos, consulta [la alternativa Canvas](qa/PREVIEW.md).
 
 Conserva las copias anteriores al cambio de edición. Un navegador privado puede borrar el progreso al cerrar la sesión.
+
+## Archivo Beyond (6.0)
+Desde Pausa selecciona **Beyond · Archivo de frecuencias** y guía un expediente. Sigue la baliza y el rumbo verde del mapa. Pulsa H a pie en el punto de testimonio, equipa la grabadora con I para la segunda escena y pulsa H sin moverte durante tres segundos. En el último destino contrasta las dos fuentes y decide cómo custodiar el expediente. Puedes cancelar la guía y retomarla más tarde. Los avances durante campaña se guardan con ella; la patrulla libre no modifica la campaña. El filtro CRT estático está en Configuración de servicio.
+
+### Enclaves de realidad y habitantes (rama 6.0)
+Desde Pausa → Expediente de realidad, selecciona **Localizar** para la estación de relevo Ashwood o el depósito de pruebas Route 404. Acércate, vuelve al expediente y empieza la investigación descubierta. Entra por la puerta, sigue el paso central hasta el cuarto posterior y pulsa H sobre el registro. Regresa al primer cuarto. En Ashwood equipa la grabadora y mira hacia la antena durante cuatro segundos sin moverte; en el depósito pulsa H junto al registro de custodia. Los dos registros permanecen archivados. Los habitantes se desplazan lentamente por su entorno; consulta el rumbo de la historia y, una noche después de concluirla, regresa para conocer sus consecuencias con H o G.
+
+### Estudios laterales del Otro Lado
+En las tres dimensiones originales, además de la estela y la puerta, encontrarás una cámara lateral marcada en el mapa. Acércate a la baliza de entrada y pulsa H para archivar la primera observación. Entra por el frente abierto, camina hasta la segunda baliza, equipa Cámara, Grabadora o Detector EMF según la indicación y mira hacia el pedestal. Pulsa H y permanece inmóvil durante tres segundos. Puedes salir en cualquier momento desde Pausa → Regresar a Blackwood. El menú Archivo del Otro Lado conserva los contrastes entre turnos; no cambian la puntuación de campaña.
+
+### Diligencias de custodia y vigilancia
+Desde Pausa → Operaciones especiales, acepta **La unidad que nunca salió** o **La vigilancia del relevo**. La primera requiere entrar en el depósito Route 404, registrar el inventario con H, salir y encuadrar la puerta con la cámara durante cuatro segundos; después contrasta las fuentes en el punto de informe. La segunda comienza estacionando la unidad junto a Ashwood y mirando hacia el relevo seis segundos; baja, sigue las huellas e investiga el registro. Las indicaciones de giro no dependen del sonido. Puedes cancelar sin penalización ni perder un contraste ya archivado.
+
+### Ecos vinculados del bestiario
+Documenta la entidad base y el expediente de contexto correspondiente, abre Pausa → Ecos del bestiario y selecciona Guiar eco. Los cuatro nuevos encuentros se sitúan en Coldwater, Ashwood, Route 404 y las montañas. Sigue las instrucciones: apagar la linterna, equipar Grabadora o Detector EMF, o apartar la mirada y volver a observar. Permanece inmóvil durante el contraste. Puedes retirarte alejándote, entrando en el vehículo o desde el menú de ecos. El resultado es opcional, persiste en la libreta y no cambia la puntuación principal.
+
+### Atmósfera del condado y del Otro Lado
+La niebla cambia gradualmente con la región, el clima y la cordura. Cada dimensión presenta una silueta y luz propias. Las construcciones suspendidas son motivos escénicos, no rutas transitables; utiliza las avenidas, cámaras y balizas existentes. Ajusta el brillo y la reducción de movimiento desde Configuración de servicio si necesitas mayor visibilidad.
+
+### Conducción y ambiente (pulido 6.0)
+Al soltar el acelerador, la unidad conserva más impulso sobre asfalto que sobre campo; usa Espacio o el freno del mando con antelación, especialmente bajo lluvia. Para cambiar el sentido, mantén la orden contraria hasta que el vehículo se detenga y comience a desplazarse en el otro sentido. Los nuevos libros, consolas, velas e instrumentos visibles son decoración; las pruebas investigables conservan sus balizas. El director atenúa gradualmente el sonido durante algunas apariciones y muestra subtítulos ambientales si están activos.

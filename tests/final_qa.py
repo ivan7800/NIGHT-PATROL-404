@@ -144,19 +144,19 @@ try:
         page.get_by_role("button",name="Volver a la patrulla").click()
         page.screenshot(path="visual-v22-station-interior.png")
         # Remaining rooms: controlled evidence-position fixtures, not full traversal.
-        for i in range(1,9):
+        for i in range(1,11):
             page.evaluate("i=>{let e=interiorEvidence(COUNTY_INTERIORS[i]);state.x=e.x;state.z=e.z;state.driving=false}",i)
             page.keyboard.press("h")
             page.get_by_role("button",name="Archivar nota interior").click()
-        assert page.evaluate("state.interiorLog.length===9")
+        assert page.evaluate("state.interiorLog.length===COUNTY_INTERIORS.length")
         page.keyboard.press("j")
-        assert "INTERIORES DE DISTRITO (9/9)" in page.locator("#card p").inner_text()
+        assert "INTERIORES DE DISTRITO (11/11)" in page.locator("#card p").inner_text()
         page.get_by_role("button",name="Volver a la patrulla").click()
         page.locator("#pause").click()
         page.reload()
         page.get_by_role("button",name="Continuar patrulla").click()
-        assert page.evaluate("state.interiorLog.length===9 && countyRoomAt(state.x,state.z)===8")
-        mark("nine room collision/evidence checks, actual station entrance, station atlas and reload")
+        assert page.evaluate("state.interiorLog.length===COUNTY_INTERIORS.length && countyRoomAt(state.x,state.z)===10")
+        mark("eleven room collision/evidence checks, actual station entrance, station atlas and reload")
         # Equipment: independent evidence records, real framing and recording clock.
         page.evaluate("()=>{let p=gearTarget(COUNTY_SITES[0]);state.x=p.x;state.z=p.z+12;state.yaw=Math.PI;state.driving=false}")
         page.keyboard.press("i")
@@ -362,7 +362,7 @@ try:
         page.screenshot(path="visual-v29-wet-road.png")
         mark("cinematic atlas, aligned lamps/reflections, forest culling, surface bounds and alternate palette")
         # Art regression: all original cells retained, new materials and panel sprites used by renderers.
-        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===254&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===254")
+        assert page.evaluate("ART.atlas.height===2048&&Object.keys(ART.cells).length===256&&new Set(Object.values(ART.cells).map(v=>v.join(','))).size===256")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>countyRoomGeometry(p).some(o=>['siding','institution','wall'].includes(o.a[7]))&&!blocked(p.x,p.z+p.d/2,.32)&&!blocked(interiorEvidence(p).x,interiorEvidence(p).z,.32))")
         assert page.evaluate("COUNTY_INTERIORS.every(p=>districtInteriorArt({x:p.x,z:p.z}).length===3)")
         assert page.evaluate("OTHER_GEOMETRY.every((g,i)=>g.some(o=>o.a[7]==='runeStone')&&!otherBlocked(i,0,10,.32)&&!otherBlocked(i,0,32,.32))")

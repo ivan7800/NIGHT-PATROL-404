@@ -1,7 +1,7 @@
 """Native web end-to-end acceptance, using real HTTP and browser storage."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import subprocess, sys, time, urllib.request
+import subprocess, sys, time, urllib.request, re
 root = Path(__file__).resolve().parents[1]
 server = subprocess.Popen([sys.executable, "-m", "http.server", "8765", "--bind", "127.0.0.1"], cwd=root)
 url = "http://127.0.0.1:8765/"
@@ -23,10 +23,13 @@ try:
         page.on("pageerror", lambda e: errors.append(str(e)))
         # Seed old PWA caches before the real worker installs, preserving unrelated origin caches.
         page.goto(url+"icon.svg")
-        page.evaluate("""async()=>{for(const k of ['np404-native-rc8-final-quality','np404-blackwood-files-v40-rc1','unrelated-app-cache'])await caches.open(k)}""")
+        expected_cache = re.search(r"const CACHE = '([^']+)'", (root/"sw.js").read_text()).group(1)
+        obsolete = [k for k in ["np404-native-rc8-final-quality","np404-blackwood-files-v40-rc1","np404-blackwood-files-definitive-rc-20261216d"] if k != expected_cache]
+        page.evaluate("async keys=>{for(const k of keys)await caches.open(k)}",obsolete+["unrelated-app-cache"])
         page.goto(url)
         page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
-        assert page.evaluate("""async()=>{const ks=await caches.keys();return ks.includes('np404-blackwood-files-definitive-rc-20261216d')&&ks.includes('unrelated-app-cache')&&!ks.includes('np404-native-rc8-final-quality')&&!ks.includes('np404-blackwood-files-v40-rc1')}""")
+        page.wait_for_function("navigator.serviceWorker.controller?.state==='activated'",timeout=15000)
+        assert page.evaluate("async ([expected,obsolete])=>{const ks=await caches.keys();return ks.includes(expected)&&ks.includes('unrelated-app-cache')&&obsolete.every(k=>!ks.includes(k))}",[expected_cache,obsolete])
         print("PASS: real PWA activation cleans obsolete Night Patrol caches without deleting unrelated caches")
         page.get_by_role("button", name="Nueva campaña").click()
         assert "TURNO 1/14" in page.locator("#status").inner_text()
@@ -36,7 +39,7 @@ try:
         assert "NOCHE 01" in page.locator("#patrolClock").inner_text()
         print("Renderer:", page.locator("body").get_attribute("data-renderer"))
         assert page.evaluate("canvas.height===240 && canvas.width===pixelSize()[0]")
-        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===2048 && Object.keys(ART.cells).length===254")
+        assert page.evaluate("ART.atlas.width===512 && ART.atlas.height===2048 && Object.keys(ART.cells).length===256")
         assert page.evaluate("FOREST.length>50 && worldSprites(state).some(s=>s.name==='person0')")
         assert page.evaluate("ARCH_ART.length===48 && ARCH_ART.every(o=>ART.cells[o.name] && o.fixed)")
         assert page.evaluate("['figure','door','orbit','mirror','bell','signal'].every(k=>[0,1,2].every(i=>ART.cells[k+'Motion'+i]))")
