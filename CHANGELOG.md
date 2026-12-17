@@ -1,5 +1,10 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Blackwood 6.1 — Dread Update (rama independiente)
+- Señales tempranas de radio, presencias periféricas, luces en el retrovisor, golpes en la comisaría y carteles que se repiten.
+- Envolventes graduales, subtítulos, periodos de descanso, exclusiones y registro no contrastado persistente.
+- Sin cambios de mapa, física, puntuación ni rutas. Validación de publicación PENDIENTE.
+
 ## Beyond the Blackwood 6.0 — pulido de juego
 - Anatomía expresiva en 64 fotogramas del bestiario; mayor legibilidad del eco EMF.
 - 290 detalles ambientales en once interiores, sin nuevos obstáculos.

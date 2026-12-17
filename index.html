@@ -312,7 +312,7 @@ function encounterVisible(s,o){
  return true;
 }
 function tryEncounter(s){
- if(s.encounterIssued||patrolBusy(s)||s.director?.dread?.active||s.nightmare?.active||!s.driving||speed<2.2||s.worldTime<12+(s.n%3)*7)return false;
+ if(s.encounterIssued||patrolBusy(s)||s.director?.dread?.active||s.director?.dread?.omens?.active||s.nightmare?.active||!s.driving||speed<2.2||s.worldTime<12+(s.n%3)*7)return false;
  const vertical=Math.abs(Math.cos(s.yaw))>=Math.abs(Math.sin(s.yaw));
  if(vertical?Math.abs(s.x)>3.4:Math.abs(s.z)>3.4)return false;
  let yaw=vertical?(Math.cos(s.yaw)>0?0:Math.PI):(Math.sin(s.yaw)>0?Math.PI/2:-Math.PI/2);
@@ -1056,10 +1056,10 @@ function restoreNightmare(s){
  s.nightmare={log,active:a,target,cooldown:Number.isFinite(old.cooldown)?clamp(old.cooldown,0,65):40};return s.nightmare
 }
 function resetNightmareShift(s){
- if(s.director?.dread){s.director.dread.active=null;s.director.dread.wait=Math.max(45,s.director.dread.wait)}
+ if(s.director?.dread){s.director.dread.active=null;s.director.dread.wait=Math.max(45,s.director.dread.wait);const o=s.director.dread.omens;if(o){o.active=null;o.wait=Math.max(25,o.wait)}}
  s.encounter=null;
  let n=s.nightmare||restoreNightmare(s);n.active=null;n.cooldown=40;return n}
-function nightmareAllowed(s){return !(s===state&&beyondRecording)&&!s.encounter&&!s.director?.dread?.active&&(sessionKind==='campaign'||sessionKind==='free')&&!s.driving&&!otherActive(s)&&roomAt(s.x,s.z)<0&&countyRoomAt(s.x,s.z)<0&&!s.cosmic?.active&&!s.operations?.active&&!s.director?.active?.accepted&&!s.loopActive}
+function nightmareAllowed(s){return !(s===state&&beyondRecording)&&!s.encounter&&!s.director?.dread?.active&&!s.director?.dread?.omens?.active&&(sessionKind==='campaign'||sessionKind==='free')&&!s.driving&&!otherActive(s)&&roomAt(s.x,s.z)<0&&countyRoomAt(s.x,s.z)<0&&!s.cosmic?.active&&!s.operations?.active&&!s.director?.active?.accepted&&!s.loopActive}
 function nightmareRange(i,d){return i===6?d>=38&&d<=105:d>=12&&d<=32}
 function advanceNightmare(s,dt){
  if(!Number.isFinite(dt)||dt<=0||dt>1)return '';
@@ -1404,7 +1404,7 @@ function otherBlocked(room,x,z,r){return Math.abs(x)+r>=OTHER_LIMIT||Math.abs(z)
 function otherReturnValid(o){return o&&[o.x,o.z,o.yaw].every(Number.isFinite)&&!blocked(o.x,o.z,.32)}
 function restoreOther(s){s.otherStudies=OTHER_STUDIES.map((_,i)=>[0,1,2].includes(s.otherStudies?.[i])?s.otherStudies[i]:0);otherStudyRecovery(s);s.otherLog=Array.isArray(s.otherLog)?[...new Set(s.otherLog.filter(i=>Number.isInteger(i)&&i>=0&&i<OTHER_ROOMS.length))]:[];if(!s.other)return;if(!otherActive(s)||!otherReturnValid(s.other.returnAt)||s.driving||otherBlocked(s.other.room,s.x,s.z,.32)){const p=otherReturnValid(s.other.returnAt)?s.other.returnAt:{x:0,z:-45,yaw:0};s.x=p.x;s.z=p.z;s.yaw=p.yaw;s.driving=false;s.other=null}}
 function otherGate(s){return OTHER_GATES.findIndex(p=>dist(s.x,s.z,p.x,p.z)<4)}
-function enterOther(i){if(state.driving||otherGate(state)!==i||otherActive(state)||sessionKind==='tutorial')return;state.other={room:i,returnAt:{x:state.x,z:state.z,yaw:state.yaw}};state.x=0;state.z=-30;state.yaw=0;state.loopActive=false;save();start(state)}
+function enterOther(i){if(state.driving||otherGate(state)!==i||otherActive(state)||sessionKind==='tutorial')return;const o=state.director?.dread?.omens;if(o){o.active=null;o.wait=Math.max(30,o.wait)}state.other={room:i,returnAt:{x:state.x,z:state.z,yaw:state.yaw}};state.x=0;state.z=-30;state.yaw=0;state.loopActive=false;save();start(state)}
 function leaveOther(){if(!otherActive(state))return;const p=state.other.returnAt;state.x=p.x;state.z=p.z;state.yaw=p.yaw;state.other=null;state.binocular=false;save();start(state);radio='Has regresado al condado. Las evidencias permanecen archivadas.'}
 function otherEntry(i){dialog('Umbral · The Other Side','El espacio detrás del umbral no coincide con el mapa. El vehículo quedará fuera. Puedes regresar en cualquier momento desde Pausa.',[['Cruzar el umbral',()=>enterOther(i)],['Volver a la patrulla',()=>start(state)]],'journal')}
 let otherStudyRecording=null;
@@ -1778,13 +1778,90 @@ const DREAD_EVENTS=[
  {title:'La señal de las viudas',note:'Siete luces al oeste de una estrella negra. Cada luz se apagó al pronunciar un nombre.'},
  {title:'Puertas de socorro',note:'Las puertas daban a la misma habitación. En la cama del fondo dormía el hombre que me estaba dando el aviso.'}
 ];
+// DREAD 6.1: quiet, interruptible omens share the existing director. No damage,
+// collision, teleportation, quest-state changes or forced camera movement.
+const OMENS=[
+ {title:'La respuesta anticipada',caption:'[Radio: «Unidad 404, hemos recibido su última llamada. Todavía no la ha realizado»]',duration:8,rest:38},
+ {title:'El observador del arcén',caption:'[Pasos a un lado de la carretera. Se detienen cuando miras]',duration:9,rest:48},
+ {title:'El segundo vehículo',caption:'[Un motor a tu espalda, sin indicativo de Central]',duration:8,rest:52},
+ {title:'El archivo cerrado',caption:'[Tres golpes en el interior de la comisaría. Nadie responde]',duration:7,rest:65},
+ {title:'El cartel que se repite',caption:'[El viento cesa junto a una señal repetida]',duration:9,rest:54}
+];
+function restoreOmens(v){
+ const history=Array.isArray(v?.history)?v.history.filter(e=>e&&Number.isInteger(e.kind)&&!!OMENS[e.kind]&&Number.isInteger(e.night)&&e.night>=1&&e.night<=30&&Number.isInteger(e.zone)&&!!DISTRICTS[e.zone]).slice(-12).map(({kind,night,zone})=>({kind,night,zone})):[];
+ // Save cooldown and history, but never resurrect a transient visual after reload.
+ return {history,wait:Number.isFinite(v?.wait)?clamp(v.wait,0,180):14,active:null}
+}
+function omenBlocked(s){
+ return sessionKind==='tutorial'||endlessMode()||otherActive(s)||patrolBusy(s)||!!s.encounter||!!s.nightmare?.active||!!s.director?.dread?.active||s.sanity<=30;
+}
+function omenPlacement(s,kind){
+ const yaw=s.yaw,r=s.driving?32:15,l=s.driving?11:6;
+ for(const side of [1,-1]){
+  const x=s.x+Math.sin(yaw)*r+Math.cos(yaw)*side*l,z=s.z+Math.cos(yaw)*r-Math.sin(yaw)*side*l;
+  if(blocked(x,z,.6)||roomAt(x,z)>=0||countyRoomAt(x,z)>=0||!creatureClear(s,{x,z}))continue;
+  if(kind===4){const x2=x+Math.sin(yaw)*8,z2=z+Math.cos(yaw)*8;if(blocked(x2,z2,.6)||!creatureClear(s,{x:x2,z:z2}))continue}
+  return {x,z,yaw,side}
+ }
+ return null
+}
+function omenMirror(s,a=s.director?.dread?.omens?.active){
+ if(!a||a.kind!==2||!s.driving||Math.cos(s.yaw-a.yaw)<.84||omenBlocked(s))return null;
+ const r=18+Math.max(0,4-a.age)*1.5,x=s.x-Math.sin(a.yaw)*r+Math.cos(a.yaw)*a.side*1.1,z=s.z-Math.cos(a.yaw)*r-Math.sin(a.yaw)*a.side*1.1;
+ if(blocked(x,z,.6)||!creatureClear(s,{x,z}))return null;
+ return {x,z,phantom:true}
+}
+function advanceOmen(s,dt,moved){
+ if(!Number.isFinite(dt)||dt<=0||dt>1)return '';
+ const d=s.director.dread,o=d.omens,a=o.active,station=countyRoomAt(s.x,s.z)===0&&!s.driving,inside=roomAt(s.x,s.z)>=0||countyRoomAt(s.x,s.z)>=0;
+ if(omenBlocked(s)){if(a){o.active=null;o.wait=Math.max(30,o.wait);return 'end'}return ''}
+ if(a){
+  a.age+=dt;
+  const dx=a.x-s.x,dz=a.z-s.z,f=dx*Math.sin(s.yaw)+dz*Math.cos(s.yaw),side=dx*Math.cos(s.yaw)-dz*Math.sin(s.yaw),d0=Math.hypot(dx,dz);
+  // A direct look or beam dispels the peripheral silhouette. No impact on the vehicle.
+  if(a.kind===1&&f>0&&Math.abs(side)<f*.18&&(s.driving?lights:s.flashlight))a.look+=dt;
+  else if(a.kind===1&&f>0&&Math.abs(side)<f*.12)a.look+=dt*.55;
+  else a.look=0;
+  if(a.age>=OMENS[a.kind].duration||(a.kind===1&&(a.look>=.45||d0<6||d0>60||inside))||(a.kind===2&&!omenMirror(s,a))||(a.kind===3&&!station)||(a.kind===4&&(inside||d0<5||d0>65))){o.active=null;d.wait=Math.max(d.wait,28);return 'end'}
+  return ''
+ }
+ if(inside&&!station)return '';
+ // Count only eligible gameplay, not menus or time spent on a protected operation.
+ o.wait=Math.max(0,o.wait-dt);if(o.wait>0)return '';
+ const recent=o.history.slice(-2).map(e=>e.kind),first=o.history.length===0;
+ if(!first&&!station&&moved<.001)return '';
+ const kinds=first?[0]:station?[3]:dreadSafe(s)?[0]:s.driving?[1,2,4,0]:[1,4,0];
+ for(const kind of kinds){
+  if(recent.includes(kind)||kind===2&&!s.driving||kind===3&&!station)continue;
+  let p={x:s.x+Math.cos(s.yaw)*5,z:s.z-Math.sin(s.yaw)*5,yaw:s.yaw,side:1};
+  if(kind===1||kind===4){p=omenPlacement(s,kind);if(!p)continue}
+  if(kind===2){if(!omenMirror(s,{kind:2,yaw:s.yaw,side:1,age:0}))continue}
+  o.active={...p,kind,age:0,look:0};
+  o.history.push({kind,night:residentNight(s),zone:DISTRICTS.indexOf(countyDistrict(s.x,s.z))});o.history=o.history.slice(-12);
+  o.wait=OMENS[kind].rest+Math.max(0,18-residentNight(s))*.5;
+  d.wait=Math.max(d.wait,45);s.director.cooldown=Math.max(s.director.cooldown,20);
+  return 'start'
+ }
+ o.wait=4;return ''
+}
+function omenSprites(s){
+ const a=s.director?.dread?.omens?.active;if(!a||omenBlocked(s))return [];
+ if(a.kind===1&&!blocked(a.x,a.z,.32))return [{x:a.x,z:a.z,w:2.1,h:4.7,y:0,name:'mindShadow'}];
+ if(a.kind===4){const x2=a.x+Math.sin(a.yaw)*8,z2=a.z+Math.cos(a.yaw)*8;return [{x:a.x,z:a.z,w:3.4,h:3.1,name:'ruinedBillboard'},{x:x2,z:z2,w:3.4,h:3.1,name:'ruinedBillboard'}].filter(v=>!blocked(v.x,v.z,.32))}
+ return []
+}
+function omenCue(s){
+ const a=s.director?.dread?.omens?.active;if(!a||omenBlocked(s))return null;
+ const v=clamp(Math.min(a.age/.9,(OMENS[a.kind].duration-a.age)/1.8),0,1),gain=v*v*(3-2*v);
+ return {gain,kind:a.kind,pan:a.kind===2?0:stereoPan(s,a.x,a.z),caption:OMENS[a.kind].caption}
+}
 function restoreDread(s,v){
  const trail=Array.isArray(v?.trail)?v.trail.filter(e=>e&&Number.isInteger(e.kind)&&!!DREAD_EVENTS[e.kind]&&Number.isInteger(e.zone)&&!!DISTRICTS[e.zone]&&Number.isInteger(e.night)&&e.night>=1&&e.night<=30).slice(-8).map(({kind,zone,night})=>({kind,zone,night})):[];
  const wait=Number.isFinite(v?.wait)?clamp(v.wait,0,180):60;
  let a=v?.active;
  if(!a||![a.x,a.z,a.age,a.yaw].every(Number.isFinite)||a.age<0||a.age>=9||!Number.isInteger(a.kind)||!DREAD_EVENTS[a.kind]||!Number.isInteger(a.zone)||!DISTRICTS[a.zone]||dist(s.x,s.z,a.x,a.z)>60||blocked(a.x,a.z,.5))a=null;
  else a={x:a.x,z:a.z,age:a.age,yaw:a.yaw,kind:a.kind,zone:a.zone,noticed:a.noticed===true};
- return {trail,wait,active:a}
+ return {trail,wait,active:a,omens:restoreOmens(v?.omens)}
 }
 function dreadContext(s){
  const zone=DISTRICTS.indexOf(countyDistrict(s.x,s.z)),night=residentNight(s),hour=(22+Math.floor(s.worldTime/300))%24;
@@ -1855,8 +1932,9 @@ function dreadSprites(s){
  return out
 }
 function dreadArchive(s){
- const trail=s.director?.dread?.trail||[];
- return trail.length?'\n\nOBSERVACIONES DE CARRETERA\n'+trail.slice().reverse().map(e=>'Noche '+e.night+' · '+DISTRICTS[e.zone].name+' · '+DREAD_EVENTS[e.kind].title+'\n'+DREAD_EVENTS[e.kind].note).join('\n\n'):''
+ const trail=s.director?.dread?.trail||[],omens=s.director?.dread?.omens?.history||[];
+ const extra=omens.length?'\n\nSEÑALES SIN CONTRASTAR\n'+omens.slice().reverse().map(e=>'Noche '+e.night+' · '+OMENS[e.kind].title).join('\n'):'';
+ return extra+(trail.length?'\n\nOBSERVACIONES DE CARRETERA\n'+trail.slice().reverse().map(e=>'Noche '+e.night+' · '+DISTRICTS[e.zone].name+' · '+DREAD_EVENTS[e.kind].title+'\n'+DREAD_EVENTS[e.kind].note).join('\n\n'):'')
 }
 function restoreDirector(s){
  const v=s.director,ok=v&&Number.isInteger(v.serial)&&v.serial>=0&&v.serial<1000000000;
@@ -1888,6 +1966,8 @@ function directorPanel(){if(!directorAllowed(state)){start(state);return}const d
 function tickDirector(dt,moved,velocity){
  // Noise follows footfalls or engine load, independent of the volume settings.
  if(dt>0)state.beastNoise=clamp(Math.max((state.beastNoise||0)-dt*1.6,state.driving?Math.abs(velocity)/13:moved/dt/6),0,1);
+ const omen=advanceOmen(state,dt,moved);if(omen)save();
+ if(state.director.dread.omens.active)return;
  const event=advanceDread(state,dt,moved);
  if(event){
   if(event==='seen')radio='Registro de campo · '+DREAD_EVENTS[state.director.dread.active.kind].title+'. Consulta Ecos del bestiario.';
@@ -3092,6 +3172,7 @@ function worldSprites(s){if(otherActive(s))return otherSprites(s);
  if(rain){for(const p of nearbyLamps(s)){let q=roadReflection(p);if(q)out.push({x:q.x,z:q.z,w:2.4,h:5.1,ground:true,y:.12,yaw:q.yaw,name:'wetGlint'})}}
  for(const p of nearbyLamps(s)){if(dist(p.x,p.z,s.x,s.z)<24){out.push({x:p.x,z:p.z,h:.9,w:.9,y:p.y-.45,name:'lampHalo'});if(!REDUCE_MOTION.matches&&p.warm){let t=s.worldTime||0;out.push({x:p.x+Math.sin(t*1.1+p.z)*.65,z:p.z+Math.cos(t*.8+p.x)*.5,h:.23,w:.23,y:p.y-.1+Math.sin(t*1.7)*.35,name:'moth'})}}}
  if(s.director?.dread?.active)out.push(...dreadSprites(s));
+ out.push(...omenSprites(s));
  for(let g of OTHER_GATES)if(sessionKind!=='tutorial'&&dist(s.x,s.z,g.x,g.z)<65)out.push({x:g.x,z:g.z,h:4.1,w:3.4,name:'otherPortal'});
  return out;
 }
@@ -3135,7 +3216,8 @@ function windshield(g,w,h,s){
 function rearTraffic(s){
  const co=Math.cos(s.yaw),si=Math.sin(s.yaw),cars=trafficAt(s),a=s.operations?.active;
  if(a?.kind===0&&a.stage===1)cars.push({x:384,z:a.targetZ});
- return cars.map(c=>{const x=c.x-s.x,z=c.z-s.z;return {side:x*co-z*si,depth:-x*si-z*co}})
+ const ghost=omenMirror(s);if(ghost)cars.push(ghost);
+ return cars.map(c=>{const x=c.x-s.x,z=c.z-s.z;return {side:x*co-z*si,depth:-x*si-z*co,phantom:c.phantom===true}})
  .filter(c=>c.depth>1&&c.depth<60&&Math.abs(c.side)<c.depth*.7).sort((a,b)=>b.depth-a.depth)
 }
 let lastMirrorKey=null;
@@ -3150,7 +3232,7 @@ function dashTelemetry(s){
  for(const c of cars){
   const px=347+Math.round(c.side/c.depth*68),size=Math.min(12,Math.ceil(45/c.depth)),y=46+size;
   g.fillStyle='#0a1119';g.fillRect(px-size,y-size,size*2,size+1);
-  g.fillStyle='#f0da9a';for(const dir of [-1,1])g.fillRect(px+dir*size-1,y-2,2,2)
+  g.fillStyle=c.phantom?'#b8b2cd':'#f0da9a';for(const dir of [-1,1])g.fillRect(px+dir*size-1,y-2,2,2)
  }
  g.fillStyle='#dfbf81';g.font='7px monospace';g.fillText('RETROVISOR  /  '+(speed<0?'R':'D')+'  '+(surface==='field'?'TIERRA':surface==='gravel'?'GRAVA':rain?'MOJADO':'SECO'),292,42);
  if(innerWidth>1110&&!coarsePointer.matches)$('rearView').getContext('2d').drawImage(g.canvas,288,33,119,33,0,0,119,33)
@@ -3331,13 +3413,15 @@ function adaptiveSoundProfile(s,playing,driving,inside,velocity){
  if(realm){silence=.45;caption='[Resonancia sin origen]';if(otherStudyRecording&&otherStudyRecording.i===s.other.room){let p=OTHER_STUDIES[s.other.room];pan=stereoPan(s,p.x,-17.8);silence=.27;radioLevel=(Math.floor(otherStudyRecording.progress*4)%2===0)?.018:0;dread=Math.max(dread,.60);caption=['[Silencio entre pulsos del encuadre]','[Pulsos de una frecuencia futura]','[Oscilación del campo magnético]'][s.other.room]}}
  const cue=!realm&&!op&&!cosmic&&!dir?.accepted&&!echo?dreadAudioCue(s):null;
  if(cue){silence=Math.min(silence,1-.58*cue.gain);dread=Math.max(dread,.66*cue.gain);pan=cue.pan;radioLevel=Math.max(radioLevel,.012*cue.gain);if(cue.gain>.2)caption=cue.caption}
+ const omen=!realm&&!op&&!cosmic&&!dir?.accepted&&!echo?omenCue(s):null;
+ if(omen){silence=Math.min(silence,1-.70*omen.gain);dread=Math.max(dread,.80*omen.gain);pan=omen.pan;radioLevel=Math.max(radioLevel,(omen.kind===0?.040:.018)*omen.gain);if(omen.gain>.12)caption=omen.caption}
  const sweep=driving&&rain&&!realm?Math.pow(wiperPhase(phase),5)*.023:0;
  if(inside)pan*=.5;
  return {silence,dread,pan,engine,sputter,radio:radioLevel,wiper:sweep,caption}
 }
 function setAdaptiveAudio(value){adaptiveAudio=!!value;audioSettings()}
 function setSoundCaptions(value){soundCaptions=!!value;audioSettings();if(!soundCaptions)$('soundCaption').hidden=true}
-function updateSoundCaption(p,playing){const el=$('soundCaption');el.hidden=!playing||!soundCaptions||!p.caption;el.textContent=el.hidden?'':p.caption}
+function updateSoundCaption(p,playing){const el=$('soundCaption');const cue=playing&&omenCue(state),caption=p.caption||(cue&&cue.gain>.12?cue.caption:'');el.hidden=!playing||!soundCaptions||!caption;el.textContent=el.hidden?'':caption}
 function radioBurst(now,distorted){const g=mix.radio.gain.gain;g.cancelScheduledValues(now);g.setValueAtTime(.043,now);g.setTargetAtTime(0,now+.08,.045);if(distorted){g.setValueAtTime(.035,now+.26);g.setTargetAtTime(0,now+.32,.10)}else{g.setValueAtTime(.022,now+.18);g.setTargetAtTime(0,now+.22,.06)}}
 function readAudioSettings(){try{const p=JSON.parse(localStorage.getItem(AUDIO_KEY));if(p&&Number.isFinite(p.volume))volume=clamp(p.volume,0,1);if(p&&typeof p.muted==='boolean')muted=p.muted;if(p&&typeof p.scoreEnabled==='boolean')scoreEnabled=p.scoreEnabled;if(p&&typeof p.adaptiveAudio==='boolean')adaptiveAudio=p.adaptiveAudio;if(p&&typeof p.soundCaptions==='boolean')soundCaptions=p.soundCaptions;for(const k of Object.keys(faders))if(Number.isFinite(p?.faders?.[k]))faders[k]=clamp(p.faders[k],0,1)}catch{}}
 function audioSettings(){try{localStorage.setItem(AUDIO_KEY,JSON.stringify({volume,muted,scoreEnabled,adaptiveAudio,soundCaptions,faders}))}catch{}}
@@ -3368,7 +3452,7 @@ let lastSoundUpdate=-Infinity;
 function soundFrame(t){
  if(!mix||audio.state!=='running')return;if(t-lastSoundUpdate<30)return;lastSoundUpdate=t;
  const play=mode==='play'&&state,drive=play&&state.driving,inside=play&&(roomAt(state.x,state.z)>=0||countyRoomAt(state.x,state.z)>=0);
- const ratio=drive?Math.min(1,Math.abs(speed)/17):0,p=adaptiveSoundProfile(state,play,drive,inside,speed);
+ const ratio=drive?Math.min(1,Math.abs(speed)/17):0,p=adaptiveSoundProfile(state,play,drive,inside,speed),omen=play&&adaptiveAudio?omenCue(state):null;
  const surface=drive?roadCondition(state.x,state.z):'paved',bump=surface==='paved'?0:surface==='field'?1:.55;
  const rpm=43+ratio*86+(drive?Math.sin(state.worldTime*14)*(.4+bump*ratio*3):0);
  smooth(mix.engine.osc.frequency,rpm);smooth(mix.engine.gain.gain,drive?(.085+ratio*.075)*p.engine:0);
@@ -3381,14 +3465,14 @@ function soundFrame(t){
  const ghost=play&&!otherActive(state)&&!storyActive()&&!endlessMode()?encounterVisual(state):null,ghostStrength=ghost?clamp(1-dist(state.x,state.z,ghost.x,ghost.z)/36,0,1)*.65:0;const strength=Math.max(clamp(1-d/24,0,1),ghostStrength,play?mindVisual(state)*.38:0,play&&otherActive(state)?.24:0);
  const zone=play?ambientZone(state):6,notes=play?acousticProfile(state):ZONE_SOUNDS[zone],phase=play?state.worldTime:0;
  for(let i=0;i<3;i++){smooth(mix.score[i].osc.frequency,notes[i]*(i===2?1+.004*Math.sin(phase*.28):1),.6);smooth(mix.score[i].gain.gain,play&&scoreEnabled?(inside?.011:.018)*(1+.23*Math.sin(phase*.23+i*2))*(1+strength*.4)*p.silence:0,.4)}
- smooth(mix.zone.filter.frequency,notes[3],.4);smooth(mix.zone.gain.gain,play?(inside?.018:.012)*p.silence:0,.5);smooth(mix.whisper.filter.frequency,680+120*Math.sin(phase*.31),.35);smooth(mix.whisper.gain.gain,play&&gearRecording?.022:play&&strength>.35?strength*.016*(.55+.45*Math.sin(phase*.87)):0,.25);
+ smooth(mix.zone.filter.frequency,notes[3],.4);smooth(mix.zone.gain.gain,play?(inside?.018:.012)*p.silence:0,.5);smooth(mix.whisper.filter.frequency,omen?.kind===3?290:680+120*Math.sin(phase*.31),.35);const omenFoot=omen&&(omen.kind===1||omen.kind===3)?omen.gain*.038*Math.pow(Math.max(0,Math.sin(phase*(omen.kind===3?5:7))),5):0;smooth(mix.whisper.gain.gain,play&&gearRecording?.022:Math.max(omenFoot,play&&strength>.35?strength*.016*(.55+.45*Math.sin(phase*.87)):0),.15);
  const beast=play?creatureSound(state):null,bs=beast?BEAST_SOUND[beast.i]:null,bv=beast?beast.strength:0;if(bs){if(lastCreatureVoice!==beast.i){mix.beastLow.osc.type=bs.wave;lastCreatureVoice=beast.i}let p=phase*bs.rate*2*Math.PI;smooth(mix.beastLow.osc.frequency,bs.f*(1+.025*Math.sin(p)),.17);smooth(mix.beastHigh.osc.frequency,bs.upper*(1+.035*Math.sin(p*.73)),.17);smooth(mix.beastTexture.filter.frequency,bs.filter,.25);for(const v of [mix.beastLow,mix.beastHigh,mix.beastTexture])if(v.pan)smooth(v.pan.pan,beast.pan,.15);smooth(mix.beastLow.gain.gain,bv*.064*(.8+.2*Math.sin(p)),.20);smooth(mix.beastHigh.gain.gain,bv*.024*(.7+.3*Math.cos(p*.83)),.20);smooth(mix.beastTexture.gain.gain,bv*.045*(.75+.25*Math.sin(p*.5)),.25)}else{for(const v of [mix.beastLow,mix.beastHigh,mix.beastTexture])smooth(v.gain.gain,0,.2);lastCreatureVoice=-1}
- smooth(mix.regionTexture.filter.frequency,notes[3]*.71,.4);smooth(mix.regionTexture.gain.gain,play?(inside?.006:.012)*p.silence:0,.5);if(mix.whisper.pan)smooth(mix.whisper.pan.pan,beast?beast.pan:0,.35);
+ smooth(mix.regionTexture.filter.frequency,notes[3]*.71,.4);smooth(mix.regionTexture.gain.gain,play?(inside?.006:.012)*p.silence:0,.5);if(mix.whisper.pan)smooth(mix.whisper.pan.pan,beast?beast.pan:omen?omen.pan:0,.35);
  smooth(mix.entity.gain.gain,strength*.085);smooth(mix.pulse.gain.gain,strength*(.025+.016*Math.sin(t*.0016)));
  {let pan=a?stereoPan(state,a.x,a.z):ghost?stereoPan(state,ghost.x,ghost.z):0;for(const v of [mix.entity,mix.pulse])if(v.pan)smooth(v.pan.pan,pan)}
  smooth(mix.dreadBed.osc.frequency,33+7*p.dread,.4);smooth(mix.dreadBed.gain.gain,play&&scoreEnabled?p.dread*.035:0,.4);if(mix.dreadBed.pan)smooth(mix.dreadBed.pan.pan,p.pan,.25);
  smooth(mix.radioInterference.filter.frequency,1550+Math.sin(phase*.9)*280,.2);smooth(mix.radioInterference.gain.gain,play?p.radio*(.65+.35*Math.sin(phase*1.7)):0,.15);
- smooth(mix.mechanical.gain.gain,play?p.sputter*(.55+.45*Math.sin(phase*7)):0,.08);smooth(mix.wiper.gain.gain,play?p.wiper:0,.06);
+ smooth(mix.mechanical.gain.gain,play?Math.max(p.sputter*(.55+.45*Math.sin(phase*7)),omen?.kind===2?omen.gain*.026*(.8+.2*Math.sin(phase*5)):0):0,.08);smooth(mix.wiper.gain.gain,play?p.wiper:0,.06);
  // Beats converge as the player aligns both bearings. No new nodes per frame.
  const op=play&&state.operations?.active;
  const reception=op?.kind===3&&op.stage<2?receiver(state,op):null;

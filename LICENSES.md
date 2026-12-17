@@ -26,3 +26,5 @@ Los cuatro nuevos ecos utilizan combinaciones y transformaciones de los sprites 
 La arquitectura elevada, remates de fachadas y perfiles de niebla e iluminación de Beyond 6.0 son código original de esta ampliación. Reutilizan materiales procedimentales existentes, sin añadir imágenes, modelos o sonidos de terceros.
 
 Los detalles de las 64 poses del bestiario y las 290 piezas de mobiliario escénico se han realizado mediante código y materiales propios del motor. El nuevo perfil acústico utiliza los osciladores y filtros existentes, sin muestras, voces o música externas.
+
+Dread 6.1 reutiliza sprites y materiales originales del motor y modula la síntesis previa. Textos de radio, subtítulos y secuencias originales escritos para el proyecto; no contiene voz interpretada, grabaciones ni recursos de terceros.
