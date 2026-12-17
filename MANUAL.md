@@ -92,3 +92,6 @@ La niebla cambia gradualmente con la región, el clima y la cordura. Cada dimens
 
 ### Conducción y ambiente (pulido 6.0)
 Al soltar el acelerador, la unidad conserva más impulso sobre asfalto que sobre campo; usa Espacio o el freno del mando con antelación, especialmente bajo lluvia. Para cambiar el sentido, mantén la orden contraria hasta que el vehículo se detenga y comience a desplazarse en el otro sentido. Los nuevos libros, consolas, velas e instrumentos visibles son decoración; las pruebas investigables conservan sus balizas. El director atenúa gradualmente el sonido durante algunas apariciones y muestra subtítulos ambientales si están activos.
+
+### Señales de Blackwood (Dread 6.1)
+Las señales ambientales son opcionales y no constituyen nuevos avisos obligatorios. Pueden desaparecer cuando las observas o cambias de rumbo; no detengas la patrulla en una posición peligrosa para seguirlas. Se registran como señales sin contrastar en Ecos del bestiario. El subtitulado ambiental y el audio adaptativo se ajustan por separado. Los carteles repetidos son apariciones visuales, no cambios físicos del mapa.
