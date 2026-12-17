@@ -1,5 +1,12 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Beyond the Blackwood 6.0 — pulido de juego
+- Anatomía expresiva en 64 fotogramas del bestiario; mayor legibilidad del eco EMF.
+- 290 detalles ambientales en once interiores, sin nuevos obstáculos.
+- Conducción progresiva, inversión de marcha tras detenerse e inercia por superficie.
+- Silencios y cuatro subtítulos vinculados al director; nuevas pruebas de regresión.
+- Aceptación y publicación PENDIENTES.
+
 ## Beyond the Blackwood 6.0 — acabado atmosférico
 - Arquitectura imposible elevada y perfiles de color diferenciados en las tres dimensiones.
 - Niebla regional localizada, luces próximas acotadas y remates de cuatro fachadas.

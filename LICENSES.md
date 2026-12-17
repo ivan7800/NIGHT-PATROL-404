@@ -24,3 +24,5 @@ Las diligencias de custodia y vigilancia contienen textos, lógica y efectos ac�
 Los cuatro nuevos ecos utilizan combinaciones y transformaciones de los sprites procedimentales existentes, lógica original y síntesis acústica del juego. No se importan imágenes, voces ni recursos externos.
 
 La arquitectura elevada, remates de fachadas y perfiles de niebla e iluminación de Beyond 6.0 son código original de esta ampliación. Reutilizan materiales procedimentales existentes, sin añadir imágenes, modelos o sonidos de terceros.
+
+Los detalles de las 64 poses del bestiario y las 290 piezas de mobiliario escénico se han realizado mediante código y materiales propios del motor. El nuevo perfil acústico utiliza los osciladores y filtros existentes, sin muestras, voces o música externas.

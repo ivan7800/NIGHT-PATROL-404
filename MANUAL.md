@@ -89,3 +89,6 @@ Documenta la entidad base y el expediente de contexto correspondiente, abre Paus
 
 ### Atmósfera del condado y del Otro Lado
 La niebla cambia gradualmente con la región, el clima y la cordura. Cada dimensión presenta una silueta y luz propias. Las construcciones suspendidas son motivos escénicos, no rutas transitables; utiliza las avenidas, cámaras y balizas existentes. Ajusta el brillo y la reducción de movimiento desde Configuración de servicio si necesitas mayor visibilidad.
+
+### Conducción y ambiente (pulido 6.0)
+Al soltar el acelerador, la unidad conserva más impulso sobre asfalto que sobre campo; usa Espacio o el freno del mando con antelación, especialmente bajo lluvia. Para cambiar el sentido, mantén la orden contraria hasta que el vehículo se detenga y comience a desplazarse en el otro sentido. Los nuevos libros, consolas, velas e instrumentos visibles son decoración; las pruebas investigables conservan sus balizas. El director atenúa gradualmente el sonido durante algunas apariciones y muestra subtítulos ambientales si están activos.

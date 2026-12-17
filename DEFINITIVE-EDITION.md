@@ -86,3 +86,5 @@ DEV9 exact-head CI completed successfully (49631437417). DEV10 native and device
 
 ## Continuación independiente: Beyond the Blackwood 6.0
 El desarrollo en [beyond-blackwood-6](https://github.com/ivan7800/NIGHT-PATROL-404/tree/beyond-blackwood-6) se registra en [BEYOND-BLACKWOOD.md](BEYOND-BLACKWOOD.md) y [PR 30](https://github.com/ivan7800/NIGHT-PATROL-404/pull/30). La evidencia de la 5.0 no certifica automáticamente la 6.0. La aceptación y publicación de 6.0 están PENDIENTES; GOLD está BLOQUEADO por las validaciones independientes y físicas.
+
+El control de aceptación de la expansión 6.0 se mantiene en [qa/BEYOND-ACCEPTANCE.md](qa/BEYOND-ACCEPTANCE.md), con evidencia por commit y requisitos físicos pendientes. No equivale al certificado de la 5.0.

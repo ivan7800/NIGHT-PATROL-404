@@ -756,7 +756,7 @@ function countyRoomGeometry(p){
    for(let j=0;j<3;j++)put(2.3+j*.31,1.59,d*.25,.27,.15,.38,wood);
   }
  }
- definitiveSetDressing(p,put);wingPartitions(p,put);
+ definitiveSetDressing(p,put);wingPartitions(p,put);personalSetDressing(p,put);
  const ep=interiorEvidence(p);put(ep.x-p.x,.1,ep.z-p.z,.55,.2,.55,amber);
  return out;
 }
@@ -851,6 +851,41 @@ function definitiveSetDressing(p,put){
   box(0,h+2.85,1.8,1.44,.55,.28,brass);
   for(let i=0;i<5;i++)box(-w*.30+i*w*.15,2.10,back,.53,.53,.10,i===2?brass:green);
   break;
+ }
+}
+// Period-specific props attached to walls or resting on the existing furniture.
+// These are scenic meshes, not interactable evidence, and never extend collision bounds.
+function personalSetDressing(p,put){
+ const {w,d,h,kind}=p,metal=[.25,.32,.34],paper=[.83,.77,.58],warm=[.52,.38,.20],black=[.12,.16,.17],green=[.33,.58,.43],red=[.54,.22,.19];
+ const box=(x,y,z,ww,hh,dd,c,mat=null)=>put(x,y,z,ww,hh,dd,c,false,mat);
+ const shelf=(x,z)=>{box(x,2.1,z,.16,.1,1.25,metal);box(x,2.38,z,.10,.46,1.1,black);for(let j=0;j<5;j++)box(x-Math.sign(x)*.065,2.38,z-.44+j*.22,.035,.32,.13,j%2?paper:warm)};
+ // Side wall shelving stays inside the wall envelope, above head/shoulder level.
+ for(const side of [-1,1])shelf(side*(w/2-.23),d*.30);
+ const deskX=w/2-1.05,z=-d*.17;
+ if(['station','lab','observatory','relay','records','cabin','house'].includes(kind)){
+  for(const side of [-1,1]){
+   let x=side*deskX;
+   if(['station','lab','relay'].includes(kind)){
+    box(x,1.38,z-.60,.52,.33,.41,black);box(x,1.42,z-.38,.39,.11,.025,green);
+    for(let j=0;j<3;j++)box(x-.15+j*.15,1.31,z-.375,.065,.045,.03,j===2?red:paper);
+    box(x,1.71,z-.64,.035,.55,.035,metal);
+   }else if(kind==='observatory'){
+    box(x,1.31,z+.55,.60,.22,.46,black);box(x,1.44,z+.55,.38,.035,.38,paper);
+    for(let j=0;j<4;j++)box(x-.13+j*.09,1.46,z+.55,.025,.02,.20,metal);
+   }else{
+    box(x,1.27,z+.62,.48,.14,.56,warm,'wood');box(x,1.36,z+.62,.44,.03,.51,paper);
+    for(let j=0;j<3;j++)box(x,1.385,z+.46+j*.14,.31,.012,.026,black)
+   }
+  }
+ }else if(kind==='ward'){
+  for(const side of [-1,1])for(let q=-d/2+2;q<d/2-2;q+=3.4){
+   let x=side*deskX;box(x,1.03,q+.28,1.23,.10,1.05,green);box(x,1.10,q+.68,1.22,.04,.08,paper);
+   box(x-side*.62,1.34,q-1.02,.08,.28,.28,paper)
+  }
+ }else if(kind==='chapel'||kind==='crypt'){
+  for(const side of [-1,1])for(let j=0;j<3;j++){let x=side*(w/2-.25),q=-d*.27+j*d*.27;box(x,1.94,q,.14,.30,.32,warm);box(x,2.15,q,.11,.16,.12,paper)}
+ }else if(kind==='service'){
+  for(let j=0;j<5;j++){let z=-d*.35+j*d*.11;box(-deskX,1.78,z,.55,.21,.19,metal);box(-deskX,1.91,z,.42,.045,.16,j%2?red:paper)}
  }
 }
 const COUNTY_ROOM_GEOMETRY=COUNTY_INTERIORS.flatMap(countyRoomGeometry);
@@ -1065,7 +1100,7 @@ function nightmareSprites(s){const a=s.nightmare?.active;if(!a||!nightmareAllowe
    for(let j=-1;j<=1;j++)add(a.x+j*2.7,a.z-j*.6,2.4,p.h*(1+.15*Math.abs(j)),.4+(REDUCE_MOTION.matches?0:.18*Math.sin(t*2+j)),beastFrame(a.i,t+Math.abs(j)*.4,REDUCE_MOTION.matches));
    add(a.x,a.z,2.1,2.1,4.2,'signal')
   }else if(a.i===5){
-   add(a.x,a.z,p.w*1.1,p.h*1.2,.3,name);add(a.x+2.2,a.z-.8,2.1,3.8,.7,'mindShadow');add(a.x-2.2,a.z+.8,1.8,1.8,2.3,'signal')
+   add(a.x,a.z,p.w*1.48,p.h*1.45,.3,name);add(a.x+2.2,a.z-.8,2.1,3.8,.7,'mindShadow');add(a.x-2.2,a.z+.8,1.8,1.8,2.3,'signal')
   }else{
    add(a.x,a.z,p.w*(a.phase===1?1.5:.92),p.h*(a.phase===1?1.3:1),.2,name);
    if(a.phase===1){add(a.x-5,a.z+1,4,8,1,'ruinArch');add(a.x+5,a.z+1,4,8,1,'ruinArch')}
@@ -2600,6 +2635,16 @@ for(let i=0;i<BESTIARY.length;i++)for(let f=0;f<8;f++)tile('beast'+i+'Frame'+f,(
   // Living aperture: concentric rings, an opening that expands and contracts.
   let rx=13+b*4,ry=10+c*3;oval(32,32,31,30,dark);oval(32,32,27,26,mid);for(let j=0;j<14;j++){let a=j*Math.PI/7;limb([[32+Math.cos(a)*27,32+Math.sin(a)*26],[32+Math.cos(a+.1)*21,32+Math.sin(a+.1)*20],[32+Math.cos(a)*(rx+4),32+Math.sin(a)*(ry+4)]],2,edge)}oval(32,32,rx+5,ry+5,dark);oval(32,32,rx+2,ry+2,edge);oval(32,32,rx,ry,'#141921');for(let j=0;j<11;j++){let a=j*2*Math.PI/11;oval(32+Math.cos(a)*(rx+3),32+Math.sin(a)*(ry+3),1.3,2,mid)}oval(32,32,3,4,'#3b273a')
  }
+ // Distinct facial expression and anatomy, baked into the original eight frames.
+ // The marks follow each pose; no additive flashing or extra atlas allocation.
+ if(i===0){let x=32+b*2,y=10+c;limb([[x-5,y+3],[x-3,y+6],[x+1,y+7],[x+4,y+3]],1,edge);rect(x-1,y+4,2,4,dark)}
+ else if(i===1){let y=30+b*2;for(let j=0;j<5;j++){let x=23+j*4;rect(x,y+5+Math.abs(j-2),2,3,dark);rect(x,y+5+Math.abs(j-2),1,1,edge)}}
+ else if(i===2){for(let j=0;j<3;j++){let x=12+j*20,y=17+Math.sin(phase+j*1.6)*3;rect(x-6,y-7,3,2,edge);rect(x+3,y-7,3,2,edge);for(let k=0;k<3;k++)rect(x-3+k*3,y+7,1,2,edge)}}
+ else if(i===3){for(let v of [-1,1]){limb([[32+v*3,9+c],[32+v*6,11+c],[32+v*3,12+c]],1,mid);for(let j=0;j<3;j++)rect(32+v*(15+b*2+j),47+j,1,3,edge)}rect(27,27,6,3,'#55434a')}
+ else if(i===4){for(let j=0;j<3;j++){let x=11+j*20+Math.sin(phase+j*2.1)*2,y=10+Math.cos(phase+j*2.1)*3;rect(x-4,y-2,2,1,edge);rect(x+2,y-2,2,1,edge);limb([[x-2,y+4],[x,y+6],[x+2,y+4]],1,mid)}}
+ else if(i===5){for(let j=0;j<9;j++){let a=j*Math.PI*2/9,v=a+Math.sin(phase+j)*.11;let x=32+Math.cos(v)*28,y=32+Math.sin(v)*28;rect(x-1,y-1,2,2,eye)}for(let j=0;j<5;j++){let a=j*1.26;rect(32+Math.cos(a)*11,31+Math.sin(a)*11,2,1,edge)}}
+ else if(i===6){for(let j=0;j<5;j++){let y=26+j*5;rect(30+(j%2),y,3,2,dark);rect(30+(j%2),y+2,2,1,edge)}}
+ else {let rx=13+b*4,ry=10+c*3;for(let j=0;j<12;j++){let a=j*Math.PI/6;limb([[32+Math.cos(a)*(rx+4),32+Math.sin(a)*(ry+4)],[32+Math.cos(a)*(rx+1),32+Math.sin(a)*(ry+1)]],1.5,eye)}}
 });
  tile('otherPortal',()=>{poly([[4,63],[4,20],[13,7],[32,1],[51,7],[60,20],[60,63],[49,63],[49,24],[41,14],[32,11],[23,14],[15,24],[15,63]],'#71627c');poly([[16,62],[16,25],[24,15],[32,12],[40,15],[48,25],[48,62]],'#221c33');for(let y=18;y<63;y+=4)rect(21+(y%7),y,20,1,'#655276')});
  tile('otherMonolith',()=>{poly([[4,60],[15,13],[37,2],[60,55],[46,63],[22,47]],'#292639');poly([[15,13],[37,2],[41,48],[22,47]],'#5a4d66');for(let y=15;y<45;y+=4)rect(25,y,9,1,'#b4a1bf')});
@@ -3060,11 +3105,15 @@ function driveStep(s,v,throttle,steer,brake,dt,wet){
  const surface=roadCondition(s.x,s.z),road=surface==='paved',field=surface==='field';
  const grip=(road?1:field?.63:.8)*(wet?(road?.88:.78):1);
  const cap=Math.min(directorSpeedLimit(s),road?17:field?8:12.5);
- const target=brake?0:throttle*(throttle<0?Math.min(7,cap):cap);
- const slowing=brake||v*target<0;
- const rate=slowing?24*grip:!throttle?(road?5:field?10:7):Math.abs(v)>Math.abs(target)?12:grip*(10.5-3*Math.min(1,Math.abs(v)/17));
+ const requested=brake?0:clamp(throttle,-1,1)*(throttle<0?Math.min(7,cap):cap);
+ // Reversing requires a complete stop; throttle does not immediately switch direction.
+ const reversing=v*requested<0&&Math.abs(v)>.04,target=reversing?0:requested;
+ const ratio=Math.min(1,Math.abs(v)/17);
+ // Rolling drag and progressive brake response: coasting retains momentum on asphalt.
+ const rate=brake||reversing?(17+5*ratio)*grip:!throttle?(road?2.8:field?6.6:4.7)+ratio*1.4:Math.abs(v)>Math.abs(target)?12:grip*(8.4-3.1*ratio);
  const next=v+clamp(target-v,-dt*rate,dt*rate);
- const yaw=clamp(steer,-1,1)*clamp(next/4,-1,1)*dt*(1.60-.52*Math.min(1,Math.abs(next)/17))*(.67+.33*grip);
+ const turn=clamp(steer,-1,1),progressive=turn*(.75+.25*Math.abs(turn));
+ const yaw=progressive*clamp(next/4,-1,1)*dt*(1.60-.68*Math.min(1,Math.abs(next)/17))*(.55+.45*grip);
  return {speed:next,yaw}
 }
 function wiperPhase(t){
@@ -3257,6 +3306,13 @@ function mountMixer(){
   }
  }
 }
+// Director cue rises and falls within the existing nine-second event, without new audio nodes.
+function dreadAudioCue(s){
+ const a=s.director?.dread?.active;
+ if(!a||patrolBusy(s)||!Number.isFinite(a.age))return null;
+ const shape=clamp(Math.min(a.age/1.6,(9-a.age)/2.6),0,1),gain=shape*shape*(3-2*shape);
+ return {gain,pan:stereoPan(s,a.x,a.z),caption:['[Tres respiraciones junto a la carretera]','[Oleaje donde no hay agua]','[Un tono bajo atraviesa el viento]','[Golpes detrás de puertas sin habitación]'][a.kind]};
+}
 function adaptiveSoundProfile(s,playing,driving,inside,velocity){
  const neutral={silence:1,dread:0,pan:0,engine:1,sputter:0,radio:0,wiper:0,caption:''};
  if(!playing||!s||!adaptiveAudio)return neutral;
@@ -3273,6 +3329,8 @@ function adaptiveSoundProfile(s,playing,driving,inside,velocity){
  if(op?.kind>=4&&(op.kind===4&&op.stage===1||op.kind===5&&op.stage===0)){const f=FIELD_OPERATIONS[op.kind];if(dist(s.x,s.z,f.points[op.stage].x,f.points[op.stage].z)<8){pan=stereoPan(s,f.focus.x,f.focus.z);silence=.65;dread=Math.max(dread,.35);caption=op.kind===4?'[Interferencia en el encuadre]':'[El ruido exterior se apaga durante la vigilancia]'}}
  const echo=s.nightmare?.active;if(echo&&contextForm(echo.i)&&nightmareAllowed(s)){pan=stereoPan(s,echo.x,echo.z);dread=Math.max(dread,.56);silence=echo.i===7?.30:.65;radioLevel=echo.i===2?.016*(1+Math.sin(phase*7)*.5):echo.i===5&&s.gear==='emf'?.018:0;caption=({1:'[Chapoteo irregular]',2:'[Tres pulsos sin origen]',5:'[Interferencia del detector]',7:'[Silencio ante la abertura]'})[echo.i]}
  if(realm){silence=.45;caption='[Resonancia sin origen]';if(otherStudyRecording&&otherStudyRecording.i===s.other.room){let p=OTHER_STUDIES[s.other.room];pan=stereoPan(s,p.x,-17.8);silence=.27;radioLevel=(Math.floor(otherStudyRecording.progress*4)%2===0)?.018:0;dread=Math.max(dread,.60);caption=['[Silencio entre pulsos del encuadre]','[Pulsos de una frecuencia futura]','[Oscilación del campo magnético]'][s.other.room]}}
+ const cue=!realm&&!op&&!cosmic&&!dir?.accepted&&!echo?dreadAudioCue(s):null;
+ if(cue){silence=Math.min(silence,1-.58*cue.gain);dread=Math.max(dread,.66*cue.gain);pan=cue.pan;radioLevel=Math.max(radioLevel,.012*cue.gain);if(cue.gain>.2)caption=cue.caption}
  const sweep=driving&&rain&&!realm?Math.pow(wiperPhase(phase),5)*.023:0;
  if(inside)pan*=.5;
  return {silence,dread,pan,engine,sputter,radio:radioLevel,wiper:sweep,caption}
@@ -3325,7 +3383,7 @@ function soundFrame(t){
  for(let i=0;i<3;i++){smooth(mix.score[i].osc.frequency,notes[i]*(i===2?1+.004*Math.sin(phase*.28):1),.6);smooth(mix.score[i].gain.gain,play&&scoreEnabled?(inside?.011:.018)*(1+.23*Math.sin(phase*.23+i*2))*(1+strength*.4)*p.silence:0,.4)}
  smooth(mix.zone.filter.frequency,notes[3],.4);smooth(mix.zone.gain.gain,play?(inside?.018:.012)*p.silence:0,.5);smooth(mix.whisper.filter.frequency,680+120*Math.sin(phase*.31),.35);smooth(mix.whisper.gain.gain,play&&gearRecording?.022:play&&strength>.35?strength*.016*(.55+.45*Math.sin(phase*.87)):0,.25);
  const beast=play?creatureSound(state):null,bs=beast?BEAST_SOUND[beast.i]:null,bv=beast?beast.strength:0;if(bs){if(lastCreatureVoice!==beast.i){mix.beastLow.osc.type=bs.wave;lastCreatureVoice=beast.i}let p=phase*bs.rate*2*Math.PI;smooth(mix.beastLow.osc.frequency,bs.f*(1+.025*Math.sin(p)),.17);smooth(mix.beastHigh.osc.frequency,bs.upper*(1+.035*Math.sin(p*.73)),.17);smooth(mix.beastTexture.filter.frequency,bs.filter,.25);for(const v of [mix.beastLow,mix.beastHigh,mix.beastTexture])if(v.pan)smooth(v.pan.pan,beast.pan,.15);smooth(mix.beastLow.gain.gain,bv*.064*(.8+.2*Math.sin(p)),.20);smooth(mix.beastHigh.gain.gain,bv*.024*(.7+.3*Math.cos(p*.83)),.20);smooth(mix.beastTexture.gain.gain,bv*.045*(.75+.25*Math.sin(p*.5)),.25)}else{for(const v of [mix.beastLow,mix.beastHigh,mix.beastTexture])smooth(v.gain.gain,0,.2);lastCreatureVoice=-1}
- smooth(mix.regionTexture.filter.frequency,notes[3]*.71,.4);smooth(mix.regionTexture.gain.gain,play?(inside?.006:.012):0,.5);if(mix.whisper.pan)smooth(mix.whisper.pan.pan,beast?beast.pan:0,.35);
+ smooth(mix.regionTexture.filter.frequency,notes[3]*.71,.4);smooth(mix.regionTexture.gain.gain,play?(inside?.006:.012)*p.silence:0,.5);if(mix.whisper.pan)smooth(mix.whisper.pan.pan,beast?beast.pan:0,.35);
  smooth(mix.entity.gain.gain,strength*.085);smooth(mix.pulse.gain.gain,strength*(.025+.016*Math.sin(t*.0016)));
  {let pan=a?stereoPan(state,a.x,a.z):ghost?stereoPan(state,ghost.x,ghost.z):0;for(const v of [mix.entity,mix.pulse])if(v.pan)smooth(v.pan.pan,pan)}
  smooth(mix.dreadBed.osc.frequency,33+7*p.dread,.4);smooth(mix.dreadBed.gain.gain,play&&scoreEnabled?p.dread*.035:0,.4);if(mix.dreadBed.pan)smooth(mix.dreadBed.pan.pan,p.pan,.25);
