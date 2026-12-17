@@ -231,8 +231,11 @@ body[data-steady=yes] #lightwash{animation:none;opacity:.28}
  #tools button{font-size:clamp(10px,.87vw,12px)}
  #volumeControl{grid-column:span 2}
 }
-#rearView{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:188px;height:53px;image-rendering:pixelated;box-shadow:0 3px 8px #0008;border:3px solid #253239}
-@media(max-width:1110px),(pointer:coarse){#rearView{display:none}}
+#rearColumn{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+#rearView{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:252px;aspect-ratio:3/1;image-rendering:pixelated;box-shadow:0 3px 8px #0009;border:3px solid #63726a;background:#111b20;pointer-events:none}
+#rearView[hidden]{display:none}
+@media(max-width:1110px),(pointer:coarse){#rearView{position:static;transform:none;width:min(30vw,186px);border-width:2px}}
+@media(max-height:500px){#rearView{width:min(27vw,144px)}}
 body[data-screen=title] #card h1{letter-spacing:-.05em;line-height:.98;font-size:clamp(36px,min(6.7vw,10vh),84px)}
 body[data-screen=title] #card h1 small{display:block;color:#f2bb72;font:700 .43em/1.3 ui-monospace,monospace;letter-spacing:.16em}
 body[data-screen=title] #card p{max-width:100%}
@@ -245,7 +248,7 @@ body[data-screen=title] #card p{max-width:100%}
 #beyondOpen{min-height:32px;pointer-events:auto}
 #retroScreen{position:absolute;inset:0;pointer-events:none;display:none;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(0,0,0,.13) 4px);box-shadow:inset 0 0 7vw rgba(0,0,0,.23)}
 body[data-retro="yes"][data-playing="yes"] #retroScreen{display:block}
-</style></head><body><canvas id="world" aria-label="Mundo tridimensional de Blackwood County"></canvas><div id="rain"></div><canvas id="pixelWeather" aria-hidden="true"></canvas><div id="retroScreen" aria-hidden="true"></div><div id="lightwash" aria-hidden="true"></div><div id="anomalyVeil" aria-hidden="true"></div><div id="cockpit" hidden><canvas id="dashArt" width="426" height="78" aria-hidden="true"></canvas><span>UNIT 404 · BLACKWOOD SHERIFF</span><div id="speedDial" aria-hidden="true"><b id="speedValue">00</b><small>KM/H</small></div></div><div id="hud" hidden><canvas id="rearView" width="119" height="33" aria-label="Retrovisor de tráfico" hidden></canvas><div id="top"><div class="panel"><div class="kicker">BLACKWOOD COUNTY · 1987</div><div id="status"></div><div id="saveWarning" role="status" hidden style="color:#ffcb91;font-size:12px;margin:4px 0">No se ha podido guardar. No cierres el juego; comprueba el almacenamiento.</div><div id="tutorialHint" hidden role="status"></div><div id="patrolClock" style="color:#d7a65a;font:11px ui-monospace,monospace;margin:3px 0"></div><strong id="objective"></strong><div id="compass" aria-label="Dirección del objetivo"></div><div id="dispatchHint" hidden></div><div id="beyondHint" hidden><span id="beyondText"></span> <button id="beyondOpen" type="button">Archivo</button></div><div id="operationHint" hidden style="margin-top:5px;color:#b8d7a4;font-size:12px"><span id="operationText"></span> <button id="operationOpen" style="pointer-events:auto;padding:5px 8px;min-height:32px">Operación</button></div><div id="directorHint" hidden style="margin-top:5px;color:#d8b8ec;font-size:12px"><span id="directorText"></span> <button id="directorOpen" type="button" style="min-height:32px">Radio 404</button></div><button id="hudDetailToggle" aria-expanded="false" aria-controls="hudDetails" title="Mostrar información adicional de patrulla">Detalles +</button><div id="hudDetails" hidden><div id="districtHint"></div><div id="gearHint"></div><div class="detailActions"><button id="quickGear">Equipamiento</button><button id="quickUse">Usar</button><button id="quickAtlas">Atlas</button></div><div id="mindHint"></div><div id="cosmicHint" hidden style="color:#c5a6e0;font-size:10px;margin-top:3px"></div><div id="residentHint" hidden style="color:#d9c18d;font-size:10px;margin-top:3px"></div><div id="soundCaption" hidden style="color:#b7c9cd;font-size:11px;margin-top:3px"></div><div id="beastHint"></div><div id="witnessHint" style="color:#9ed1d2;font-size:12px;margin-top:5px"></div><div id="roomHint" style="color:#e0c58e;font-size:12px;margin-top:4px"></div><div id="anomalyHint" style="color:#c4a4dc;font-size:12px;margin-top:4px"></div></div></div><canvas id="map" width="132" height="132" aria-label="Mapa de patrulla; pulsar para vista del condado" tabindex="0" role="button"></canvas></div><div id="reticle">+</div><div id="bottom"><div class="panel" id="radio" aria-live="polite"></div><div id="tools"><button id="act"><span class="keyCap">E · </span>Vehículo</button><button id="inspect"><span class="keyCap">F · </span>Examinar</button><button id="pause">Pausa</button><button id="full" aria-label="Pantalla completa">⛶</button><button id="sound" aria-pressed="true" title="Activar o silenciar audio">Audio</button><label id="volumeControl" for="volume">Vol. <span id="volumeValue">55%</span><input id="volume" type="range" min="0" max="100" step="5" value="55" aria-label="Volumen general"></label><button id="lights" aria-pressed="false" title="Luces policiales (L)">Luces</button><button id="weather" aria-pressed="true" title="Activar o desactivar lluvia">Lluvia</button><button id="scoreMusic" aria-pressed="true" title="Activar o desactivar música ambiental">Música</button><button id="talk" title="Entrevistar testigo (G)"><span class="keyCap">G · </span>Hablar</button><button id="journal" title="Libreta de patrulla (J)"><span class="keyCap">J · </span>Libreta</button><button id="roomAction" title="Inspeccionar interior (H)"><span class="keyCap">H · </span>Interior</button><button id="anomalyAction" title="Documentar anomalía (R)"><span class="keyCap">R · </span>Señal</button><button id="dispatchAction" title="Atender aviso opcional (K)"><span class="keyCap">K · </span>Aviso</button><button id="toolsToggle" aria-expanded="false" aria-label="Mostrar controles de servicio">Más +</button></div></div></div><div id="touch" hidden><div class="cluster"><button data-key="w" aria-label="Avanzar">▲</button><button data-key="s" aria-label="Retroceder">▼</button><button data-key="a" aria-label="Izquierda">◀</button><button data-key="d" aria-label="Derecha">▶</button></div><div class="cluster"><button data-key="arrowleft">Girar ←</button><button data-key="arrowright">Girar →</button><button data-key=" ">Freno</button><button data-key="shift">Correr</button></div></div><section id="modal"><div id="card"></div></section><script>
+</style></head><body><canvas id="world" aria-label="Mundo tridimensional de Blackwood County"></canvas><div id="rain"></div><canvas id="pixelWeather" aria-hidden="true"></canvas><div id="retroScreen" aria-hidden="true"></div><div id="lightwash" aria-hidden="true"></div><div id="anomalyVeil" aria-hidden="true"></div><div id="cockpit" hidden><canvas id="dashArt" width="426" height="78" aria-hidden="true"></canvas><span>UNIT 404 · BLACKWOOD SHERIFF</span><div id="speedDial" aria-hidden="true"><b id="speedValue">00</b><small>KM/H</small></div></div><div id="hud" hidden><div id="top"><div class="panel"><div class="kicker">BLACKWOOD COUNTY · 1987</div><div id="status"></div><div id="saveWarning" role="status" hidden style="color:#ffcb91;font-size:12px;margin:4px 0">No se ha podido guardar. No cierres el juego; comprueba el almacenamiento.</div><div id="tutorialHint" hidden role="status"></div><div id="patrolClock" style="color:#d7a65a;font:11px ui-monospace,monospace;margin:3px 0"></div><strong id="objective"></strong><div id="compass" aria-label="Dirección del objetivo"></div><div id="dispatchHint" hidden></div><div id="beyondHint" hidden><span id="beyondText"></span> <button id="beyondOpen" type="button">Archivo</button></div><div id="operationHint" hidden style="margin-top:5px;color:#b8d7a4;font-size:12px"><span id="operationText"></span> <button id="operationOpen" style="pointer-events:auto;padding:5px 8px;min-height:32px">Operación</button></div><div id="directorHint" hidden style="margin-top:5px;color:#d8b8ec;font-size:12px"><span id="directorText"></span> <button id="directorOpen" type="button" style="min-height:32px">Radio 404</button></div><button id="hudDetailToggle" aria-expanded="false" aria-controls="hudDetails" title="Mostrar información adicional de patrulla">Detalles +</button><div id="hudDetails" hidden><div id="districtHint"></div><div id="gearHint"></div><div class="detailActions"><button id="quickGear">Equipamiento</button><button id="quickUse">Usar</button><button id="quickAtlas">Atlas</button></div><div id="mindHint"></div><div id="cosmicHint" hidden style="color:#c5a6e0;font-size:10px;margin-top:3px"></div><div id="residentHint" hidden style="color:#d9c18d;font-size:10px;margin-top:3px"></div><div id="soundCaption" hidden style="color:#b7c9cd;font-size:11px;margin-top:3px"></div><div id="beastHint"></div><div id="witnessHint" style="color:#9ed1d2;font-size:12px;margin-top:5px"></div><div id="roomHint" style="color:#e0c58e;font-size:12px;margin-top:4px"></div><div id="anomalyHint" style="color:#c4a4dc;font-size:12px;margin-top:4px"></div></div></div><div id="rearColumn"><canvas id="map" width="132" height="132" aria-label="Mapa de patrulla; pulsar para vista del condado" tabindex="0" role="button"></canvas><canvas id="rearView" width="192" height="64" aria-label="Retrovisor: carretera y vehículos detrás de la patrulla" hidden></canvas></div></div><div id="reticle">+</div><div id="bottom"><div class="panel" id="radio" aria-live="polite"></div><div id="tools"><button id="act"><span class="keyCap">E · </span>Vehículo</button><button id="inspect"><span class="keyCap">F · </span>Examinar</button><button id="pause">Pausa</button><button id="full" aria-label="Pantalla completa">⛶</button><button id="sound" aria-pressed="true" title="Activar o silenciar audio">Audio</button><label id="volumeControl" for="volume">Vol. <span id="volumeValue">55%</span><input id="volume" type="range" min="0" max="100" step="5" value="55" aria-label="Volumen general"></label><button id="lights" aria-pressed="false" title="Luces policiales (L)">Luces</button><button id="weather" aria-pressed="true" title="Activar o desactivar lluvia">Lluvia</button><button id="scoreMusic" aria-pressed="true" title="Activar o desactivar música ambiental">Música</button><button id="talk" title="Entrevistar testigo (G)"><span class="keyCap">G · </span>Hablar</button><button id="journal" title="Libreta de patrulla (J)"><span class="keyCap">J · </span>Libreta</button><button id="roomAction" title="Inspeccionar interior (H)"><span class="keyCap">H · </span>Interior</button><button id="anomalyAction" title="Documentar anomalía (R)"><span class="keyCap">R · </span>Señal</button><button id="dispatchAction" title="Atender aviso opcional (K)"><span class="keyCap">K · </span>Aviso</button><button id="toolsToggle" aria-expanded="false" aria-label="Mostrar controles de servicio">Más +</button></div></div></div><div id="touch" hidden><div class="cluster"><button data-key="w" aria-label="Avanzar">▲</button><button data-key="s" aria-label="Retroceder">▼</button><button data-key="a" aria-label="Izquierda">◀</button><button data-key="d" aria-label="Derecha">▶</button></div><div class="cluster"><button data-key="arrowleft">Girar ←</button><button data-key="arrowright">Girar →</button><button data-key=" ">Freno</button><button data-key="shift">Correr</button></div></div><section id="modal"><div id="card"></div></section><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('world');let gl=null;try{if(new URLSearchParams(location.search).get('renderer')!=='canvas')gl=canvas.getContext('webgl',{antialias:false})}catch{}
 const missions=[
@@ -1783,7 +1786,7 @@ const DREAD_EVENTS=[
 const OMENS=[
  {title:'La respuesta anticipada',caption:'[Radio: «Unidad 404, hemos recibido su última llamada. Todavía no la ha realizado»]',duration:8,rest:38},
  {title:'El observador del arcén',caption:'[Pasos a un lado de la carretera. Se detienen cuando miras]',duration:9,rest:48},
- {title:'El segundo vehículo',caption:'[Un motor a tu espalda, sin indicativo de Central]',duration:8,rest:52},
+ {title:'El segundo vehículo',caption:'[Un motor a tu espalda, sin indicativo de Central]',duration:14,rest:52},
  {title:'El archivo cerrado',caption:'[Tres golpes en el interior de la comisaría. Nadie responde]',duration:7,rest:65},
  {title:'El cartel que se repite',caption:'[El viento cesa junto a una señal repetida]',duration:9,rest:54}
 ];
@@ -1807,7 +1810,7 @@ function omenPlacement(s,kind){
 }
 function omenMirror(s,a=s.director?.dread?.omens?.active){
  if(!a||a.kind!==2||!s.driving||Math.cos(s.yaw-a.yaw)<.84||omenBlocked(s))return null;
- const r=18+Math.max(0,4-a.age)*1.5,x=s.x-Math.sin(a.yaw)*r+Math.cos(a.yaw)*a.side*1.1,z=s.z-Math.cos(a.yaw)*r-Math.sin(a.yaw)*a.side*1.1;
+ const r=7+Math.max(0,9-a.age)*1.9,x=s.x-Math.sin(a.yaw)*r+Math.cos(a.yaw)*a.side*1.1,z=s.z-Math.cos(a.yaw)*r-Math.sin(a.yaw)*a.side*1.1;
  if(blocked(x,z,.6)||!creatureClear(s,{x,z}))return null;
  return {x,z,phantom:true}
 }
@@ -3212,30 +3215,76 @@ function windshield(g,w,h,s){
  }
  g.restore()
 }
-// Dashboard mirror is a limited view of live traffic behind the unit, not a second world pass.
+// Bounded rear-facing projection of the same county, not a second WebGL pass.
+const REAR_W=192,REAR_H=64,REAR_F=110,REAR_HORIZON=24,REAR_EYE=1.65;
+function rearProjection(s,x,z){
+ const dx=x-s.x,dz=z-s.z,co=Math.cos(s.yaw),si=Math.sin(s.yaw),depth=-dx*si-dz*co,side=dx*co-dz*si;
+ if(depth<2||depth>75||Math.abs(side)>depth*.98)return null;
+ const scale=REAR_F/depth;
+ return {side,depth,scale,x:REAR_W/2+side*scale,y:REAR_HORIZON+REAR_EYE*scale}
+}
+function rearGround(s,px,py){
+ const depth=REAR_F*REAR_EYE/Math.max(1,py-REAR_HORIZON),side=(px-REAR_W/2)*depth/REAR_F,co=Math.cos(s.yaw),si=Math.sin(s.yaw);
+ const x=s.x+co*side-si*depth,z=s.z-si*side-co*depth;
+ const surface=roadCondition(x,z),line=surface==='paved'&&COUNTY_ROADS.some(l=>(Math.abs(x-l)<.26&&Math.floor(z/3)%2===0)||(Math.abs(z-l)<.26&&Math.floor(x/3)%2===0));
+ return {surface,line,depth}
+}
 function rearTraffic(s){
- const co=Math.cos(s.yaw),si=Math.sin(s.yaw),cars=trafficAt(s),a=s.operations?.active;
+ const cars=trafficAt(s),a=s.operations?.active;
  if(a?.kind===0&&a.stage===1)cars.push({x:384,z:a.targetZ});
  const ghost=omenMirror(s);if(ghost)cars.push(ghost);
- return cars.map(c=>{const x=c.x-s.x,z=c.z-s.z;return {side:x*co-z*si,depth:-x*si-z*co,phantom:c.phantom===true}})
- .filter(c=>c.depth>1&&c.depth<60&&Math.abs(c.side)<c.depth*.7).sort((a,b)=>b.depth-a.depth)
+ return cars.map(c=>{const p=rearProjection(s,c.x,c.z);return p&&p.depth<60&&Math.abs(p.side)<p.depth*.7&&(c.phantom||creatureClear(s,c))?{...p,phantom:c.phantom===true}:null})
+ .filter(Boolean).sort((a,b)=>b.depth-a.depth)
 }
-let lastMirrorKey=null;
-function dashTelemetry(s){
- const g=$('dashArt').getContext('2d'),surface=roadCondition(s.x,s.z);
- const cars=rearTraffic(s),key=[surface,speed<0,rain,innerWidth>1110,coarsePointer.matches].join('|');
- if(!cars.length&&lastMirrorKey===key)return;
- lastMirrorKey=cars.length?null:key;
- g.fillStyle='#0c161b';g.fillRect(288,33,119,33);
- g.fillStyle='#405252';g.fillRect(289,47,117,18);
- g.fillStyle='#869284';g.fillRect(290,46,115,1);
- for(const c of cars){
-  const px=347+Math.round(c.side/c.depth*68),size=Math.min(12,Math.ceil(45/c.depth)),y=46+size;
-  g.fillStyle='#0a1119';g.fillRect(px-size,y-size,size*2,size+1);
-  g.fillStyle=c.phantom?'#b8b2cd':'#f0da9a';for(const dir of [-1,1])g.fillRect(px+dir*size-1,y-2,2,2)
+function rearScenery(s){
+ const cam={x:s.x,z:s.z,yaw:s.yaw+Math.PI},out=[];
+ for(const t of [...visibleForest(cam,FOREST),...countyTrees(cam)]){
+  const p=rearProjection(s,t.x,t.z);if(p&&p.depth>4)out.push({...p,kind:'tree',w:t.w,h:t.h})
  }
- g.fillStyle='#dfbf81';g.font='7px monospace';g.fillText('RETROVISOR  /  '+(speed<0?'R':'D')+'  '+(surface==='field'?'TIERRA':surface==='gravel'?'GRAVA':rain?'MOJADO':'SECO'),292,42);
- if(innerWidth>1110&&!coarsePointer.matches)$('rearView').getContext('2d').drawImage(g.canvas,288,33,119,33,0,0,119,33)
+ for(const b of [...buildings.map(v=>({x:v[0],z:v[1],w:v[2],d:v[3],h:3.3})),...COUNTY_INTERIORS]){
+  const p=rearProjection(s,b.x,b.z);if(p)out.push({...p,kind:'building',w:Math.max(b.w,b.d),h:b.h})
+ }
+ return out.sort((a,b)=>a.depth-b.depth).slice(0,28)
+}
+function drawRearScene(g,s,cars=rearTraffic(s)){
+ const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
+ rect(0,0,REAR_W,REAR_H,'#142832');rect(0,0,REAR_W,13,'#0e1b28');rect(0,13,REAR_W,11,'#1b3039');
+ // Each pixel tile samples real road/ground coordinates behind the car.
+ for(let y=REAR_HORIZON;y<REAR_H;y+=3)for(let x=0;x<REAR_W;x+=4){
+  const q=rearGround(s,x+2,y+1.5),fog=q.depth>45;
+  rect(x,y,4,3,q.line?'#a29a66':q.surface==='paved'?(fog?'#293b40':rain?'#46565a':'#41494b'):q.surface==='gravel'?(fog?'#303a3a':'#56564a'):(fog?'#203636':'#263e32'))
+ }
+ const objects=[...rearScenery(s),...cars.map(c=>({...c,kind:'car'}))].sort((a,b)=>b.depth-a.depth);
+ for(const p of objects){
+  const x=p.x,y=p.y,k=p.scale;
+  if(p.kind==='tree'){
+   const h=Math.min(80,p.h*k),w=Math.min(64,p.w*k);
+   rect(x-w*.08,y-h*.5,w*.16,h*.5,'#18241f');
+   g.fillStyle=p.depth>38?'#203b38':'#122923';g.beginPath();g.moveTo(x,y-h);g.lineTo(x-w*.5,y-h*.2);g.lineTo(x+w*.5,y-h*.2);g.closePath();g.fill()
+  }else if(p.kind==='building'){
+   const w=Math.min(120,p.w*k),h=Math.min(65,p.h*k);
+   rect(x-w/2,y-h,w,h,'#354048');rect(x-w*.54,y-h-2,w*1.08,4,'#18242a');rect(x-w*.32,y-h*.7,w*.16,h*.26,'#786a47');
+  }else{
+   const w=Math.max(5,Math.min(86,2.3*k)),h=Math.max(3,Math.min(39,1.35*k));
+   const b=y-h,body=p.phantom?'#3b3e50':'#353f43',light=p.phantom?'#f6e8c2':'#dfc384';
+   rect(x-w*.34,b,w*.68,h*.55,body);rect(x-w*.26,b+h*.1,w*.52,h*.34,'#0b1720');
+   rect(x-w*.5,b+h*.43,w,h*.48,body);rect(x-w*.47,b+h*.8,w*.94,h*.15,'#151c25');
+   for(const side of [-1,1]){
+    rect(x+side*w*.32-w*.12,b+h*.49,w*.24,Math.max(2,h*.2),light);
+    if(p.phantom)rect(x+side*w*.32-w*.2,y+1,w*.4,2,'#847d69')
+   }
+   rect(x-w*.16,b+h*.51,w*.32,h*.19,'#19212b')
+  }
+ }
+ rect(0,0,REAR_W,2,'#0b151c');rect(0,REAR_H-2,REAR_W,2,'#0b151c')
+}
+let lastMirrorAt=-Infinity,lastMirrorGhost=false;
+function dashTelemetry(s){
+ const now=performance.now(),active=s.director?.dread?.omens?.active?.kind===2;
+ if(now-lastMirrorAt<125&&active===lastMirrorGhost)return;
+ lastMirrorAt=now;lastMirrorGhost=active;
+ const g=$('rearView').getContext('2d');drawRearScene(g,s);
+ const dash=$('dashArt').getContext('2d');dash.imageSmoothingEnabled=false;dash.drawImage(g.canvas,0,0,REAR_W,REAR_H,288,33,119,33)
 }
 function paintCockpit(){const c=document.getElementById('dashArt');if(!c)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};x.clearRect(0,0,426,78);r(0,15,426,63,'#131d24');r(0,15,426,3,'#566866');r(0,20,426,2,'#33464d');r(12,28,133,44,'#080f17');r(15,31,127,38,'#28363b');r(21,35,115,31,'#10191f');r(283,28,130,44,'#080f17');r(286,31,124,38,'#394745');r(290,35,116,29,'#142124');for(let i=0;i<9;i++){r(297+i*11,38,2,20,'#53605c');r(299+i*11,38,1,20,'#0c171c')}for(let i=0;i<5;i++)r(153+i*8,59,5,3,i<2?'#b18c52':'#34454a');x.fillStyle='#bd9f65';x.font='8px monospace';x.fillText('SHERIFF / UNIT 404',23,46);x.fillText('VHF  154.310',23,59);x.fillText('BLACKWOOD  /  1987',293,75);for(let i=0;i<6;i++)r(159+i*18,23,9,1,'#50625f');x.strokeStyle='#34434a';x.lineWidth=7;x.beginPath();x.arc(83,83,36,Math.PI,0);x.stroke();x.strokeStyle='#0a1119';x.lineWidth=4;x.beginPath();x.arc(83,83,36,Math.PI,0);x.stroke()}
 

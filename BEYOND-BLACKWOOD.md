@@ -103,3 +103,6 @@ La posición antigua dentro de una estructura nueva se desplaza únicamente si c
 
 ## DREAD UPDATE 6.1
 La versión 6.0 fue fusionada en main 76987a5; run 50004205144: siete suites, paquete y despliegue VERIFICADOS. La mejora de terror 6.1 se desarrolla de forma independiente; cinco señales, activación inicial a los 14 segundos elegibles, descanso y memoria, sin cambiar colisiones ni puntuación. [Matriz de aceptación DREAD](qa/DREAD-61.md). Pruebas lógicas VERIFICADAS; navegador y aceptación humana PENDIENTES/BLOQUEADAS según el control.
+
+### Blackwood 6.2 — Retrovisor
+- Proyección trasera simplificada del condado, accesible también en táctil. Segundo vehículo más legible, sin colisión ni daño. Véase [QA](qa/REARVIEW-62.md).

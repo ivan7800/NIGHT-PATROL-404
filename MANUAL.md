@@ -31,7 +31,7 @@ En menús, usa Tab y Enter o la cruceta y A. B permite volver cuando hay un bot�
 ## Leer el condado
 
 - **Detalles** amplía la información del turno. Pulsa el mapa para alternar su escala. Desde la pausa abre **Atlas operativo** y elige una referencia. El rumbo indica hacia dónde mirar. Los muros, la vegetación y los cruces pueden exigir un rodeo.
-- Los faros ayudan a situar los márgenes de noche. Bajo la lluvia, reduce la velocidad antes de girar. El retrovisor en pantallas amplias ofrece un esquema del tráfico. Los limpiaparabrisas acompañan la lluvia.
+- Los faros ayudan a situar los márgenes de noche. Bajo la lluvia, reduce la velocidad antes de girar. El retrovisor muestra una proyección pixelada de la carretera y los vehículos que quedan detrás de la patrulla; en pantallas pequeñas aparece junto al mapa. Los limpiaparabrisas acompañan la lluvia.
 - Debes detenerte para bajar. Acércate a menos de cuatro metros del coche para volver a entrar. Si no queda sitio, avanza unos metros y vuelve a frenar.
 - Cruza a pie los vanos iluminados. H examina el objeto cercano. F corresponde a la evidencia principal. En un enclave de distrito busca **dos balizas violetas**, registra cada observación con H y cierra el expediente. Los rótulos del horizonte y vehículos abandonados pueden ser decorativos.
 - Si la percepción cambia, consulta la libreta. En la comisaría puedes descansar junto al registro. En las tres cámaras del Otro Lado, inspecciona la estela y busca el arco de salida. La pausa ofrece **Regresar a Blackwood**.

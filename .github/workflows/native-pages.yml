@@ -50,6 +50,7 @@ jobs:
           node tests/atmosphere_logic.cjs
           node tests/polish_logic.cjs
           node tests/dread_update_logic.cjs
+          node tests/rearview_logic.cjs
       - run: python -m pip install playwright==1.51.0
       - name: Install test browsers and Linux dependencies
         run: |
@@ -73,7 +74,7 @@ jobs:
             acceptance) python tests/acceptance_qa.py && python tests/device_qa.py ;;
             systems)
               failed=0
-              for test in interiors horror narrative patrol display beyond living_county other_study field_operations context_echo atmosphere polish dread_update; do
+              for test in interiors horror narrative patrol display beyond living_county other_study field_operations context_echo atmosphere polish dread_update rearview; do
                 python "tests/${test}_qa.py" || failed=1
               done
               NP404_ISOLATED_XVFB=1 xvfb-run -a python tests/update_qa.py || failed=1
