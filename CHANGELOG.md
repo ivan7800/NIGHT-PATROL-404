@@ -1,5 +1,10 @@
 # NIGHT PATROL — 404 · Registro de cambios
 
+## Blackwood 6.2 — Retrovisor
+- Proyección trasera pixelada a 192 × 64 de carretera, árboles, edificios y tráfico, con actualización limitada a 8 Hz.
+- Retrovisor adaptativo junto al mapa en pantallas estrechas y táctiles; silueta del segundo vehículo más legible y aproximación de 24 a 7 metros.
+- Conserva las exclusiones de seguridad y desaparición al girar. Pruebas de lógica y de navegador específicas; aceptación PENDIENTE.
+
 ## Blackwood 6.1 — Dread Update (rama independiente)
 - Señales tempranas de radio, presencias periféricas, luces en el retrovisor, golpes en la comisaría y carteles que se repiten.
 - Envolventes graduales, subtítulos, periodos de descanso, exclusiones y registro no contrastado persistente.
